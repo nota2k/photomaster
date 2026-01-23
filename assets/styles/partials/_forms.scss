@@ -47,6 +47,26 @@
     font-style: italic;
 }
 
+// Erreurs de formulaire
+.form-error,
+.invalid-feedback {
+    display: block;
+    color: $color-danger;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+ul.form-error,
+ul.invalid-feedback {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0 0;
+
+    li {
+        margin-bottom: 2px;
+    }
+}
+
 .form-actions {
     display: flex;
     gap: 12px;
