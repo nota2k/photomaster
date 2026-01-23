@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Exercices - Eleve{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>Exercices disponibles</h1>
+
+        {% if exercises is empty %}
+            <p>Aucun exercice disponible.</p>
+        {% else %}
+            <div class="card-list">
+                {% for exercise in exercises %}
+                    <div class="card">
+                        <h2>{{ exercise.title }}</h2>
+                        <p>Niveau: {{ exercise.level.label }}</p>
+                        <a href="{{ path('student_exercise_show', {id: exercise.id}) }}">Voir</a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

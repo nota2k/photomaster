@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}PhotoMaster{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>PhotoMaster</h1>
+        <p>Plateforme d'apprentissage de la photo pour professeurs et eleves.</p>
+
+        <div class="actions">
+            <a class="button" href="{{ path('teacher_course_index') }}">Espace prof</a>
+            <a class="button" href="{{ path('student_exercise_index') }}">Espace eleve</a>
+        </div>
+    </div>
+{% endblock %}

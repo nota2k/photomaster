@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Exercices - Prof{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="header-row">
+            <h1>Exercices</h1>
+            <a class="button" href="{{ path('teacher_exercise_new') }}">Nouvel exercice</a>
+        </div>
+
+        {% if exercises is empty %}
+            <p>Aucun exercice pour le moment.</p>
+        {% else %}
+            <div class="card-list">
+                {% for exercise in exercises %}
+                    <div class="card">
+                        <h2>{{ exercise.title }}</h2>
+                        <p>Niveau: {{ exercise.level.label }}</p>
+                        <div class="actions">
+                            <a href="{{ path('teacher_exercise_show', {id: exercise.id}) }}">Voir</a>
+                            <a href="{{ path('teacher_exercise_edit', {id: exercise.id}) }}">Modifier</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

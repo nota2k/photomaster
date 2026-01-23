@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cours - Prof{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="header-row">
+            <h1>Cours</h1>
+            <a class="button" href="{{ path('teacher_course_new') }}">Nouveau cours</a>
+        </div>
+
+        {% if courses is empty %}
+            <p>Aucun cours pour le moment.</p>
+        {% else %}
+            <div class="card-list">
+                {% for course in courses %}
+                    <div class="card">
+                        <h2>{{ course.title }}</h2>
+                        <p>Niveau: {{ course.level.label }}</p>
+                        <div class="actions">
+                            <a href="{{ path('teacher_course_show', {id: course.id}) }}">Voir</a>
+                            <a href="{{ path('teacher_course_edit', {id: course.id}) }}">Modifier</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

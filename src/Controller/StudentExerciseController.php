@@ -1,0 +1,102 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Exercise;
+use App\Entity\Submission;
+use App\Repository\ExerciseRepository;
+use App\Service\PhotoMetadataExtractor;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Bundle\SecurityBundle\Attribute\IsGranted;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Form\FormError;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\String\Slugger\SluggerInterface;
+use Symfony\Component\Validator\Constraints\File;
+
+#[IsGranted('ROLE_STUDENT')]
+#[Route('/eleve/exercices')]
+class StudentExerciseController extends AbstractController
+{
+    #[Route('/', name: 'student_exercise_index')]
+    public function index(ExerciseRepository $exerciseRepository): Response
+    {
+        $user = $this->getUser();
+        $level = method_exists($user, 'getLevel') ? $user->getLevel() : null;
+
+        $criteria = $level ? ['level' => $level] : [];
+        $exercises = $exerciseRepository->findBy($criteria, ['createdAt' => 'DESC']);
+
+        return $this->render('student/exercise/index.html.twig', [
+            'exercises' => $exercises,
+        ]);
+    }
+
+    #[Route('/{id}', name: 'student_exercise_show', requirements: ['id' => '\d+'])]
+    public function show(
+        Request $request,
+        Exercise $exercise,
+        EntityManagerInterface $entityManager,
+        PhotoMetadataExtractor $metadataExtractor,
+        SluggerInterface $slugger,
+        string $rawUploadsDir
+    ): Response {
+        $user = $this->getUser();
+        if (method_exists($user, 'getLevel') && $user->getLevel() && $exercise->getLevel() !== $user->getLevel()) {
+            throw $this->createAccessDeniedException('Exercice indisponible pour votre niveau.');
+        }
+
+        $form = $this->createFormBuilder()
+            ->add('rawFile', FileType::class, [
+                'label' => 'Photo .raw',
+                'mapped' => false,
+                'constraints' => [
+                    new File([
+                        'maxSize' => '200M',
+                    ]),
+                ],
+            ])
+            ->getForm()
+            ->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $file = $form->get('rawFile')->getData();
+            if ($file) {
+                $extension = strtolower((string) $file->getClientOriginalExtension());
+                if ($extension !== 'raw') {
+                    $form->addError(new FormError('Le fichier doit etre au format .raw.'));
+                } else {
+                    if (!is_dir($rawUploadsDir)) {
+                        @mkdir($rawUploadsDir, 0775, true);
+                    }
+
+                    $original = pathinfo((string) $file->getClientOriginalName(), PATHINFO_FILENAME);
+                    $safeName = strtolower($slugger->slug($original));
+                    $storedFilename = $safeName . '-' . uniqid('', true) . '.' . $extension;
+                    $file->move($rawUploadsDir, $storedFilename);
+
+                    $submission = new Submission();
+                    $submission
+                        ->setExercise($exercise)
+                        ->setStudent($this->getUser())
+                        ->setStoredFilename($storedFilename)
+                        ->setOriginalFilename((string) $file->getClientOriginalName())
+                        ->setMetadata($metadataExtractor->extract($rawUploadsDir . '/' . $storedFilename));
+
+                    $entityManager->persist($submission);
+                    $entityManager->flush();
+
+                    return $this->redirectToRoute('student_exercise_show', ['id' => $exercise->getId()]);
+                }
+            }
+        }
+
+        return $this->render('student/exercise/show.html.twig', [
+            'exercise' => $exercise,
+            'form' => $form->createView(),
+        ]);
+    }
+}

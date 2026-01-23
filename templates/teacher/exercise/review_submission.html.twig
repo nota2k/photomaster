@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Notation{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>Noter la soumission</h1>
+
+        <div class="card">
+            <p><strong>Exercice:</strong> {{ submission.exercise.title }}</p>
+            <p><strong>Eleve:</strong> {{ submission.student.name }}</p>
+            <p><strong>Fichier:</strong> {{ submission.originalFilename }}</p>
+        </div>
+
+        {{ form_start(form) }}
+            {{ form_row(form.grade) }}
+            {{ form_row(form.comment) }}
+            <button class="button" type="submit">Enregistrer</button>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

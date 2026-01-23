@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ exercise.id ? 'Modifier l\'exercice' : 'Nouvel exercice' }}{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>{{ exercise.id ? 'Modifier l\'exercice' : 'Nouvel exercice' }}</h1>
+
+        {{ form_start(form) }}
+            {{ form_row(form.title) }}
+            {{ form_row(form.level) }}
+            {{ form_row(form.instructions) }}
+            <button class="button" type="submit">Enregistrer</button>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

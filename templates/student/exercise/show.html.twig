@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ exercise.title }}{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>{{ exercise.title }}</h1>
+        <p>Niveau: {{ exercise.level.label }}</p>
+
+        <div class="card">
+            <h2>Consignes</h2>
+            <p>{{ exercise.instructions }}</p>
+        </div>
+
+        <h2>Envoyer une photo (.raw)</h2>
+        {{ form_start(form) }}
+            {{ form_row(form.rawFile) }}
+            <button class="button" type="submit">Envoyer</button>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}
