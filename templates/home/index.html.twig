@@ -10,21 +10,14 @@
 
     {# Hero Section #}
     <section class="hero">
-        <div class="hero-overlay"></div>
         <div class="hero-content">
-            <h1 class="hero-title">Apprenez la photographie avec PhotoMaster</h1>
-            <p class="hero-subtitle">La plateforme complète pour les professeurs et les élèves passionnés de photographie</p>
-            <div class="hero-actions">
-                {% if app.user %}
-                    {% if is_granted('ROLE_TEACHER') %}
-                        <a class="button button-hero" href="{{ path('teacher_course_index') }}">📚 Accéder à mon espace</a>
-                    {% elseif is_granted('ROLE_STUDENT') %}
-                        <a class="button button-hero" href="{{ path('student_exercise_index') }}">📖 Mes exercices</a>
-                    {% endif %}
-                {% else %}
-                    <a class="button button-hero" href="{{ path('app_login') }}">🚀 Commencer maintenant</a>
-                    <a class="button button-hero-secondary" href="#contact">💬 Nous contacter</a>
-                {% endif %}
+            <div class="hero-text">
+                <h1 class="hero-title">Apprenez la photographie avec PhotoMaster</h1>
+                <p class="hero-subtitle">La plateforme complète pour les professeurs et les élèves passionnés de photographie</p>
+            </div>
+
+            <div class="hero-image">
+                <img src="{{ asset('uploads/photos/sicile-5.jpg') }}" alt="PhotoMaster">
             </div>
         </div>
     </section>

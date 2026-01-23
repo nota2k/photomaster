@@ -197,6 +197,38 @@ trix-toolbar {
     font-size: $font-size-base;
 }
 
+// Debug métadonnées
+.metadata-debug {
+    margin-top: $spacing-md;
+    padding-top: $spacing-md;
+    border-top: 1px dashed $color-border;
+
+    summary {
+        cursor: pointer;
+        font-size: $font-size-sm;
+        color: $color-text-muted;
+        user-select: none;
+        padding: $spacing-xs 0;
+
+        &:hover {
+            color: $color-primary;
+        }
+    }
+}
+
+.metadata-raw {
+    background: #1f2937;
+    color: #10b981;
+    padding: $spacing-md;
+    border-radius: $border-radius;
+    font-size: 11px;
+    overflow-x: auto;
+    margin-top: $spacing-sm;
+    max-height: 400px;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+}
+
 // Section commentaire
 .comment-section {
     h4 {
@@ -307,16 +339,33 @@ trix-toolbar {
 
 // Colonne droite : Aperçu photo
 .submission-preview {
-    background: #6b7280;
+    background: #f3f4f6;
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 500px;
     position: relative;
+    padding: $spacing-lg;
 
     @media (max-width: 1024px) {
         min-height: 400px;
     }
+}
+
+.submission-image-display {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.submission-photo {
+    max-width: 100%;
+    max-height: 600px;
+    border-radius: $border-radius;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    object-fit: contain;
 }
 
 .photo-preview-placeholder-large {
@@ -676,6 +725,27 @@ trix-toolbar {
     justify-content: center;
     text-align: center;
     min-height: 300px;
+}
+
+.photo-preview-image-container {
+    background: white;
+    border: 2px solid $color-border;
+    border-radius: $border-radius;
+    padding: $spacing-md;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.preview-image {
+    max-width: 100%;
+    max-height: 400px;
+    border-radius: $border-radius;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-bottom: $spacing-md;
+    object-fit: contain;
 }
 
 .file-icon {

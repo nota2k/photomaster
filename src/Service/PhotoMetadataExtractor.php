@@ -10,21 +10,61 @@ class PhotoMetadataExtractor
             'filesize' => is_file($path) ? filesize($path) : null,
             'mime' => is_file($path) ? mime_content_type($path) : null,
             'sha256' => is_file($path) ? hash_file('sha256', $path) : null,
+            'extraction_status' => 'started',
         ];
 
-        if (function_exists('exif_read_data') && is_file($path)) {
-            try {
-                $exif = @exif_read_data($path, null, true, false);
-                if (is_array($exif)) {
-                    $metadata['exif'] = $exif;
+        // Vérifier que le fichier existe
+        if (!is_file($path)) {
+            $metadata['extraction_status'] = 'file_not_found';
+            $metadata['error'] = 'File does not exist: ' . $path;
+            return $metadata;
+        }
 
-                    // Extraire les métadonnées importantes
-                    $metadata['camera'] = $this->extractCameraInfo($exif);
-                    $metadata['settings'] = $this->extractSettings($exif);
-                    $metadata['datetime'] = $this->extractDateTime($exif);
-                    $metadata['dimensions'] = $this->extractDimensions($exif);
+        // Vérifier que la fonction exif_read_data existe
+        if (!function_exists('exif_read_data')) {
+            $metadata['extraction_status'] = 'exif_not_available';
+            $metadata['error'] = 'exif_read_data function not available';
+            return $metadata;
+        }
+
+        // Essayer d'extraire les EXIF
+        try {
+            $exif = @exif_read_data($path, null, true, false);
+
+            if ($exif === false) {
+                $metadata['extraction_status'] = 'no_exif_data';
+                $metadata['error'] = 'No EXIF data found in image';
+            } elseif (is_array($exif) && !empty($exif)) {
+                $metadata['exif'] = $exif;
+                $metadata['extraction_status'] = 'success';
+
+                // Extraire les métadonnées importantes
+                $metadata['camera'] = $this->extractCameraInfo($exif);
+                $metadata['settings'] = $this->extractSettings($exif);
+                $metadata['datetime'] = $this->extractDateTime($exif);
+                $metadata['dimensions'] = $this->extractDimensions($exif);
+            } else {
+                $metadata['extraction_status'] = 'empty_exif';
+                $metadata['error'] = 'EXIF data is empty';
+            }
+        } catch (\Throwable $e) {
+            $metadata['extraction_status'] = 'exception';
+            $metadata['error'] = $e->getMessage();
+        }
+
+        // Essayer d'obtenir les dimensions avec getimagesize si EXIF n'a pas fonctionné
+        if (empty($metadata['dimensions']['width']) || empty($metadata['dimensions']['height'])) {
+            try {
+                $imageInfo = getimagesize($path);
+                if ($imageInfo !== false) {
+                    $metadata['dimensions'] = [
+                        'width' => $imageInfo[0] ?? null,
+                        'height' => $imageInfo[1] ?? null,
+                    ];
+                    $metadata['image_type'] = $imageInfo[2] ?? null;
                 }
-            } catch (\Throwable) {
+            } catch (\Throwable $e) {
+                // Ignore
             }
         }
 

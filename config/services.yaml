@@ -8,7 +8,7 @@
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
     course_images_dir: '%kernel.project_dir%/public/uploads/course_images'
-    raw_uploads_dir: '%kernel.project_dir%/var/uploads/raw'
+    raw_uploads_dir: '%kernel.project_dir%/public/uploads/photos'
 
 services:
     # default configuration for services in *this* file

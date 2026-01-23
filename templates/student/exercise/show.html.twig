@@ -59,7 +59,24 @@
                                 <div class="metadata-compact-section">
                                     <h4>Métadonnées :</h4>
 
-                                    {% if submission.metadata.settings is defined %}
+                                    {# Statut d'extraction #}
+                                    {% if submission.metadata.extraction_status is defined %}
+                                        <div class="metadata-row">
+                                            <span class="meta-label">Statut :</span>
+                                            <span class="meta-value">
+                                                {% if submission.metadata.extraction_status == 'success' %}
+                                                    ✅ Extraites
+                                                {% elseif submission.metadata.extraction_status == 'no_exif_data' %}
+                                                    ⚠️ Pas de données EXIF
+                                                {% else %}
+                                                    ❌ {{ submission.metadata.extraction_status }}
+                                                {% endif %}
+                                            </span>
+                                        </div>
+                                    {% endif %}
+
+                                    {# Afficher les métadonnées formatées si disponibles #}
+                                    {% if submission.metadata.settings is defined and submission.metadata.settings %}
                                         {% if submission.metadata.settings.focal_length %}
                                             <div class="metadata-row">
                                                 <span class="meta-label">Focal :</span>
@@ -88,6 +105,61 @@
                                             </div>
                                         {% endif %}
                                     {% endif %}
+
+                                    {# Informations fichier #}
+                                    {% if submission.metadata.filesize %}
+                                        <div class="metadata-row">
+                                            <span class="meta-label">Taille :</span>
+                                            <span class="meta-value">{{ (submission.metadata.filesize / 1024 / 1024)|round(2) }} MB</span>
+                                        </div>
+                                    {% endif %}
+
+                                    {# Dimensions #}
+                                    {% if submission.metadata.dimensions is defined %}
+                                        {% if submission.metadata.dimensions.width and submission.metadata.dimensions.height %}
+                                            <div class="metadata-row">
+                                                <span class="meta-label">Dimensions :</span>
+                                                <span class="meta-value">{{ submission.metadata.dimensions.width }} × {{ submission.metadata.dimensions.height }} px</span>
+                                            </div>
+                                        {% endif %}
+                                    {% endif %}
+
+                                    {# Date de prise de vue #}
+                                    {% if submission.metadata.datetime %}
+                                        <div class="metadata-row">
+                                            <span class="meta-label">Date prise :</span>
+                                            <span class="meta-value">{{ submission.metadata.datetime }}</span>
+                                        </div>
+                                    {% endif %}
+
+                                    {# Appareil photo #}
+                                    {% if submission.metadata.camera is defined %}
+                                        {% if submission.metadata.camera.make or submission.metadata.camera.model %}
+                                            <div class="metadata-row">
+                                                <span class="meta-label">Appareil :</span>
+                                                <span class="meta-value">
+                                                    {{ submission.metadata.camera.make }} {{ submission.metadata.camera.model }}
+                                                </span>
+                                            </div>
+                                        {% endif %}
+                                        {% if submission.metadata.camera.lens %}
+                                            <div class="metadata-row">
+                                                <span class="meta-label">Objectif :</span>
+                                                <span class="meta-value">{{ submission.metadata.camera.lens }}</span>
+                                            </div>
+                                        {% endif %}
+                                    {% endif %}
+
+                                    {# Debug : Afficher toutes les métadonnées brutes #}
+                                    <details class="metadata-debug">
+                                        <summary>🔍 Voir toutes les métadonnées brutes</summary>
+                                        <pre class="metadata-raw">{{ submission.metadata|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre>
+                                    </details>
+                                </div>
+                            {% else %}
+                                <div class="metadata-compact-section">
+                                    <h4>Métadonnées :</h4>
+                                    <p class="text-muted small">Aucune métadonnée disponible</p>
                                 </div>
                             {% endif %}
 
@@ -129,15 +201,11 @@
 
                         {# Colonne droite : Aperçu de la photo #}
                         <div class="submission-preview">
-                            <div class="photo-preview-placeholder-large">
-                                {% set extension = submission.originalFilename|split('.')|last|upper %}
-                                <div class="file-icon-xl">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                                        <circle cx="12" cy="13" r="4"></circle>
-                                    </svg>
-                                </div>
-                                <div class="apercu-label">Aperçu</div>
+                            <div class="submission-image-display">
+                                <img src="{{ asset('uploads/photos/' ~ submission.storedFilename) }}"
+                                     alt="{{ submission.originalFilename }}"
+                                     class="submission-photo"
+                                     onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23ddd%22 width=%22400%22 height=%22300%22/%3E%3Ctext fill=%22%23999%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22%3EImage non disponible%3C/text%3E%3C/svg%3E';">
                             </div>
                         </div>
                     </div>
@@ -225,23 +293,23 @@
                 <h2>📤 Soumettre votre photo pour cet exercice</h2>
                 <div class="upload-card">
                     <div class="upload-instructions">
-                        <p>📸 Sélectionnez votre photo RAW pour la soumettre. Les métadonnées (ISO, ouverture, focale, vitesse) seront automatiquement extraites.</p>
+                        <p>📸 Sélectionnez votre photo JPEG ou PNG pour la soumettre. Les métadonnées (ISO, ouverture, focale, vitesse) seront automatiquement extraites.</p>
                     </div>
 
                     {{ form_start(form) }}
                         <div class="form-group">
-                            {{ form_label(form.rawFile) }}
-                            {{ form_widget(form.rawFile, {
+                            {{ form_label(form.photoFile) }}
+                            {{ form_widget(form.photoFile, {
                                 'attr': {
-                                    'accept': '.raw,.nef,.cr2,.dng,.arw,.orf,.rw2,.raf,.crw,.cr3',
+                                    'accept': 'image/jpeg,image/jpg,image/png,.jpg,.jpeg,.png',
                                     'data-photo-preview-target': 'input',
                                     'data-action': 'change->photo-preview#handleFileSelect'
                                 }
                             }) }}
-                            {{ form_errors(form.rawFile) }}
+                            {{ form_errors(form.photoFile) }}
                         </div>
                         <div class="form-help">
-                            <strong>Formats acceptés :</strong> .raw, .nef (Nikon), .cr2/.cr3 (Canon), .dng (Adobe), .arw (Sony), .orf (Olympus), .rw2 (Panasonic), .raf (Fujifilm)
+                            <strong>Formats acceptés :</strong> JPEG (.jpg, .jpeg) et PNG (.png)
                         </div>
 
                         {# Zone de prévisualisation #}

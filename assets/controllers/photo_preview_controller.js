@@ -15,16 +15,22 @@ export default class extends Controller {
             return;
         }
 
-        // Vérifier que c'est un fichier image
-        const validExtensions = ['raw', 'nef', 'cr2', 'cr3', 'dng', 'arw', 'orf', 'rw2', 'raf', 'crw'];
+        // Vérifier que c'est un fichier image JPEG ou PNG
+        const validExtensions = ['jpg', 'jpeg', 'png'];
         const extension = file.name.split('.').pop().toLowerCase();
 
         if (!validExtensions.includes(extension)) {
-            this.showError('Format de fichier non supporté');
+            this.showError('Format de fichier non supporté. Veuillez uploader un fichier JPEG ou PNG.');
             return;
         }
 
-        // Afficher les informations du fichier
+        // Vérifier le type MIME
+        if (!file.type.match(/^image\/(jpeg|jpg|png)$/)) {
+            this.showError('Type de fichier invalide. Veuillez uploader une image JPEG ou PNG.');
+            return;
+        }
+
+        // Afficher les informations du fichier avec aperçu de l'image
         this.showPreview(file);
 
         // Activer le bouton de soumission
@@ -41,10 +47,10 @@ export default class extends Controller {
         const fileType = file.type || 'application/octet-stream';
         const extension = file.name.split('.').pop().toUpperCase();
 
-        // Déterminer l'icône et la couleur selon le format
-        const formatInfo = this.getFormatInfo(extension);
+        // Créer une URL pour afficher l'image
+        const imageUrl = URL.createObjectURL(file);
 
-        // Créer le HTML de prévisualisation
+        // Créer le HTML de prévisualisation avec l'image réelle
         const previewHTML = `
             <div class="photo-preview-container">
                 <div class="photo-preview-header">
@@ -53,15 +59,9 @@ export default class extends Controller {
                 </div>
 
                 <div class="photo-preview-content">
-                    <div class="photo-preview-placeholder">
-                        <div class="file-icon-large" style="color: ${formatInfo.color}">
-                            ${formatInfo.icon}
-                        </div>
-                        <div class="file-format-badge" style="background: ${formatInfo.color}">
-                            ${extension}
-                        </div>
+                    <div class="photo-preview-image-container">
+                        <img src="${imageUrl}" alt="${fileName}" class="preview-image">
                         <p class="file-name-large">${fileName}</p>
-                        <p class="file-description">${formatInfo.description}</p>
                     </div>
 
                     <div class="photo-metadata-preview">

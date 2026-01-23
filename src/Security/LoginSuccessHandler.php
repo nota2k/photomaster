@@ -26,7 +26,7 @@ class LoginSuccessHandler implements AuthenticationSuccessHandlerInterface
         }
 
         if (in_array('ROLE_STUDENT', $roles, true)) {
-            return new RedirectResponse($this->router->generate('student_dashboard_index'));
+            return new RedirectResponse($this->router->generate('student_dashboard'));
         }
 
         // Par défaut, rediriger vers la page d'accueil

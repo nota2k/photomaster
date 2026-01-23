@@ -50,12 +50,18 @@ class StudentExerciseController extends AbstractController
         }
 
         $form = $this->createFormBuilder()
-            ->add('rawFile', FileType::class, [
-                'label' => 'Photo RAW (.nef, .cr2, .raw, .dng, .arw, .orf, .rw2)',
+            ->add('photoFile', FileType::class, [
+                'label' => 'Photo (JPEG ou PNG)',
                 'mapped' => false,
                 'constraints' => [
                     new File(
-                        maxSize: '200M'
+                        maxSize: '50M',
+                        mimeTypes: [
+                            'image/jpeg',
+                            'image/jpg',
+                            'image/png',
+                        ],
+                        mimeTypesMessage: 'Veuillez uploader une image JPEG ou PNG valide.'
                     ),
                 ],
             ])
@@ -63,13 +69,13 @@ class StudentExerciseController extends AbstractController
             ->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $file = $form->get('rawFile')->getData();
+            $file = $form->get('photoFile')->getData();
             if ($file) {
                 $extension = strtolower((string) $file->getClientOriginalExtension());
-                $allowedExtensions = ['raw', 'nef', 'cr2', 'dng', 'arw', 'orf', 'rw2', 'raf', 'crw', 'cr3'];
+                $allowedExtensions = ['jpg', 'jpeg', 'png'];
 
                 if (!in_array($extension, $allowedExtensions, true)) {
-                    $form->addError(new FormError('Le fichier doit être au format RAW (.nef, .cr2, .raw, .dng, .arw, .orf, .rw2, etc.).'));
+                    $form->addError(new FormError('Le fichier doit être au format JPEG ou PNG.'));
                 } else {
                     if (!is_dir($rawUploadsDir)) {
                         @mkdir($rawUploadsDir, 0775, true);
