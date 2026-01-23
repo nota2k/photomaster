@@ -9,6 +9,11 @@
                 <h1>{{ exercise.title }}</h1>
                 <p class="course-meta">
                     <span class="badge">{{ exercise.level.label }}</span>
+                    {% if exercise.classe %}
+                        <span class="badge badge-info">🏫 {{ exercise.classe.name }}</span>
+                    {% else %}
+                        <span class="badge">👥 Tous les élèves du niveau</span>
+                    {% endif %}
                     {% if exercise.dueDate %}
                         {% if exercise.isOverdue %}
                             <span class="badge badge-danger">🔴 Échue le {{ exercise.dueDate|date('d/m/Y') }}</span>
@@ -45,6 +50,36 @@
 
         <div class="course-content">
             <h2>📤 Soumissions des étudiants</h2>
+
+            {% if exercise.classe %}
+                {% set totalStudents = exercise.classe.students|length %}
+            {% else %}
+                {% set totalStudents = exercise.teacher.students|filter(s => s.level == exercise.level)|length %}
+            {% endif %}
+            {% set submittedCount = exercise.submissions|length %}
+            {% set completionRate = totalStudents > 0 ? (submittedCount / totalStudents * 100)|round : 0 %}
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value">{{ submittedCount }}/{{ totalStudents }}</div>
+                    <div class="stat-label">Élèves ayant rendu</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">{{ completionRate }}%</div>
+                    <div class="stat-label">Taux de complétion</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">{{ totalStudents - submittedCount }}</div>
+                    <div class="stat-label">En attente</div>
+                </div>
+            </div>
+
+            {% if totalStudents > 0 %}
+                <div class="progress-bar-container progress-bar-large">
+                    <div class="progress-bar" style="width: {{ completionRate }}%"></div>
+                </div>
+            {% endif %}
+
             {% if exercise.submissions is empty %}
                 <p class="empty-state">Aucune soumission pour le moment.</p>
             {% else %}

@@ -2,8 +2,10 @@
 
 namespace App\Form;
 
+use App\Entity\Classe;
 use App\Entity\Exercise;
 use App\Enum\Level;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
@@ -43,6 +45,25 @@ class ExerciseType extends AbstractType
                 'attr' => [
                     'class' => 'date-input',
                 ],
+            ])
+            ->add('classe', EntityType::class, [
+                'label' => 'Classe (optionnel)',
+                'class' => Classe::class,
+                'choice_label' => function (Classe $classe) {
+                    return $classe->getName() . ' (' . $classe->getLevel()->label() . ')';
+                },
+                'required' => false,
+                'placeholder' => 'Tous les élèves du niveau',
+                'query_builder' => function ($repository) use ($options) {
+                    $qb = $repository->createQueryBuilder('c');
+
+                    if (isset($options['teacher'])) {
+                        $qb->where('c.teacher = :teacher')
+                           ->setParameter('teacher', $options['teacher']);
+                    }
+
+                    return $qb->orderBy('c.name', 'ASC');
+                },
             ]);
     }
 
@@ -50,6 +71,7 @@ class ExerciseType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Exercise::class,
+            'teacher' => null,
         ]);
     }
 }

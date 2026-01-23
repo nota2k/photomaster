@@ -64,12 +64,26 @@
                         {% endif %}
                     {% endfor %}
 
+                    {% if exercise.classe %}
+                        {% set totalStudents = exercise.classe.students|length %}
+                    {% else %}
+                        {% set totalStudents = exercise.teacher.students|filter(s => s.level == exercise.level)|length %}
+                    {% endif %}
+                    {% set submittedCount = exercise.submissions|length %}
+                    {% set completionRate = totalStudents > 0 ? (submittedCount / totalStudents * 100)|round : 0 %}
+
                     <div class="card {{ ungradedCount > 0 ? 'has-pending' : '' }} {{ exercise.isOverdue ? 'is-overdue' : '' }}">
                         <h2>{{ exercise.title }}</h2>
                         <p class="course-meta">
                             <span class="badge">{{ exercise.level.label }}</span>
-                            {% if exercise.submissions|length > 0 %}
-                                <span class="badge badge-info">📤 {{ exercise.submissions|length }} soumission(s)</span>
+                            {% if exercise.classe %}
+                                <span class="badge badge-info">🏫 {{ exercise.classe.name }}</span>
+                            {% else %}
+                                <span class="badge">👥 Tous les élèves</span>
+                            {% endif %}
+                            <span class="badge badge-info">👥 {{ submittedCount }}/{{ totalStudents }} élève(s)</span>
+                            {% if completionRate == 100 %}
+                                <span class="badge badge-success">✅ Complet</span>
                             {% endif %}
                             {% if ungradedCount > 0 %}
                                 <span class="badge badge-warning">⏳ {{ ungradedCount }} à corriger</span>
@@ -88,6 +102,14 @@
                                 • Échéance : {{ exercise.dueDate|date('d/m/Y') }}
                             {% endif %}
                         </p>
+
+                        {% if totalStudents > 0 %}
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: {{ completionRate }}%"></div>
+                            </div>
+                            <p class="text-muted small">{{ completionRate }}% de complétion</p>
+                        {% endif %}
+
                         <div class="actions">
                             <a class="button button-small" href="{{ path('teacher_exercise_show', {id: exercise.id}) }}">👁️ Voir</a>
                             <a class="button button-small" href="{{ path('teacher_exercise_edit', {id: exercise.id}) }}">✏️ Modifier</a>

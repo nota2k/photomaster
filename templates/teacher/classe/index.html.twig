@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes classes - Prof{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="header-row">
+            <h1>🏫 Mes classes</h1>
+            <a class="button" href="{{ path('teacher_classe_new') }}">➕ Nouvelle classe</a>
+        </div>
+
+        {# Messages flash #}
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+
+        {% if classes is empty %}
+            <p class="empty-state">Aucune classe pour le moment. Créez votre première classe pour organiser vos élèves !</p>
+        {% else %}
+            <div class="classes-grid">
+                {% for classe in classes %}
+                    <div class="classe-card">
+                        <div class="classe-header">
+                            <h2>{{ classe.name }}</h2>
+                            <span class="badge">{{ classe.level.label }}</span>
+                        </div>
+
+                        {% if classe.description %}
+                            <p class="classe-description">{{ classe.description }}</p>
+                        {% endif %}
+
+                        <div class="classe-stats">
+                            <div class="stat-item-small">
+                                <span class="stat-icon">👥</span>
+                                <span class="stat-text">{{ classe.students|length }} élève(s)</span>
+                            </div>
+                            <div class="stat-item-small">
+                                <span class="stat-icon">📅</span>
+                                <span class="stat-text">Créée le {{ classe.createdAt|date('d/m/Y') }}</span>
+                            </div>
+                        </div>
+
+                        {% if classe.students|length > 0 %}
+                            <div class="classe-students">
+                                <strong>Élèves :</strong>
+                                <ul>
+                                    {% for student in classe.students|slice(0, 5) %}
+                                        <li>{{ student.name }}</li>
+                                    {% endfor %}
+                                    {% if classe.students|length > 5 %}
+                                        <li class="text-muted">... et {{ classe.students|length - 5 }} autre(s)</li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+                        {% else %}
+                            <p class="text-muted small">Aucun élève dans cette classe</p>
+                        {% endif %}
+
+                        <div class="classe-actions">
+                            <a href="{{ path('teacher_classe_edit', {id: classe.id}) }}" class="button button-small">✏️ Modifier</a>
+                            <form method="post" action="{{ path('teacher_classe_delete', {id: classe.id}) }}"
+                                  onsubmit="return confirm('⚠️ Supprimer la classe {{ classe.name }} ? Les élèves ne seront pas supprimés.');"
+                                  class="inline-form">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete-classe-' ~ classe.id) }}">
+                                <button type="submit" class="button button-small button-danger">🗑️ Supprimer</button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -25,9 +25,9 @@ class TeacherExerciseController extends AbstractController
     {
         $levelFilter = $request->query->get('level');
         $tab = $request->query->get('tab', 'all'); // 'all' ou 'to_review'
-        
+
         $criteria = ['teacher' => $this->getUser()];
-        
+
         // Ajouter le filtre de niveau si présent
         if ($levelFilter && $levelFilter !== 'all') {
             $level = Level::tryFrom($levelFilter);
@@ -35,7 +35,7 @@ class TeacherExerciseController extends AbstractController
                 $criteria['level'] = $level;
             }
         }
-        
+
         $allExercises = $exerciseRepository->findBy(
             $criteria,
             ['createdAt' => 'DESC']
@@ -44,7 +44,7 @@ class TeacherExerciseController extends AbstractController
         // Filtrer les exercices avec des soumissions à corriger
         $exercisesToReview = [];
         $toReviewCount = 0;
-        
+
         foreach ($allExercises as $exercise) {
             $hasUngraded = false;
             foreach ($exercise->getSubmissions() as $submission) {
@@ -74,7 +74,9 @@ class TeacherExerciseController extends AbstractController
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $exercise = new Exercise();
-        $form = $this->createForm(ExerciseType::class, $exercise)->handleRequest($request);
+        $form = $this->createForm(ExerciseType::class, $exercise, [
+            'teacher' => $this->getUser(),
+        ])->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $exercise->setTeacher($this->getUser());
@@ -104,7 +106,9 @@ class TeacherExerciseController extends AbstractController
     public function edit(Request $request, Exercise $exercise, EntityManagerInterface $entityManager): Response
     {
         $this->assertTeacherOwnsExercise($exercise);
-        $form = $this->createForm(ExerciseType::class, $exercise)->handleRequest($request);
+        $form = $this->createForm(ExerciseType::class, $exercise, [
+            'teacher' => $this->getUser(),
+        ])->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();

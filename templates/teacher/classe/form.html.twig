@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ classe.id ? 'Modifier la classe' : 'Nouvelle classe' }}{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="header-row">
+            <h1>{{ classe.id ? '✏️ Modifier la classe' : '➕ Nouvelle classe' }}</h1>
+            <a class="button button-secondary" href="{{ path('teacher_classe_index') }}">← Retour</a>
+        </div>
+
+        {{ form_start(form, {'attr': {'class': 'course-form'}}) }}
+            {{ form_row(form.name) }}
+            {{ form_row(form.level) }}
+            {{ form_row(form.description) }}
+
+            <div class="form-actions">
+                <button class="button" type="submit">💾 Enregistrer</button>
+                <a class="button button-secondary" href="{{ path('teacher_classe_index') }}">Annuler</a>
+            </div>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

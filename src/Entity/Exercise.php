@@ -42,6 +42,10 @@ class Exercise
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $dueDate = null;
 
+    #[ORM\ManyToOne(inversedBy: 'exercises')]
+    #[ORM\JoinColumn(nullable: true)]
+    private ?Classe $classe = null;
+
     public function __construct()
     {
         $this->submissions = new ArrayCollection();
@@ -172,5 +176,17 @@ class Exercise
         }
 
         return $this->dueDate < new \DateTimeImmutable();
+    }
+
+    public function getClasse(): ?Classe
+    {
+        return $this->classe;
+    }
+
+    public function setClasse(?Classe $classe): self
+    {
+        $this->classe = $classe;
+
+        return $this;
     }
 }

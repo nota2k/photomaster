@@ -21,6 +21,8 @@
                     {% if is_granted('ROLE_TEACHER') %}
                         <a href="{{ path('teacher_course_index') }}">Cours</a>
                         <a href="{{ path('teacher_exercise_index') }}">Exercices</a>
+                        <a href="{{ path('teacher_classe_index') }}">Classes</a>
+                        <a href="{{ path('teacher_student_index') }}">Élèves</a>
                     {% endif %}
                     {% if is_granted('ROLE_STUDENT') %}
                         <a href="{{ path('student_exercise_index') }}">Exercices eleve</a>

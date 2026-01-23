@@ -51,12 +51,19 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(mappedBy: 'student', targetEntity: Submission::class, orphanRemoval: true)]
     private Collection $submissions;
 
+    #[ORM\ManyToOne(inversedBy: 'students')]
+    private ?Classe $classe = null;
+
+    #[ORM\OneToMany(mappedBy: 'teacher', targetEntity: Classe::class, orphanRemoval: true)]
+    private Collection $classes;
+
     public function __construct()
     {
         $this->students = new ArrayCollection();
         $this->courses = new ArrayCollection();
         $this->exercises = new ArrayCollection();
         $this->submissions = new ArrayCollection();
+        $this->classes = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -258,6 +265,47 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         if ($this->submissions->removeElement($submission)) {
             if ($submission->getStudent() === $this) {
                 $submission->setStudent(null);
+            }
+        }
+
+        return $this;
+    }
+
+    public function getClasse(): ?Classe
+    {
+        return $this->classe;
+    }
+
+    public function setClasse(?Classe $classe): self
+    {
+        $this->classe = $classe;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Classe>
+     */
+    public function getClasses(): Collection
+    {
+        return $this->classes;
+    }
+
+    public function addClasse(Classe $classe): self
+    {
+        if (!$this->classes->contains($classe)) {
+            $this->classes->add($classe);
+            $classe->setTeacher($this);
+        }
+
+        return $this;
+    }
+
+    public function removeClasse(Classe $classe): self
+    {
+        if ($this->classes->removeElement($classe)) {
+            if ($classe->getTeacher() === $this) {
+                $classe->setTeacher(null);
             }
         }
 
