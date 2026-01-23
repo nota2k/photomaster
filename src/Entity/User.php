@@ -48,6 +48,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $invitationExpiresAt = null;
 
+    #[ORM\Column(length: 100, nullable: true)]
+    private ?string $resetToken = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $resetTokenExpiresAt = null;
+
     #[ORM\Column]
     private bool $isActive = true;
 
@@ -140,7 +146,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         if ($this->firstName && $this->lastName) {
             return $this->firstName . ' ' . $this->lastName;
         }
-        
+
         // Sinon, utiliser l'ancien champ name
         return $this->name;
     }
@@ -396,5 +402,35 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $this->isActive = $isActive;
         return $this;
+    }
+
+    public function getResetToken(): ?string
+    {
+        return $this->resetToken;
+    }
+
+    public function setResetToken(?string $resetToken): self
+    {
+        $this->resetToken = $resetToken;
+        return $this;
+    }
+
+    public function getResetTokenExpiresAt(): ?\DateTimeImmutable
+    {
+        return $this->resetTokenExpiresAt;
+    }
+
+    public function setResetTokenExpiresAt(?\DateTimeImmutable $resetTokenExpiresAt): self
+    {
+        $this->resetTokenExpiresAt = $resetTokenExpiresAt;
+        return $this;
+    }
+
+    public function isResetTokenExpired(): bool
+    {
+        if (!$this->resetTokenExpiresAt) {
+            return true;
+        }
+        return $this->resetTokenExpiresAt < new \DateTimeImmutable();
     }
 }
