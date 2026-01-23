@@ -23,9 +23,9 @@
 
     a {
         transition: all 0.2s;
-        padding: 8px 20px;
-        border-radius: 20px;
-        color: white;
+        // padding: 8px 20px;
+        // border-radius: 20px;
+        // color: white;
 
         &.active {
             font-weight: 700;
@@ -47,6 +47,12 @@
         // &:hover:not(.active) {
         //     color: $color-primary;
         // }
+
+        &.login-button {
+            padding: 8px 20px;
+            border-radius: 20px;
+            color: white;
+        }
     }
 }
 
