@@ -37,6 +37,14 @@
     tr:hover {
         background: rgba($color-primary, 0.02);
     }
+
+    .inactive-row {
+        background: rgba($color-warning, 0.05);
+
+        td {
+            color: $color-text-muted;
+        }
+    }
 }
 
 // Actions dans le tableau

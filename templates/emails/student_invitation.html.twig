@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .email-container {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .email-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .email-header h1 {
+            color: #2563eb;
+            margin: 0 0 10px 0;
+        }
+        .email-content {
+            margin-bottom: 30px;
+        }
+        .email-content p {
+            margin: 0 0 15px 0;
+        }
+        .button {
+            display: inline-block;
+            padding: 14px 28px;
+            background-color: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .button:hover {
+            background-color: #1d4ed8;
+        }
+        .info-box {
+            background-color: #f0f9ff;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .info-box p {
+            margin: 5px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        .expiry-notice {
+            background-color: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="email-header">
+            <h1>PhotoMaster</h1>
+            <p>Plateforme d'apprentissage de la photographie</p>
+        </div>
+
+        <div class="email-content">
+            <p>Bonjour <strong>{{ student.name }}</strong>,</p>
+
+            <p>
+                Votre enseignant <strong>{{ teacher.name }}</strong> vous invite à rejoindre sa classe sur PhotoMaster,
+                une plateforme dédiée à l'apprentissage de la photographie.
+            </p>
+
+            <div class="info-box">
+                <p><strong>Informations de votre compte :</strong></p>
+                <p>Email : {{ student.email }}</p>
+                {% if student.level %}
+                    <p>Niveau : {{ student.level.value }}</p>
+                {% endif %}
+                {% if student.classe %}
+                    <p>Classe : {{ student.classe.name }}</p>
+                {% endif %}
+            </div>
+
+            <p>Pour activer votre compte et choisir votre mot de passe, cliquez sur le bouton ci-dessous :</p>
+
+            <div style="text-align: center;">
+                <a href="{{ activationUrl }}" class="button">Activer mon compte</a>
+            </div>
+
+            <div class="expiry-notice">
+                <strong>Attention :</strong> Ce lien d'activation est valable jusqu'au
+                <strong>{{ expiresAt|date('d/m/Y à H:i') }}</strong>.
+                Après cette date, vous devrez demander à votre enseignant de vous renvoyer une invitation.
+            </div>
+
+            <p>
+                Une fois votre compte activé, vous pourrez :
+            </p>
+            <ul>
+                <li>Accéder aux cours et exercices créés par votre enseignant</li>
+                <li>Soumettre vos photos pour évaluation</li>
+                <li>Suivre votre progression</li>
+                <li>Recevoir des retours personnalisés</li>
+            </ul>
+
+            <p>
+                Si vous n'avez pas demandé cette invitation ou si vous pensez qu'il s'agit d'une erreur,
+                vous pouvez ignorer cet email en toute sécurité.
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>Cet email a été envoyé automatiquement, merci de ne pas y répondre.</p>
+            <p>Pour toute question, contactez votre enseignant : {{ teacher.email }}</p>
+        </div>
+    </div>
+</body>
+</html>

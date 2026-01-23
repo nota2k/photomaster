@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Activer mon compte{% endblock %}
+
+{% block body %}
+    <div class="register-container">
+        <div class="register-card">
+            <h1>Activez votre compte</h1>
+            <p class="register-subtitle">
+                Bonjour <strong>{{ student.name }}</strong>,<br>
+                Votre enseignant <strong>{{ student.teacher.name }}</strong> vous a invité à rejoindre PhotoMaster.
+            </p>
+
+            <div class="activation-info">
+                <p>Pour finaliser la création de votre compte, choisissez un mot de passe sécurisé.</p>
+            </div>
+
+            {{ form_start(form, {'attr': {'class': 'register-form'}}) }}
+
+                <div class="form-group">
+                    {{ form_label(form.password.first) }}
+                    {{ form_widget(form.password.first) }}
+                    {{ form_help(form.password.first) }}
+                    {{ form_errors(form.password.first) }}
+                </div>
+
+                <div class="form-group">
+                    {{ form_label(form.password.second) }}
+                    {{ form_widget(form.password.second) }}
+                    {{ form_errors(form.password.second) }}
+                </div>
+
+                {{ form_errors(form.password) }}
+
+                <button type="submit" class="button button--primary button--full">Activer mon compte</button>
+
+            {{ form_end(form) }}
+
+            <div class="activation-details">
+                <h3>Informations de votre compte</h3>
+                <ul>
+                    <li><strong>Email :</strong> {{ student.email }}</li>
+                    {% if student.level %}
+                        <li><strong>Niveau :</strong> {{ student.level.value }}</li>
+                    {% endif %}
+                    {% if student.classe %}
+                        <li><strong>Classe :</strong> {{ student.classe.name }}</li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -6,6 +6,7 @@
     <div class="container">
         <div class="header-banner">
             <h1>Mes élèves</h1>
+            <a href="{{ path('teacher_student_invite') }}" class="button button--primary">Inviter un élève</a>
         </div>
 
         {# Messages flash #}
@@ -58,6 +59,7 @@
                 <table>
                     <thead>
                         <tr>
+                            <th>Statut</th>
                             <th>Prénom</th>
                             <th>Nom</th>
                             <th>Email</th>
@@ -72,7 +74,14 @@
                             {% set nameParts = student.name|split(' ') %}
                             {% set firstName = nameParts[0] ?? '' %}
                             {% set lastName = nameParts|slice(1)|join(' ') %}
-                            <tr>
+                            <tr class="{{ not student.isActive ? 'inactive-row' : '' }}">
+                                <td>
+                                    {% if student.isActive %}
+                                        <span class="badge badge--success">Actif</span>
+                                    {% else %}
+                                        <span class="badge badge--warning">En attente</span>
+                                    {% endif %}
+                                </td>
                                 <td>
                                     <strong>{{ firstName }}</strong>
                                 </td>
@@ -99,25 +108,33 @@
                                 </td>
                                 <td>
                                     <div class="table-actions">
-                                        {# Formulaire pour changer la classe #}
-                                        <form method="post" action="{{ path('teacher_student_change_classe', {id: student.id}) }}" class="inline-form">
-                                            <select name="classe_id" class="level-select" onchange="this.form.submit()">
-                                                <option value="">Changer classe...</option>
-                                                <option value="" {{ student.classe is null ? 'selected' : '' }}>Aucune classe</option>
-                                                {% for classe in classes %}
-                                                    <option value="{{ classe.id }}" {{ student.classe and student.classe.id == classe.id ? 'selected' : '' }}>
-                                                        {{ classe.name }} ({{ classe.level.label }})
-                                                    </option>
-                                                {% endfor %}
-                                            </select>
-                                        </form>
+                                        {% if not student.isActive %}
+                                            {# Bouton pour renvoyer l'invitation #}
+                                            <form method="post" action="{{ path('teacher_student_reinvite', {id: student.id}) }}" class="inline-form">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('reinvite-student-' ~ student.id) }}">
+                                                <button type="submit" class="button button--small button--secondary">Renvoyer invitation</button>
+                                            </form>
+                                        {% else %}
+                                            {# Formulaire pour changer la classe #}
+                                            <form method="post" action="{{ path('teacher_student_change_classe', {id: student.id}) }}" class="inline-form">
+                                                <select name="classe_id" class="level-select" onchange="this.form.submit()">
+                                                    <option value="">Changer classe...</option>
+                                                    <option value="" {{ student.classe is null ? 'selected' : '' }}>Aucune classe</option>
+                                                    {% for classe in classes %}
+                                                        <option value="{{ classe.id }}" {{ student.classe and student.classe.id == classe.id ? 'selected' : '' }}>
+                                                            {{ classe.name }} ({{ classe.level.label }})
+                                                        </option>
+                                                    {% endfor %}
+                                                </select>
+                                            </form>
+                                        {% endif %}
 
                                         {# Bouton pour retirer l'élève #}
                                         <form method="post" action="{{ path('teacher_student_remove', {id: student.id}) }}"
                                               onsubmit="return confirm('Êtes-vous sûr de vouloir retirer {{ student.name }} de votre liste ?');"
                                               class="inline-form">
                                             <input type="hidden" name="_token" value="{{ csrf_token('remove-student-' ~ student.id) }}">
-                                            <button type="submit" class="button button-small button-danger">Supprimer</button>
+                                            <button type="submit" class="button button--small button--danger">Supprimer</button>
                                         </form>
                                     </div>
                                 </td>

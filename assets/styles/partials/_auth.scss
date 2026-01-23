@@ -152,6 +152,132 @@
   flex-grow: 1;
 }
 
+.register-option--info {
+  background: $color-bg-light;
+  border: 2px solid $color-border;
+
+  .register-option-content {
+    h3 {
+      color: $color-text-muted;
+    }
+
+    p {
+      color: $color-text-muted;
+      font-style: italic;
+    }
+  }
+}
+
+// ============================================
+// Activation Page
+// ============================================
+
+.activation-info {
+  background: $color-primary-light;
+  padding: 16px;
+  border-radius: 6px;
+  margin: 20px 0;
+  border-left: 4px solid $color-primary;
+
+  p {
+    margin: 0;
+    color: $color-text-dark;
+  }
+}
+
+.activation-details {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid $color-border;
+
+  h3 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    color: $color-text-dark;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      padding: 8px 0;
+      color: $color-text-muted;
+
+      strong {
+        color: $color-text-dark;
+      }
+    }
+  }
+}
+
+// ============================================
+// Form Card (for invitation form)
+// ============================================
+
+.form-card {
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  margin: 40px auto;
+}
+
+.form-section {
+  margin-bottom: 30px;
+}
+
+.form-section__title {
+  font-size: 20px;
+  margin: 0 0 20px 0;
+  color: $color-text-dark;
+  padding-bottom: 10px;
+  border-bottom: 2px solid $color-primary;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-info {
+  background: $color-bg-light;
+  padding: 20px;
+  border-radius: 6px;
+  margin: 20px 0;
+
+  p {
+    margin: 0 0 10px 0;
+    font-weight: 600;
+  }
+
+  ul {
+    margin: 10px 0 0 0;
+    padding-left: 20px;
+
+    li {
+      margin: 5px 0;
+      color: $color-text-muted;
+    }
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid $color-border;
+}
+
 .alert-error {
   background: $color-danger-light;
   color: $color-danger;

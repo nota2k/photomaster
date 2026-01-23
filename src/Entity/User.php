@@ -36,6 +36,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(enumType: Level::class, nullable: true)]
     private ?Level $level = null;
 
+    #[ORM\Column(length: 100, nullable: true)]
+    private ?string $invitationToken = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $invitationExpiresAt = null;
+
+    #[ORM\Column]
+    private bool $isActive = true;
+
     #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'students')]
     private ?self $teacher = null;
 
@@ -309,6 +318,47 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             }
         }
 
+        return $this;
+    }
+
+    public function getInvitationToken(): ?string
+    {
+        return $this->invitationToken;
+    }
+
+    public function setInvitationToken(?string $invitationToken): self
+    {
+        $this->invitationToken = $invitationToken;
+        return $this;
+    }
+
+    public function getInvitationExpiresAt(): ?\DateTimeImmutable
+    {
+        return $this->invitationExpiresAt;
+    }
+
+    public function setInvitationExpiresAt(?\DateTimeImmutable $invitationExpiresAt): self
+    {
+        $this->invitationExpiresAt = $invitationExpiresAt;
+        return $this;
+    }
+
+    public function isInvitationExpired(): bool
+    {
+        if (!$this->invitationExpiresAt) {
+            return false;
+        }
+        return $this->invitationExpiresAt < new \DateTimeImmutable();
+    }
+
+    public function isActive(): bool
+    {
+        return $this->isActive;
+    }
+
+    public function setIsActive(bool $isActive): self
+    {
+        $this->isActive = $isActive;
         return $this;
     }
 }

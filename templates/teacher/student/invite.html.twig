@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inviter un élève{% endblock %}
+
+{% block body %}
+    <div class="header-banner">
+        <div class="container">
+            <h1>Inviter un élève</h1>
+            <p>Créez un compte pour votre élève et envoyez-lui une invitation par email</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-card">
+            {{ form_start(form, {'attr': {'class': 'form'}}) }}
+
+                <div class="form-section">
+                    <h2 class="form-section__title">Informations de l'élève</h2>
+
+                    <div class="form-group">
+                        {{ form_label(form.name) }}
+                        {{ form_widget(form.name) }}
+                        {{ form_errors(form.name) }}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form_label(form.email) }}
+                        {{ form_widget(form.email) }}
+                        {{ form_help(form.email) }}
+                        {{ form_errors(form.email) }}
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            {{ form_label(form.level) }}
+                            {{ form_widget(form.level) }}
+                            {{ form_errors(form.level) }}
+                        </div>
+
+                        <div class="form-group">
+                            {{ form_label(form.classe) }}
+                            {{ form_widget(form.classe) }}
+                            {{ form_errors(form.classe) }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-info">
+                    <p><strong>Que va-t-il se passer ?</strong></p>
+                    <ul>
+                        <li>Un compte inactif sera créé pour l'élève</li>
+                        <li>Un email d'invitation sera envoyé à l'adresse indiquée</li>
+                        <li>L'élève pourra activer son compte en cliquant sur le lien dans l'email</li>
+                        <li>Le lien d'activation sera valable pendant 7 jours</li>
+                    </ul>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{{ path('teacher_student_index') }}" class="button button--secondary">Annuler</a>
+                    <button type="submit" class="button button--primary">Envoyer l'invitation</button>
+                </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}
