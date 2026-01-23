@@ -4,7 +4,6 @@ export default class extends Controller {
     static targets = ['input', 'preview', 'metadata', 'previewSection'];
 
     connect() {
-        console.log('Photo preview controller connected');
     }
 
     onFileSelect(event) {

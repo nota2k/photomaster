@@ -9,5 +9,3 @@ import './styles/app.scss';
 
 // Configuration de Trix pour utiliser <p> au lieu de <div>
 import './trix-config.js';
-
-console.log('This log comes from assets/app.js - welcome to AssetMapper!');

@@ -4,8 +4,6 @@ export default class extends Controller {
     static targets = ['modal', 'modalImage'];
 
     connect() {
-        console.log('Photo modal controller connected');
-
         // Fermer la modale avec la touche Échap
         this.handleKeydown = this.handleKeydown.bind(this);
         document.addEventListener('keydown', this.handleKeydown);

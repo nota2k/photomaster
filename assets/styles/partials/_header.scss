@@ -3,10 +3,19 @@
 // ============================================
 
 .site-header {
+    position: sticky;
+    top: 0;
     background: white;
     color: $color-blue;
     padding: $spacing-md 0;
     border-bottom: 3px solid $color-blue;
+    z-index: 100;
+    transition: transform 0.3s ease-in-out;
+    transform: translateY(0);
+
+    &--hidden {
+        transform: translateY(-100%);
+    }
 }
 
 .logo {
@@ -23,9 +32,30 @@
 
     a {
         transition: all 0.2s;
-        // padding: 8px 20px;
-        // border-radius: 20px;
-        // color: white;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &::after {
+            content: '';
+            opacity: 0;
+            position: absolute;
+            border: 1px solid $color-blue;
+            // top:0;
+            height: 30px;
+            width:30px;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+
+        &:hover {
+            color: $color-primary;
+
+            &::after {
+                opacity: 1;
+            }
+        }
 
         &.active {
             font-weight: 700;

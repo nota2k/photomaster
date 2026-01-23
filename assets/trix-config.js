@@ -40,8 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 nestable: false,
                 exclusive: true
             };
-
-            console.log('Trix configuré pour utiliser des balises <p>, <h2> et <h3>');
         }
     }
 });

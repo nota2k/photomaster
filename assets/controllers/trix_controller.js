@@ -5,8 +5,6 @@ export default class extends Controller {
     static targets = ['input'];
 
     connect() {
-        console.log('Trix controller connected');
-
         // Configurer Trix pour utiliser <p> au lieu de <div>
         this.configureTrixParagraphs();
 
