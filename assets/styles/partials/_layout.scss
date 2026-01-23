@@ -60,10 +60,11 @@
     }
 
     h1 {
-        font-size: 7vh;
+        font-size: clamp(5vh, 2em, 7vh);
         font-weight: 600;
         text-transform: uppercase;
         margin-bottom: 14px;
+
     }
 
     a {
