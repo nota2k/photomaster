@@ -13,10 +13,14 @@ class GoogleController extends AbstractController
     public function connectAction(ClientRegistry $clientRegistry): RedirectResponse
     {
         // Rediriger vers Google pour l'authentification
+        // Demander les scopes nécessaires pour obtenir email, prénom et nom
         return $clientRegistry
             ->getClient('google')
             ->redirect([
-                'email', 'profile'
+                'email',
+                'profile',
+                'https://www.googleapis.com/auth/userinfo.email',
+                'https://www.googleapis.com/auth/userinfo.profile'
             ], []);
     }
 

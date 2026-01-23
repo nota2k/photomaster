@@ -40,9 +40,9 @@ class GoogleAuthenticator extends OAuth2Authenticator implements AuthenticationE
             new UserBadge($accessToken->getToken(), function() use ($accessToken, $client) {
                 /** @var \League\OAuth2\Client\Provider\GoogleUser $googleUser */
                 $googleUser = $client->fetchUserFromToken($accessToken);
-                
+
                 $email = $googleUser->toArray()['email'] ?? null;
-                
+
                 if (!$email) {
                     throw new AuthenticationException('Email non fourni par Google');
                 }
@@ -51,15 +51,65 @@ class GoogleAuthenticator extends OAuth2Authenticator implements AuthenticationE
                 $existingUser = $this->entityManager->getRepository(User::class)->findOneBy(['email' => $email]);
 
                 if ($existingUser) {
+                    // Mettre à jour les informations si elles sont manquantes
+                    $googleData = $googleUser->toArray();
+                    $needsUpdate = false;
+
+                    if (empty($existingUser->getFirstName()) || empty($existingUser->getLastName())) {
+                        $firstName = $googleData['given_name'] ?? $googleData['first_name'] ?? '';
+                        $lastName = $googleData['family_name'] ?? $googleData['last_name'] ?? '';
+                        $fullName = $googleData['name'] ?? '';
+
+                        if (empty($firstName) && empty($lastName) && !empty($fullName)) {
+                            $nameParts = explode(' ', $fullName, 2);
+                            $firstName = $nameParts[0] ?? '';
+                            $lastName = $nameParts[1] ?? '';
+                        }
+
+                        if (!empty($firstName)) {
+                            $existingUser->setFirstName($firstName);
+                            $needsUpdate = true;
+                        }
+                        if (!empty($lastName)) {
+                            $existingUser->setLastName($lastName);
+                            $needsUpdate = true;
+                        }
+                        if (!empty($fullName) && empty($existingUser->getName())) {
+                            $existingUser->setName($fullName);
+                            $needsUpdate = true;
+                        }
+                    }
+
+                    if ($needsUpdate) {
+                        $this->entityManager->flush();
+                    }
+
                     return $existingUser;
                 }
 
                 // Créer un nouvel utilisateur
                 $user = new User();
                 $user->setEmail($email);
-                $user->setName($googleUser->toArray()['name'] ?? $email);
+
+                // Extraire le prénom et nom depuis les données Google
+                $googleData = $googleUser->toArray();
+                $firstName = $googleData['given_name'] ?? $googleData['first_name'] ?? '';
+                $lastName = $googleData['family_name'] ?? $googleData['last_name'] ?? '';
+                $fullName = $googleData['name'] ?? $email;
+
+                // Si on n'a pas de prénom/nom séparés, essayer de les extraire du nom complet
+                if (empty($firstName) && empty($lastName) && !empty($fullName)) {
+                    $nameParts = explode(' ', $fullName, 2);
+                    $firstName = $nameParts[0] ?? '';
+                    $lastName = $nameParts[1] ?? '';
+                }
+
+                $user->setFirstName($firstName ?: 'Utilisateur');
+                $user->setLastName($lastName ?: 'Google');
+                $user->setName($fullName);
                 $user->setRoles(['ROLE_TEACHER']); // Par défaut enseignant
                 $user->setPassword(''); // Pas de mot de passe pour OAuth
+                $user->setIsActive(true);
 
                 $this->entityManager->persist($user);
                 $this->entityManager->flush();
@@ -73,7 +123,7 @@ class GoogleAuthenticator extends OAuth2Authenticator implements AuthenticationE
     {
         /** @var User $user */
         $user = $token->getUser();
-        
+
         // Rediriger selon le rôle
         if (in_array('ROLE_TEACHER', $user->getRoles(), true)) {
             return new RedirectResponse($this->router->generate('teacher_dashboard_index'));
