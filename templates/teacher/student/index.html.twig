@@ -58,6 +58,7 @@
                 <table>
                     <thead>
                         <tr>
+                            <th>Prénom</th>
                             <th>Nom</th>
                             <th>Email</th>
                             <th>Classe</th>
@@ -68,9 +69,15 @@
                     </thead>
                     <tbody>
                         {% for student in students %}
+                            {% set nameParts = student.name|split(' ') %}
+                            {% set firstName = nameParts[0] ?? '' %}
+                            {% set lastName = nameParts|slice(1)|join(' ') %}
                             <tr>
                                 <td>
-                                    <strong>{{ student.name }}</strong>
+                                    <strong>{{ firstName }}</strong>
+                                </td>
+                                <td>
+                                    <strong>{{ lastName }}</strong>
                                 </td>
                                 <td>{{ student.email }}</td>
                                 <td>
@@ -88,7 +95,7 @@
                                     {% endif %}
                                 </td>
                                 <td>
-                                    <span class="badge badge-info">{{ student.submissions|length }} soumission(s)</span>
+                                    <span class="badge badge-info">{{ student.submissions|length }}</span>
                                 </td>
                                 <td>
                                     <div class="table-actions">
