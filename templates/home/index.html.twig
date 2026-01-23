@@ -1,186 +1,199 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}PhotoMaster - Plateforme d'apprentissage de la photographie{% endblock %}
+{% block title %}PhotoMaster - Plateforme d'apprentissage de la photographie
+{% endblock %}
 
 {% block body %}
-    {# Messages flash #}
-    {% for message in app.flashes('success') %}
-        <div class="alert alert-success" style="margin: 20px auto; max-width: 1200px;">{{ message }}</div>
-    {% endfor %}
+	{# Messages flash #}
+	{% for message in app.flashes('success') %}
+		<div class="alert alert-success" style="margin: 20px auto; max-width: 1200px;">{{ message }}</div>
+	{% endfor %}
 
-    {# Hero Section #}
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="hero-title">Apprenez la photographie avec PhotoMaster</h1>
-                <p class="hero-subtitle">La plateforme complète pour les professeurs et les élèves passionnés de photographie</p>
-            </div>
+	{# Hero Section #}
+	<section class="hero">
+		<div class="hero-content">
+			<div class="hero-text">
+				<h1 class="hero-title">Apprenez la photographie avec PhotoMaster</h1>
+				<p class="hero-subtitle">La plateforme complète pour les professeurs et les élèves passionnés de photographie</p>
+			</div>
 
-            <div class="hero-image">
-                <img src="{{ asset('uploads/photos/sicile-5.jpg') }}" alt="PhotoMaster">
-            </div>
-        </div>
-    </section>
+			<div class="hero-image">
+				<img src="{{ asset('uploads/photos/sicile-5.jpg') }}" alt="PhotoMaster">
+			</div>
+		</div>
+	</section>
 
-    {# Features Section #}
-    <section class="features">
-        <div class="container">
-            <h2 class="section-title">Pourquoi choisir PhotoMaster ?</h2>
-            <p class="section-subtitle">Une plateforme pensée pour faciliter l'apprentissage et l'enseignement de la photographie</p>
+	{# Features Section #}
+	<section class="features">
+		<div class="container">
+			<h2 class="section-title">Pourquoi choisir PhotoMaster ?</h2>
+			<p class="section-subtitle">Une plateforme pensée pour faciliter l'apprentissage et l'enseignement de la photographie</p>
 
-            <div class="features-grid">
-                <div class="feature-card">
-                    <h3>Cours interactifs</h3>
-                    <p>Créez et partagez des cours riches en contenu avec vos élèves. Intégrez du texte, des images et des exemples pratiques.</p>
-                </div>
+			<div class="features-grid">
+				<div class="feature-card">
+					<h3>Cours interactifs</h3>
+					<p>Créez et partagez des cours riches en contenu avec vos élèves. Intégrez du texte, des images et des exemples pratiques.</p>
+				</div>
 
-                <div class="feature-card">
-                    <h3>Exercices personnalisés</h3>
-                    <p>Assignez des exercices adaptés au niveau de chaque classe. Suivez les progrès et corrigez les travaux en ligne.</p>
-                </div>
+				<div class="feature-card">
+					<h3>Exercices personnalisés</h3>
+					<p>Assignez des exercices adaptés au niveau de chaque classe. Suivez les progrès et corrigez les travaux en ligne.</p>
+				</div>
 
-                <div class="feature-card">
-                    <h3>Gestion de classes</h3>
-                    <p>Organisez vos élèves en classes par niveau. Gérez facilement les groupes et personnalisez l'enseignement.</p>
-                </div>
+				<div class="feature-card">
+					<h3>Gestion de classes</h3>
+					<p>Organisez vos élèves en classes par niveau. Gérez facilement les groupes et personnalisez l'enseignement.</p>
+				</div>
 
-                <div class="feature-card">
-                    <h3>Suivi des progrès</h3>
-                    <p>Visualisez les statistiques de complétion, identifiez les élèves en difficulté et célébrez les réussites.</p>
-                </div>
+				<div class="feature-card">
+					<h3>Suivi des progrès</h3>
+					<p>Visualisez les statistiques de complétion, identifiez les élèves en difficulté et célébrez les réussites.</p>
+				</div>
 
-                <div class="feature-card">
-                    <h3>Dates limites</h3>
-                    <p>Définissez des échéances pour vos exercices. Les élèves sont notifiés et peuvent gérer leur temps efficacement.</p>
-                </div>
+				<div class="feature-card">
+					<h3>Dates limites</h3>
+					<p>Définissez des échéances pour vos exercices. Les élèves sont notifiés et peuvent gérer leur temps efficacement.</p>
+				</div>
 
-                <div class="feature-card">
-                    <h3>Feedback personnalisé</h3>
-                    <p>Notez et commentez les travaux de vos élèves. Offrez un retour constructif pour les aider à progresser.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+				<div class="feature-card">
+					<h3>Feedback personnalisé</h3>
+					<p>Notez et commentez les travaux de vos élèves. Offrez un retour constructif pour les aider à progresser.</p>
+				</div>
+			</div>
+		</div>
+	</section>
 
-    {# How it works Section #}
-    <section class="how-it-works">
-        <div class="container">
-            <h2 class="section-title">Comment ça marche ?</h2>
+	{# How it works Section #}
+	<section class="how-it-works">
+		<div class="container">
+			<h2 class="section-title">Comment ça marche ?</h2>
 
-            <div class="steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <div class="step-content">
-                        <h3>Créez votre compte</h3>
-                        <p>Inscrivez-vous en tant que professeur ou élève en quelques secondes</p>
-                    </div>
-                </div>
+			<div class="steps">
+				<div class="step">
+					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+					</svg>
+					<div class="step-content">
+						<h3>
+							Créez votre compte</h3>
+						<p>Inscrivez-vous en tant que professeur ou élève en quelques secondes</p>
+					</div>
+				</div>
 
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <div class="step-content">
-                        <h3>Organisez vos classes</h3>
-                        <p>Créez des classes par niveau et invitez vos élèves</p>
-                    </div>
-                </div>
+				<div class="step">
+					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"/>
+					</svg>
+					<div class="step-content">
+						<h3>
+							Organisez vos classes</h3>
+						<p>Créez des classes par niveau et invitez vos élèves</p>
+					</div>
+				</div>
 
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <div class="step-content">
-                        <h3>Partagez du contenu</h3>
-                        <p>Créez des cours et des exercices adaptés à chaque niveau</p>
-                    </div>
-                </div>
+				<div class="step">
+					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z"/>
+					</svg>
+					<div class="step-content">
+						<h3>
+							Partagez du contenu</h3>
+						<p>Créez des cours et des exercices adaptés à chaque niveau</p>
+					</div>
+				</div>
 
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <div class="step-content">
-                        <h3>Suivez les progrès</h3>
-                        <p>Corrigez les travaux et accompagnez vos élèves dans leur progression</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+				<div class="step">
+					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+						<path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
+					</svg>
+					<div class="step-content">
+						<h3>
+							Suivez les progrès</h3>
+						<p>Corrigez les travaux et accompagnez vos élèves dans leur progression</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
 
-    {# Stats Section #}
-    <section class="stats-section">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <div class="stat-number">100%</div>
-                    <div class="stat-label">Gratuit</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-number">∞</div>
-                    <div class="stat-label">Cours illimités</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-number">24/7</div>
-                    <div class="stat-label">Accès permanent</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-number">Multi</div>
-                    <div class="stat-label">Multi-plateforme</div>
-                </div>
-            </div>
-        </div>
-    </section>
+	{# Stats Section #}
+	<section class="stats-section">
+		<div class="container">
+			<div class="stats-grid">
+				<div class="stat-box">
+					<div class="stat-number">100%</div>
+					<div class="stat-label">Gratuit</div>
+				</div>
+				<div class="stat-box">
+					<div class="stat-number">∞</div>
+					<div class="stat-label">Cours illimités</div>
+				</div>
+				<div class="stat-box">
+					<div class="stat-number">24/7</div>
+					<div class="stat-label">Accès permanent</div>
+				</div>
+				<div class="stat-box">
+					<div class="stat-number">Multi</div>
+					<div class="stat-label">Multi-plateforme</div>
+				</div>
+			</div>
+		</div>
+	</section>
 
-    {# CTA Section #}
-    <section class="cta-section">
-        <div class="container">
-            <h2>Prêt à transformer votre enseignement ?</h2>
-            <p>Rejoignez PhotoMaster dès aujourd'hui et offrez à vos élèves une expérience d'apprentissage moderne</p>
-            {% if not app.user %}
-                <a class="button button-cta" href="{{ path('app_login') }}">Commencer gratuitement</a>
-            {% endif %}
-        </div>
-    </section>
+	{# CTA Section #}
+	<section class="cta-section">
+		<div class="container">
+			<h2>Prêt à transformer votre enseignement ?</h2>
+			<p>Rejoignez PhotoMaster dès aujourd'hui et offrez à vos élèves une expérience d'apprentissage moderne</p>
+			{% if not app.user %}
+				<a class="button button-cta" href="{{ path('app_login') }}">Commencer gratuitement</a>
+			{% endif %}
+		</div>
+	</section>
 
-    {# Contact Section #}
-    <section class="contact-section" id="contact">
-        <div class="container">
-            <h2 class="section-title">Contactez-nous</h2>
-            <p class="section-subtitle">Une question ? Une suggestion ? N'hésitez pas à nous écrire !</p>
+	{# Contact Section #}
+	<section class="contact-section" id="contact">
+		<div class="container">
+			<h2 class="section-title">Contactez-nous</h2>
+			<p class="section-subtitle">Une question ? Une suggestion ? N'hésitez pas à nous écrire !</p>
 
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Informations</h3>
-                    <div class="contact-item">
-                        <strong>Email :</strong>
-                        <p>contact@photomaster.fr</p>
-                    </div>
-                    <div class="contact-item">
-                        <strong>Téléphone :</strong>
-                        <p>+33 1 23 45 67 89</p>
-                    </div>
-                    <div class="contact-item">
-                        <strong>Horaires :</strong>
-                        <p>Lundi - Vendredi : 9h - 18h</p>
-                    </div>
-                </div>
+			<div class="contact-content">
+				<div class="contact-info">
+					<h3>Informations</h3>
+					<div class="contact-item">
+						<strong>Email :</strong>
+						<p>contact@photomaster.fr</p>
+					</div>
+					<div class="contact-item">
+						<strong>Téléphone :</strong>
+						<p>+33 1 23 45 67 89</p>
+					</div>
+					<div class="contact-item">
+						<strong>Horaires :</strong>
+						<p>Lundi - Vendredi : 9h - 18h</p>
+					</div>
+				</div>
 
-                <form class="contact-form" method="post" action="{{ path('contact') }}">
-                    <div class="form-group">
-                        <label for="name">Nom complet *</label>
-                        <input type="text" id="name" name="name" required placeholder="Votre nom">
-                    </div>
+				<form class="contact-form" method="post" action="{{ path('contact') }}">
+					<div class="form-group">
+						<label for="name">Nom complet *</label>
+						<input type="text" id="name" name="name" required placeholder="Votre nom">
+					</div>
 
-                    <div class="form-group">
-                        <label for="email">Email *</label>
-                        <input type="email" id="email" name="email" required placeholder="votre@email.com">
-                    </div>
+					<div class="form-group">
+						<label for="email">Email *</label>
+						<input type="email" id="email" name="email" required placeholder="votre@email.com">
+					</div>
 
-                    <div class="form-group">
-                        <label for="message">Message *</label>
-                        <textarea id="message" name="message" rows="6" required placeholder="Votre message..."></textarea>
-                    </div>
+					<div class="form-group">
+						<label for="message">Message *</label>
+						<textarea id="message" name="message" rows="6" required placeholder="Votre message..."></textarea>
+					</div>
 
-                    <button type="submit" class="button button-primary">Envoyer le message</button>
-                </form>
-            </div>
-        </div>
-    </section>
+					<button type="submit" class="button button-primary">Envoyer le message</button>
+				</form>
+			</div>
+		</div>
+	</section>
 
 {% endblock %}

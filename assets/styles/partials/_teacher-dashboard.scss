@@ -30,6 +30,7 @@
     padding: $spacing-lg;
     display: flex;
     align-items: center;
+    color: $color-text-dark!important;
     gap: $spacing-md;
 }
 
@@ -54,11 +55,9 @@
 }
 
 .stat-label {
-    font-size: $font-size-sm;
-    color: $color-text-muted;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    font-weight: 600;
+    font-size: 1em;
+        color: $color-blue;
+        text-transform: initial;
 }
 
 // Sections du dashboard
