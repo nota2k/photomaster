@@ -55,15 +55,13 @@
 
 		{% if mySubmissions is not empty %}
 			<div class="submissions-section">
-				<h2>Mes soumissions</h2>
+				<h2>TP</h2>
 				{% for submission in mySubmissions %}
 					<div
 						class="submission-layout">
 						{# Colonne gauche : Métadonnées et commentaire #}
 						<div class="submission-sidebar">
 							<div class="submission-header-compact">
-								<h3>{{ submission.originalFilename }}</h3>
-								<p class="text-muted small">{{ submission.submittedAt|date('d/m/Y à H:i') }}</p>
 								{% if submission.grade %}
 									<span class="badge badge-success">Noté:
 										{{ submission.grade }}/20</span>

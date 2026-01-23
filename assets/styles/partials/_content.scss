@@ -125,17 +125,22 @@ trix-toolbar {
 // Submission detail (student view) - New Layout
 .submissions-section {
     margin: $spacing-2xl 0;
+
+    h2 {
+        margin-bottom: $spacing-lg;
+        text-align: center;
+        font-size: 60px;
+    }
 }
 
 .submission-layout {
     display: grid;
     grid-template-columns: 400px 1fr;
     gap: $spacing-lg;
-    background: white;
-    border-radius: $border-radius-lg;
+    border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    margin-bottom: $spacing-2xl;
+    margin-bottom: 48px;
+    background: #98acba;
 
     @media (max-width: 1024px) {
         grid-template-columns: 1fr;
@@ -144,11 +149,15 @@ trix-toolbar {
 
 // Colonne gauche : Sidebar avec métadonnées
 .submission-sidebar {
-    background: #e5e7eb;
-    padding: $spacing-lg;
+    // background: #e5e7eb;
+    padding: $spacing-lg $spacing-lg $spacing-lg 60px;
     display: flex;
     flex-direction: column;
     gap: $spacing-md;
+
+    @media screen and (max-width: 768px) {
+        padding: $spacing-lg;
+    }
 }
 
 .submission-header-compact {
@@ -265,13 +274,11 @@ trix-toolbar {
     background: white;
     padding: $spacing-md;
     border-radius: $border-radius;
-    border: 2px solid #fbbf24;
-    background: #fef3c7;
 
     p {
         margin: 0;
-        color: #78350f;
         line-height: 1.6;
+        font-style: italic;
     }
 }
 
@@ -325,7 +332,7 @@ trix-toolbar {
 
 .status-pending {
     strong {
-        color: $color-warning;
+        // color: $color-warning;
         display: block;
         margin-bottom: $spacing-xs;
     }
@@ -344,16 +351,20 @@ trix-toolbar {
 
 // Colonne droite : Aperçu photo
 .submission-preview {
-    background: #f3f4f6;
+    // background: #f3f4f6;
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 500px;
     position: relative;
-    padding: $spacing-lg;
+    padding: $spacing-lg 60px $spacing-lg $spacing-lg;
 
     @media (max-width: 1024px) {
         min-height: 400px;
+    }
+
+    @media screen and (max-width: 768px) {
+        padding: $spacing-lg;
     }
 }
 
@@ -520,9 +531,6 @@ trix-toolbar {
 
 .metadata-section {
     background: $color-bg-light;
-    padding: $spacing-md;
-    border-radius: $border-radius;
-    border-left: 3px solid $color-primary;
 
     h4 {
         margin: 0 0 $spacing-md 0;
@@ -618,7 +626,8 @@ trix-toolbar {
 
 // Section désactivée (déjà soumis)
 .upload-section-disabled {
-    margin: $spacing-2xl 0;
+    margin: 0 auto$spacing-2xl auto;
+    max-width: 1200px;
 }
 
 .already-submitted-message {
