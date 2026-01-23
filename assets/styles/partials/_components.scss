@@ -2,6 +2,54 @@
 // Components
 // ============================================
 
+// Scroll to top button
+.scroll-to-top {
+    position: fixed;
+    bottom: $spacing-lg;
+    right: $spacing-lg;
+    width: 48px;
+    height: 48px;
+    background: $color-primary;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 99;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, background-color 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    &:hover {
+        background: darken($color-primary, 10%);
+    }
+
+    &--visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    @media (max-width: 768px) {
+        width: 44px;
+        height: 44px;
+        bottom: $spacing-md;
+        right: $spacing-md;
+
+        svg {
+            width: 20px;
+            height: 20px;
+        }
+    }
+}
+
 // Progress bars
 .progress-bar-container {
     width: 100%;
