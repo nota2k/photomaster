@@ -1,25 +1,34 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Exercices - Eleve{% endblock %}
+{% block title %}Exercices - Eleve
+{% endblock %}
 
 {% block body %}
-    <div class="container">
-    <div class="header-banner">
-        <h1>Exercices disponibles</h1>
-    </div>
+	<div class="header-banner">
+		<div class="contained">
+			<h1>Exercices disponibles</h1>
+			<div class="actions">
+				<a class="button button-secondary" href="{{ path('student_dashboard') }}">← Tableau de bord</a>
+			</div>
+		</div>
 
-        {% if exercises is empty %}
-            <p>Aucun exercice disponible.</p>
-        {% else %}
-            <div class="card-list">
-                {% for exercise in exercises %}
-                    <div class="card">
-                        <h2>{{ exercise.title }}</h2>
-                        <p>Niveau: {{ exercise.level.label }}</p>
-                        <a href="{{ path('student_exercise_show', {id: exercise.id}) }}">Voir</a>
-                    </div>
-                {% endfor %}
-            </div>
-        {% endif %}
-    </div>
+	</div>
+	<div class="container">
+
+
+		{% if exercises is empty %}
+			<p>Aucun exercice disponible.</p>
+		{% else %}
+			<div class="card-list">
+				{% for exercise in exercises %}
+					<div class="card">
+						<h2>{{ exercise.title }}</h2>
+						<p>Niveau:
+							{{ exercise.level.label }}</p>
+						<a href="{{ path('student_exercise_show', {id: exercise.id}) }}">Voir</a>
+					</div>
+				{% endfor %}
+			</div>
+		{% endif %}
+	</div>
 {% endblock %}
