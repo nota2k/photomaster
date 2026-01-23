@@ -5,22 +5,6 @@
 {% block stylesheets %}
     {{ parent() }}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/trix@2.1.7/dist/trix.min.css">
-    <style>
-        trix-toolbar .trix-button-group--file-tools {
-            display: none;
-        }
-        trix-editor {
-            min-height: 300px;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            padding: 12px;
-        }
-        trix-toolbar {
-            border: 1px solid #d1d5db;
-            border-radius: 6px 6px 0 0;
-            margin-bottom: -1px;
-        }
-    </style>
 {% endblock %}
 
 {% block body %}
@@ -43,16 +27,30 @@
                 <p class="form-help">Date limite pour rendre l'exercice (optionnel)</p>
             </div>
 
+            {% if form.classe is defined %}
+                {{ form_row(form.classe) }}
+            {% endif %}
+
             <div class="form-group" data-controller="trix">
                 {{ form_label(form.instructions) }}
                 {{ form_widget(form.instructions, {'attr': {'style': 'display: none;'}}) }}
                 <trix-editor input="{{ form.instructions.vars.id }}"></trix-editor>
                 {{ form_errors(form.instructions) }}
-                <p class="form-help">Décrivez l'exercice et donnez les consignes aux étudiants. Vous pouvez ajouter des images.</p>
+
+                <div class="trix-editor-help">
+                    <strong>Utilisation de l'éditeur :</strong>
+                    <ul style="margin: 8px 0; padding-left: 20px;">
+                        <li><strong>Titres :</strong> Utilisez les boutons <strong>H2</strong> (Titre 1) et <strong>H3</strong> (Titre 2) pour structurer vos consignes</li>
+                        <li><strong>Images :</strong> Glissez-déposez une image directement dans l'éditeur</li>
+                        <li><strong>Taille d'image :</strong> Boutons <strong>S, M, L, XL</strong> (25%, 50%, 75%, 100%)</li>
+                        <li><strong>Alignement :</strong> Boutons <strong>←, ↔, →</strong> (gauche, centre, droite)</li>
+                        <li>Cliquez sur une image pour la sélectionner avant de modifier sa taille ou son alignement</li>
+                    </ul>
+                </div>
             </div>
 
             <div class="form-actions">
-                <button class="button" type="submit">Enregistrer</button>
+                <button class="button button--primary" type="submit">Enregistrer</button>
                 <a class="button button-secondary" href="{{ path('teacher_exercise_index') }}">Annuler</a>
             </div>
         {{ form_end(form) }}

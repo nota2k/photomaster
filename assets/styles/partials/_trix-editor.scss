@@ -1,0 +1,479 @@
+// ============================================
+// Trix Editor - Styles personnalisés
+// ============================================
+
+// Styles de base pour l'éditeur
+trix-editor {
+    min-height: 600px;
+    border: 1px solid $color-border;
+    padding: $spacing-md;
+    background: white;
+
+    &:focus {
+        outline: none;
+        border-color: $color-primary;
+    }
+
+    // Styles pour les paragraphes
+    p {
+        margin: $spacing-sm 0;
+        line-height: 1.6;
+
+        &:first-child {
+            margin-top: 0;
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    // Styles pour les titres (jamais dans des <p>)
+    h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: $color-text-dark;
+        margin: $spacing-lg 0 $spacing-md 0;
+        line-height: 1.3;
+        display: block;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    h3 {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: $color-text-dark;
+        margin: $spacing-md 0 $spacing-sm 0;
+        line-height: 1.4;
+        display: block;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    // Empêcher les titres d'être dans des paragraphes (au cas où)
+    p h2,
+    p h3 {
+        display: block;
+        margin-left: -$spacing-md;
+        margin-right: -$spacing-md;
+    }
+
+    // Supprimer les marges des div (au cas où)
+    div {
+        margin: 0;
+    }
+}
+
+trix-toolbar {
+    border: 1px solid $color-border;
+    border-bottom: none;
+    background: $color-bg-light;
+
+    .trix-button-group {
+        border: none;
+    }
+}
+
+// ============================================
+// Boutons personnalisés pour les titres
+// ============================================
+
+.trix-button-group--heading-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: $spacing-sm;
+    padding-left: $spacing-sm;
+    border-left: 1px solid $color-border;
+
+    .trix-button {
+        background: white;
+        border: 1px solid $color-border;
+        padding: 6px 10px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+
+        &:hover {
+            background-color: lighten($color-primary, 45%);
+            border-color: $color-primary;
+        }
+
+        &.trix-active {
+            background-color: $color-primary;
+            border-color: $color-primary;
+
+            .trix-button__label {
+                color: white;
+            }
+        }
+
+        .trix-button__label {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: $color-text-dark;
+        }
+    }
+}
+
+// ============================================
+// Boutons personnalisés pour les images
+// ============================================
+
+.trix-button-group--image-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: $spacing-sm;
+    padding-left: $spacing-sm;
+    border-left: 1px solid $color-border;
+
+    .trix-button {
+        background: white;
+        border: 1px solid $color-border;
+        padding: 6px 10px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+
+        &:hover {
+            background-color: lighten($color-primary, 45%);
+            border-color: $color-primary;
+        }
+
+        &:active {
+            background-color: lighten($color-primary, 40%);
+        }
+
+        .trix-button__label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: $color-text-dark;
+        }
+    }
+
+    .trix-button-group-spacer {
+        width: 1px;
+        height: 24px;
+        background: $color-border;
+        margin: 0 $spacing-xs;
+    }
+}
+
+// ============================================
+// Styles des images dans l'éditeur et l'affichage
+// ============================================
+
+// Styles pour les images dans l'éditeur Trix
+trix-editor,
+.course-content,
+.trix-content {
+    // Images directes (sans attachment)
+    figure.trix-image,
+    figure[data-trix-attachment] {
+        margin: $spacing-lg 0;
+        padding: 0;
+        display: block;
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border: 1px solid $color-border;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        figcaption {
+            margin-top: $spacing-sm;
+            font-size: 0.9rem;
+            color: $color-text-muted;
+            font-style: italic;
+            text-align: center;
+        }
+    }
+
+    // Images directes sans figure
+    img[data-image-size] {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border: 1px solid $color-border;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        margin: $spacing-lg auto;
+    }
+
+    // Tailles d'images
+    figure.trix-image--small,
+    img[data-image-size="small"] {
+        img,
+        & {
+            width: 25%;
+            min-width: 200px;
+        }
+    }
+
+    figure.trix-image--medium,
+    img[data-image-size="medium"] {
+        img,
+        & {
+            width: 50%;
+            min-width: 300px;
+        }
+    }
+
+    figure.trix-image--large,
+    img[data-image-size="large"] {
+        img,
+        & {
+            width: 75%;
+            min-width: 400px;
+        }
+    }
+
+    figure.trix-image--full,
+    img[data-image-size="full"] {
+        img,
+        & {
+            width: 100%;
+        }
+    }
+
+    // Alignements
+    figure.trix-image--left,
+    img[data-image-align="left"] {
+        text-align: left;
+        display: block;
+
+        img,
+        & {
+            margin-left: 0;
+            margin-right: auto;
+        }
+    }
+
+    figure.trix-image--center,
+    img[data-image-align="center"] {
+        text-align: center;
+        display: block;
+
+        img,
+        & {
+            margin-left: auto;
+            margin-right: auto;
+        }
+    }
+
+    figure.trix-image--right,
+    img[data-image-align="right"] {
+        text-align: right;
+        display: block;
+
+        img,
+        & {
+            margin-left: auto;
+            margin-right: 0;
+        }
+    }
+}
+
+// ============================================
+// Styles spécifiques pour l'affichage du contenu
+// ============================================
+
+.course-content,
+.trix-content {
+    // Styles pour les paragraphes dans le contenu affiché
+    p {
+        margin: $spacing-md 0;
+        line-height: 1.7;
+        color: $color-text-dark;
+
+        &:first-child {
+            margin-top: 0;
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    // Styles pour les titres dans le contenu affiché (toujours en blocs directs)
+    h2 {
+        font-size: 2rem;
+        font-weight: 500;
+        color: $color-text-dark;
+        margin: $spacing-xl 0 $spacing-lg 0;
+        line-height: 1.3;
+        padding-bottom: $spacing-sm;
+        border-bottom: 2px solid $color-primary;
+        display: block;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    h3 {
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: $color-text-dark;
+        margin: $spacing-lg 0 $spacing-md 0;
+        line-height: 1.4;
+        display: block;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    // Empêcher absolument les titres dans des paragraphes
+    p h2,
+    p h3 {
+        display: block;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    // Espacement entre titre et paragraphe suivant
+    h2 + p,
+    h3 + p {
+        margin-top: $spacing-md;
+    }
+
+    // Assurer que les images sont bien affichées dans le contenu final
+    figure[data-trix-attachment],
+    figure {
+        margin: $spacing-xl 0;
+
+        img {
+            transition: opacity 0.3s ease;
+
+            &:hover {
+                opacity: 0.95;
+            }
+        }
+    }
+
+    // Responsive : sur mobile, toutes les images prennent 100% de largeur
+    @media (max-width: 768px) {
+        figure[data-trix-attachment],
+        figure {
+            img {
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+        }
+    }
+}
+
+// ============================================
+// Indicateur de sélection d'image
+// ============================================
+
+trix-editor {
+    figure.trix-image,
+    figure[data-trix-attachment],
+    img[data-image-size] {
+        position: relative;
+        cursor: pointer;
+        transition: opacity 0.3s ease;
+
+        &:hover {
+            opacity: 0.9;
+        }
+
+        // Indicateur visuel lors de la sélection
+        &::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border: 2px solid transparent;
+            pointer-events: none;
+            transition: border-color 0.3s ease;
+        }
+
+        &:hover::before {
+            border-color: $color-primary;
+        }
+    }
+}
+
+// ============================================
+// Barre de progression pour l'upload
+// ============================================
+
+trix-editor {
+    .attachment {
+        &--preview {
+            opacity: 0.6;
+        }
+
+        &__progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: $color-primary;
+            transition: width 0.3s ease;
+        }
+    }
+}
+
+// ============================================
+// Messages d'aide
+// ============================================
+
+.trix-editor-help {
+    margin-top: $spacing-sm;
+    padding: $spacing-sm $spacing-md;
+    background: lighten($color-primary, 45%);
+    border: 1px solid $color-primary;
+    font-size: 0.9rem;
+    color: $color-text-dark;
+
+    strong {
+        color: $color-primary;
+        font-weight: 600;
+    }
+}
+
+
+form[name="exercise"] {
+    > div{
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-sm;
+        margin-bottom: $spacing-md;
+    }
+    label{
+        font-size:20px;
+        font-weight: 600;
+    }
+
+    input,select{
+        height: 30px;
+        padding: 0 10px;
+        border: 1px solid $color-border;
+        border-radius: $border-radius;
+        font-size: 16px;
+    }
+
+    textarea{
+        padding: 10px;
+    }
+
+    input[type="date"]{
+        height: 30px;
+        padding: 0 10px;
+        border: 1px solid $color-border;
+        border-radius: $border-radius;
+        font-size: 16px;
+    }
+}

@@ -88,7 +88,15 @@ class TeacherDashboardController extends AbstractController
 
         // Statistiques générales
         $totalExercises = count($allExercises);
-        $totalStudents = $userRepository->count(['teacher' => $teacher, 'roles' => ['ROLE_STUDENT']]);
+
+        // Compter les élèves correctement (ceux qui ont ce professeur assigné)
+        $totalStudents = $userRepository->createQueryBuilder('u')
+            ->select('COUNT(u.id)')
+            ->where('u.teacher = :teacher')
+            ->setParameter('teacher', $teacher)
+            ->getQuery()
+            ->getSingleScalarResult();
+
         $totalSubmissions = $submissionRepository->createQueryBuilder('s')
             ->select('COUNT(s.id)')
             ->join('s.exercise', 'e')

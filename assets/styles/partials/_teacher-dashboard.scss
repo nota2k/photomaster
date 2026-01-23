@@ -304,4 +304,13 @@
     font-weight: 600;
     text-align: center;
     font-size: $font-size-base;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    flex-direction: column;
+
+    svg {
+        width: 34px;
+    }
 }

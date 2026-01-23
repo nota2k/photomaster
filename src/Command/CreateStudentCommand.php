@@ -33,6 +33,7 @@ class CreateStudentCommand extends Command
             ->addArgument('password', InputArgument::REQUIRED, 'Mot de passe')
             ->addArgument('name', InputArgument::OPTIONAL, 'Nom de l\'élève', 'Élève')
             ->addArgument('level', InputArgument::OPTIONAL, 'Niveau (beginner/intermediate/advanced)', 'beginner')
+            ->addArgument('teacher-email', InputArgument::OPTIONAL, 'Email du professeur', 'root@gmail.com')
         ;
     }
 
@@ -43,11 +44,25 @@ class CreateStudentCommand extends Command
         $password = $input->getArgument('password');
         $name = $input->getArgument('name');
         $levelValue = $input->getArgument('level');
+        $teacherEmail = $input->getArgument('teacher-email');
 
         // Vérifier si l'utilisateur existe déjà
         $existingUser = $this->entityManager->getRepository(User::class)->findOneBy(['email' => $email]);
         if ($existingUser) {
             $io->error(sprintf('Un utilisateur avec l\'email "%s" existe déjà.', $email));
+            return Command::FAILURE;
+        }
+
+        // Trouver le professeur
+        $teacher = $this->entityManager->getRepository(User::class)->findOneBy(['email' => $teacherEmail]);
+        if (!$teacher) {
+            $io->error(sprintf('Aucun professeur trouvé avec l\'email "%s".', $teacherEmail));
+            $io->info('Créez d\'abord un professeur avec : php bin/console app:create-teacher');
+            return Command::FAILURE;
+        }
+
+        if (!in_array('ROLE_TEACHER', $teacher->getRoles(), true)) {
+            $io->error(sprintf('L\'utilisateur "%s" n\'est pas un professeur.', $teacherEmail));
             return Command::FAILURE;
         }
 
@@ -65,6 +80,7 @@ class CreateStudentCommand extends Command
         $student->setName($name);
         $student->setRoles(['ROLE_STUDENT']);
         $student->setLevel($level);
+        $student->setTeacher($teacher);
 
         $hashedPassword = $this->passwordHasher->hashPassword($student, $password);
         $student->setPassword($hashedPassword);
@@ -79,6 +95,7 @@ class CreateStudentCommand extends Command
                 ['Email', $email],
                 ['Nom', $name],
                 ['Niveau', $level->label()],
+                ['Professeur', sprintf('%s (%s)', $teacher->getName(), $teacher->getEmail())],
                 ['Rôles', 'ROLE_STUDENT'],
             ]
         );

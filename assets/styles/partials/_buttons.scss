@@ -36,9 +36,20 @@
 
 .button-danger {
     background: $color-danger;
+    display: flex;
+    margin:0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-xs;
 
     &:hover {
         background: darken($color-danger, 10%);
+    }
+
+    svg {
+        width: 24px;
+        height: 24px;
+        margin-right: 10px;
     }
 }
 

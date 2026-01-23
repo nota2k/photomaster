@@ -1,133 +1,152 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ exercise.title }} - Prévisualisation{% endblock %}
+{% block title %}
+	{{ exercise.title }}
+	- Prévisualisation
+{% endblock %}
 
 {% block body %}
-    <div class="container">
-        <div class="header-banner">
-            <div>
-                <h1>{{ exercise.title }}</h1>
-                <p class="course-meta">
-                    <span class="badge">{{ exercise.level.label }}</span>
-                    {% if exercise.classe %}
-                        <span class="badge badge-info">{{ exercise.classe.name }}</span>
-                    {% else %}
-                        <span class="badge">Tous les élèves du niveau</span>
-                    {% endif %}
-                    {% if exercise.dueDate %}
-                        {% if exercise.isOverdue %}
-                            <span class="badge badge-danger">Échue le {{ exercise.dueDate|date('d/m/Y') }}</span>
-                        {% else %}
-                            <span class="badge badge-success">Échéance : {{ exercise.dueDate|date('d/m/Y') }}</span>
-                        {% endif %}
-                    {% endif %}
-                </p>
-                <p class="course-meta">
-                    <span class="text-muted">Créé le {{ exercise.createdAt|date('d/m/Y à H:i') }}</span>
-                    {% if exercise.updatedAt != exercise.createdAt %}
-                        <span class="text-muted">• Modifié le {{ exercise.updatedAt|date('d/m/Y à H:i') }}</span>
-                    {% endif %}
-                </p>
-            </div>
-            <div class="actions">
-                <a class="button" href="{{ path('teacher_exercise_edit', {id: exercise.id}) }}">Modifier</a>
-                <a class="button button-secondary" href="{{ path('teacher_exercise_index') }}">← Retour</a>
-            </div>
-        </div>
+	<div class="container">
+		<div class="header-banner">
+			<div>
+				<h1>{{ exercise.title }}</h1>
+				<p class="course-meta">
+					<span class="badge">{{ exercise.level.label }}</span>
+					{% if exercise.classe %}
+						<span class="badge badge-info">{{ exercise.classe.name }}</span>
+					{% else %}
+						<span class="badge">Tous les élèves du niveau</span>
+					{% endif %}
+					{% if exercise.dueDate %}
+						{% if exercise.isOverdue %}
+							<span class="badge badge-danger">Échue le
+								{{ exercise.dueDate|date('d/m/Y') }}</span>
+						{% else %}
+							<span class="badge badge-success">Échéance :
+								{{ exercise.dueDate|date('d/m/Y') }}</span>
+						{% endif %}
+					{% endif %}
+				</p>
+				<p class="course-meta">
+					<span class="text-muted">Créé le
+						{{ exercise.createdAt|date('d/m/Y à H:i') }}</span>
+					{% if exercise.updatedAt != exercise.createdAt %}
+						<span class="text-muted">• Modifié le
+							{{ exercise.updatedAt|date('d/m/Y à H:i') }}</span>
+					{% endif %}
+				</p>
+			</div>
+			<div class="actions">
+				<a class="button" href="{{ path('teacher_exercise_edit', {id: exercise.id}) }}">Modifier</a>
+				<a class="button button-secondary" href="{{ path('teacher_exercise_index') }}">← Retour</a>
+			</div>
+		</div>
 
-        <div class="preview-banner">
-            Mode prévisualisation - Voici comment les étudiants verront cet exercice
-        </div>
+		<div class="preview-banner">
+			Mode prévisualisation - Voici comment les étudiants verront cet exercice
+		</div>
 
-        <div class="course-content">
-            <h2>Description et consignes</h2>
-            {% if exercise.instructions %}
-                {{ exercise.instructions|raw }}
-            {% else %}
-                <p class="text-muted">Aucune description pour cet exercice.</p>
-            {% endif %}
-        </div>
+		<div class="course-content">
+			<h2>Description et consignes</h2>
+			{% if exercise.instructions %}
+				{{ exercise.instructions|raw }}
+			{% else %}
+				<p class="text-muted">Aucune description pour cet exercice.</p>
+			{% endif %}
+		</div>
 
-        <div class="course-content">
-            <h2>Soumissions des étudiants</h2>
+		<div class="course-content">
+			<h2>Soumissions des étudiants</h2>
 
-            {% if exercise.classe %}
-                {% set totalStudents = exercise.classe.students|length %}
-            {% else %}
-                {% set totalStudents = exercise.teacher.students|filter(s => s.level == exercise.level)|length %}
-            {% endif %}
-            {% set submittedCount = exercise.submissions|length %}
-            {% set completionRate = totalStudents > 0 ? (submittedCount / totalStudents * 100)|round : 0 %}
+			{% if exercise.classe %}
+				{% set totalStudents = exercise.classe.students|length %}
+			{% else %}
+				{% set totalStudents = exercise.teacher.students|filter(s => s.level == exercise.level)|length %}
+			{% endif %}
+			{% set submittedCount = exercise.submissions|length %}
+			{% set completionRate = totalStudents > 0 ? (submittedCount / totalStudents * 100)|round : 0 %}
 
-            <div class="stats-bar">
-                <div class="stat-item">
-                    <div class="stat-value">{{ submittedCount }}/{{ totalStudents }}</div>
-                    <div class="stat-label">Élèves ayant rendu</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-value">{{ completionRate }}%</div>
-                    <div class="stat-label">Taux de complétion</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-value">{{ totalStudents - submittedCount }}</div>
-                    <div class="stat-label">En attente</div>
-                </div>
-            </div>
+			<div class="stats-bar">
+				<div class="stat-item">
+					<div class="stat-value">{{ submittedCount }}/{{ totalStudents }}</div>
+					<div class="stat-label">Élèves ayant rendu</div>
+				</div>
+				<div class="stat-item">
+					<div class="stat-value">{{ completionRate }}%</div>
+					<div class="stat-label">Taux de complétion</div>
+				</div>
+				<div class="stat-item">
+					<div class="stat-value">{{ totalStudents - submittedCount }}</div>
+					<div class="stat-label">En attente</div>
+				</div>
+			</div>
 
-            {% if totalStudents > 0 %}
-                <div class="progress-bar-container progress-bar-large">
-                    <div class="progress-bar" style="width: {{ completionRate }}%"></div>
-                </div>
-            {% endif %}
+			{% if totalStudents > 0 %}
+				<div class="progress-bar-container progress-bar-large">
+					<div class="progress-bar" style="width: {{ completionRate }}%"></div>
+				</div>
+			{% endif %}
 
-            {% if exercise.submissions is empty %}
-                <p class="empty-state">Aucune soumission pour le moment.</p>
-            {% else %}
-                <div class="submissions-list">
-                    {% for submission in exercise.submissions %}
-                        <div class="submission-card">
-                            <div class="submission-header">
-                                <div>
-                                    <h3>{{ submission.student.name }}</h3>
-                                    <p class="text-muted small">Envoyée le {{ submission.submittedAt|date('d/m/Y à H:i') }}</p>
-                                </div>
-                                <div>
-                                    {% if submission.grade %}
-                                        <span class="badge badge-success">Noté: {{ submission.grade }}/20</span>
-                                    {% else %}
-                                        <span class="badge badge-warning">À noter</span>
-                                    {% endif %}
-                                </div>
-                            </div>
-                            <div class="submission-body">
-                                <p><strong>Fichier:</strong> {{ submission.originalFilename }}</p>
-                                {% if submission.metadata %}
-                                    <p class="text-muted small">
-                                        Taille: {{ (submission.metadata.filesize / 1024)|round(2) }} Ko •
-                                        Type: {{ submission.metadata.mime }}
-                                    </p>
-                                {% endif %}
-                                {% if submission.comment %}
-                                    <p><strong>Commentaire:</strong> {{ submission.comment }}</p>
-                                {% endif %}
-                            </div>
-                            <div class="submission-actions">
-                                <a class="button button-small" href="{{ path('teacher_exercise_review', {id: submission.id}) }}">
-                                    {{ submission.grade ? 'Modifier la note' : 'Noter' }}
-                                </a>
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
-            {% endif %}
-        </div>
+			{% if exercise.submissions is empty %}
+				<p class="empty-state">Aucune soumission pour le moment.</p>
+			{% else %}
+				<div class="submissions-list">
+					{% for submission in exercise.submissions %}
+						<div class="submission-card">
+							<div class="submission-header">
+								<div>
+									<h3>{{ submission.student.name }}</h3>
+									<p class="text-muted small">Envoyée le
+										{{ submission.submittedAt|date('d/m/Y à H:i') }}</p>
+								</div>
+								<div>
+									{% if submission.grade %}
+										<span class="badge badge-success">Noté:
+											{{ submission.grade }}/20</span>
+									{% else %}
+										<span class="badge badge-warning">À noter</span>
+									{% endif %}
+								</div>
+							</div>
+							<div class="submission-body">
+								<p>
+									<strong>Fichier:</strong>
+									{{ submission.originalFilename }}</p>
+								{% if submission.metadata %}
+									<p class="text-muted small">
+										Taille:
+										{{ (submission.metadata.filesize / 1024)|round(2) }}
+										Ko •
+										                                        Type:
+										{{ submission.metadata.mime }}
+									</p>
+								{% endif %}
+								{% if submission.comment %}
+									<p>
+										<strong>Commentaire:</strong>
+										{{ submission.comment }}</p>
+								{% endif %}
+							</div>
+							<div class="submission-actions">
+								<a class="button button-small" href="{{ path('teacher_exercise_review', {id: submission.id}) }}">
+									{{ submission.grade ? 'Modifier la note' : 'Noter' }}
+								</a>
+							</div>
+						</div>
+					{% endfor %}
+				</div>
+			{% endif %}
+		</div>
 
-        <div class="danger-zone">
-            <h3>Zone dangereuse</h3>
-            <form method="post" action="{{ path('teacher_exercise_delete', {id: exercise.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet exercice ? Toutes les soumissions seront également supprimées. Cette action est irréversible.');">
-                <input type="hidden" name="_token" value="{{ csrf_token('delete-exercise-' ~ exercise.id) }}">
-                <button class="button button-danger" type="submit">Supprimer cet exercice</button>
-            </form>
-        </div>
-    </div>
+		<div class="danger-zone">
+			<form method="post" action="{{ path('teacher_exercise_delete', {id: exercise.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet exercice ? Toutes les soumissions seront également supprimées. Cette action est irréversible.');">
+				<input type="hidden" name="_token" value="{{ csrf_token('delete-exercise-' ~ exercise.id) }}">
+				<button class="button button-danger" type="submit">
+					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+						<path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/>
+					</svg>
+					Supprimer cet exercice</button>
+			</form>
+		</div>
+	</div>
 {% endblock %}
