@@ -10,6 +10,7 @@ parameters:
     course_images_dir: '%kernel.project_dir%/public/uploads/course_images'
     raw_uploads_dir: '%kernel.project_dir%/public/uploads/photos'
     temp_uploads_dir: '%kernel.project_dir%/public/uploads/temp'
+    inspiration_images_dir: '%kernel.project_dir%/public/uploads/inspiration'
 
 services:
     # default configuration for services in *this* file
@@ -19,6 +20,7 @@ services:
         bind:
             $courseImagesDir: '%course_images_dir%'
             $rawUploadsDir: '%raw_uploads_dir%'
+            $inspirationImagesDir: '%inspiration_images_dir%'
 
     # makes classes in src/ available to be used as services
     # this creates a service per class whose id is the fully-qualified class name

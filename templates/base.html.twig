@@ -57,11 +57,13 @@
                         <a href="{{ path('teacher_exercise_index') }}" class="{{ currentRoute starts with 'teacher_exercise' ? 'active' : '' }}" data-action="click->mobile-menu#close">Exercices</a>
                         <a href="{{ path('teacher_classe_index') }}" class="{{ currentRoute starts with 'teacher_classe' ? 'active' : '' }}" data-action="click->mobile-menu#close">Classes</a>
                         <a href="{{ path('teacher_student_index') }}" class="{{ currentRoute starts with 'teacher_student' ? 'active' : '' }}" data-action="click->mobile-menu#close">Élèves</a>
+                        <a href="{{ path('inspiration_index') }}" class="{{ currentRoute starts with 'inspiration' ? 'active' : '' }}" data-action="click->mobile-menu#close">Inspiration</a>
                     {% endif %}
                     {% if is_granted('ROLE_STUDENT') %}
                         <a href="{{ path('student_dashboard') }}" class="{{ currentRoute == 'student_dashboard' ? 'active' : '' }}" data-action="click->mobile-menu#close">Tableau de bord</a>
                         <a href="{{ path('student_course_index') }}" class="{{ currentRoute starts with 'student_course' ? 'active' : '' }}" data-action="click->mobile-menu#close">Cours</a>
                         <a href="{{ path('student_exercise_index') }}" class="{{ currentRoute starts with 'student_exercise' ? 'active' : '' }}" data-action="click->mobile-menu#close">Exercices</a>
+                        <a href="{{ path('inspiration_index') }}" class="{{ currentRoute starts with 'inspiration' ? 'active' : '' }}" data-action="click->mobile-menu#close">Inspiration</a>
                     {% endif %}
                     {% if app.user %}
                         <a href="{{ path('profile_show') }}" class="{{ currentRoute starts with 'profile' ? 'active' : '' }}" data-action="click->mobile-menu#close">Mon profil</a>

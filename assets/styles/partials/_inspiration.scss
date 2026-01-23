@@ -1,0 +1,322 @@
+// ============================================
+// Inspiration Gallery Styles
+// ============================================
+
+// Galerie masonry
+.inspiration-gallery {
+    column-count: 4;
+    column-gap: $spacing-lg;
+    margin-top: $spacing-xl;
+
+    @media (max-width: 1200px) {
+        column-count: 3;
+    }
+
+    @media (max-width: 768px) {
+        column-count: 2;
+        column-gap: $spacing-md;
+    }
+
+    @media (max-width: 480px) {
+        column-count: 1;
+    }
+}
+
+.inspiration-gallery__item {
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+    break-inside: avoid;
+    margin-bottom: $spacing-lg;
+
+    &:hover {
+        opacity: 0.9;
+    }
+}
+
+.inspiration-gallery__image-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.inspiration-gallery__image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.inspiration-gallery__item:hover .inspiration-gallery__image {
+    transform: scale(1.05);
+}
+
+.inspiration-gallery__caption {
+    margin-top: $spacing-sm;
+    font-size: 0.9rem;
+    color: $color-text-muted;
+    line-height: 1.5;
+}
+
+.inspiration-gallery__empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: $spacing-2xl;
+    color: $color-text-muted;
+}
+
+// Modale
+.inspiration-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+
+    &.is-open {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+.inspiration-modal__content {
+    position: relative;
+    width: 90%;
+    max-width: 1200px;
+    max-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inspiration-modal__image {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    display: none;
+
+    &.is-active {
+        display: block;
+    }
+}
+
+.inspiration-modal__close {
+    position: absolute;
+    top: $spacing-lg;
+    right: $spacing-lg;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    transition: background-color 0.3s ease;
+    z-index: 10000;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    @media (max-width: 768px) {
+        top: $spacing-md;
+        right: $spacing-md;
+        width: 40px;
+        height: 40px;
+
+        svg {
+            width: 20px;
+            height: 20px;
+        }
+    }
+}
+
+.inspiration-modal__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+    z-index: 10000;
+
+    &:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    &:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+    }
+
+    svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    @media (max-width: 768px) {
+        width: 48px;
+        height: 48px;
+
+        svg {
+            width: 24px;
+            height: 24px;
+        }
+    }
+}
+
+.inspiration-modal__nav--prev {
+    left: $spacing-lg;
+
+    @media (max-width: 768px) {
+        left: $spacing-md;
+    }
+}
+
+.inspiration-modal__nav--next {
+    right: $spacing-lg;
+
+    @media (max-width: 768px) {
+        right: $spacing-md;
+    }
+}
+
+.inspiration-modal__caption {
+    position: absolute;
+    bottom: $spacing-xl;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: $spacing-md $spacing-lg;
+    border-radius: $border-radius;
+    max-width: 80%;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.5;
+
+    @media (max-width: 768px) {
+        bottom: $spacing-lg;
+        padding: $spacing-sm $spacing-md;
+        font-size: 0.85rem;
+        max-width: 90%;
+    }
+}
+
+// Page de gestion pour les profs
+.inspiration-manage-gallery {
+    margin-top: $spacing-2xl;
+}
+
+.inspiration-manage-grid {
+    column-count: 4;
+    column-gap: $spacing-md;
+    margin-top: $spacing-lg;
+
+    @media (max-width: 1200px) {
+        column-count: 3;
+    }
+
+    @media (max-width: 768px) {
+        column-count: 2;
+        column-gap: $spacing-sm;
+    }
+
+    @media (max-width: 480px) {
+        column-count: 1;
+    }
+}
+
+.inspiration-manage-item {
+    break-inside: avoid;
+    margin-bottom: $spacing-md;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+}
+
+.inspiration-manage-item__image-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+
+    &:hover .inspiration-manage-item__delete-button {
+        opacity: 1;
+    }
+}
+
+.inspiration-manage-item__image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.inspiration-manage-item__caption {
+    font-size: 0.9rem;
+    color: $color-text-muted;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.inspiration-manage-item__meta {
+    font-size: 0.8rem;
+    color: $color-text-muted;
+    margin-top: auto;
+}
+
+.inspiration-manage-item__delete {
+    position: absolute;
+    top: $spacing-xs;
+    right: $spacing-xs;
+    z-index: 10;
+}
+
+.inspiration-manage-item__delete-button {
+    background: rgba(220, 38, 38, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+    padding: 0;
+
+    &:hover {
+        background: rgba(185, 28, 28, 1);
+    }
+
+    svg {
+        width: 18px;
+        height: 18px;
+    }
+}

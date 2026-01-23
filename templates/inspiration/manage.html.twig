@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gérer les images d'inspiration{% endblock %}
+
+{% block body %}
+    <div class="header-banner">
+        <div class="container">
+            <h1>Gérer les images d'inspiration</h1>
+            <a href="{{ path('inspiration_index') }}" class="button button--secondary">Voir la galerie</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-gallery">
+            <h2 class="form-section__title">Ajouter une image</h2>
+            {{ form_start(form, {'attr': {'class': 'form', 'enctype': 'multipart/form-data'}}) }}
+                <div class="form-group">
+                    {{ form_label(form.imageFile) }}
+                    {{ form_widget(form.imageFile) }}
+                    {{ form_errors(form.imageFile) }}
+                </div>
+
+                <div class="form-group">
+                    {{ form_label(form.caption) }}
+                    {{ form_widget(form.caption) }}
+                    {{ form_errors(form.caption) }}
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="button button--primary">Ajouter l'image</button>
+                </div>
+            {{ form_end(form) }}
+        </div>
+
+        <div class="inspiration-manage-gallery">
+            <h2 class="form-section__title">Images existantes</h2>
+            {% if images|length > 0 %}
+                <div class="inspiration-manage-grid">
+                    {% for image in images %}
+                        <div class="inspiration-manage-item">
+                            <div class="inspiration-manage-item__image-wrapper">
+                                <img src="{{ image.imagePath }}"
+                                     alt="{{ image.caption ?: 'Image d\'inspiration' }}"
+                                     class="inspiration-manage-item__image">
+                                <form method="post"
+                                      action="{{ path('inspiration_delete', {id: image.id}) }}"
+                                      class="inspiration-manage-item__delete"
+                                      onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette image ?');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete-inspiration-' ~ image.id) }}">
+                                    <button type="submit" class="inspiration-manage-item__delete-button" aria-label="Supprimer">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </button>
+                                </form>
+                            </div>
+                            {% if image.caption %}
+                                <p class="inspiration-manage-item__caption">{{ image.caption }}</p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="inspiration-gallery__empty">Aucune image pour le moment.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

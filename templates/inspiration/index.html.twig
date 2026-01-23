@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inspiration{% endblock %}
+
+{% block body %}
+    <div class="header-banner">
+        <div class="container">
+            <h1>Inspiration</h1>
+            <p>Découvrez une collection de photos inspirantes pour nourrir votre créativité</p>
+            {% if is_granted('ROLE_TEACHER') %}
+                <a href="{{ path('inspiration_manage') }}" class="button button--primary">Gérer les images</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="container" data-controller="inspiration-gallery">
+        <div class="inspiration-gallery">
+            {% for image in images %}
+                <div class="inspiration-gallery__item"
+                     data-image-index="{{ loop.index0 }}"
+                     data-action="click->inspiration-gallery#open"
+                     data-aos="fade-up"
+                     data-aos-delay="{{ loop.index0 * 50 }}">
+                    <div class="inspiration-gallery__image-wrapper">
+                        <img src="{{ image.imagePath }}"
+                             alt="{{ image.caption ?: 'Image d\'inspiration' }}"
+                             loading="lazy"
+                             class="inspiration-gallery__image">
+                    </div>
+                    {% if image.caption %}
+                        <p class="inspiration-gallery__caption">{{ image.caption }}</p>
+                    {% endif %}
+                </div>
+            {% else %}
+                <div class="inspiration-gallery__empty">
+                    <p>Aucune image d'inspiration pour le moment.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        {# Modale pour afficher l'image en grand #}
+        <div class="inspiration-modal"
+             data-inspiration-gallery-target="modal"
+             data-action="click->inspiration-gallery#handleModalClick">
+            <button class="inspiration-modal__close"
+                    data-inspiration-gallery-target="closeButton"
+                    data-action="click->inspiration-gallery#close"
+                    aria-label="Fermer">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <button class="inspiration-modal__nav inspiration-modal__nav--prev"
+                    data-inspiration-gallery-target="prevButton"
+                    data-action="click->inspiration-gallery#prev"
+                    aria-label="Image précédente">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                </svg>
+            </button>
+
+            <button class="inspiration-modal__nav inspiration-modal__nav--next"
+                    data-inspiration-gallery-target="nextButton"
+                    data-action="click->inspiration-gallery#next"
+                    aria-label="Image suivante">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+            </button>
+
+            <div class="inspiration-modal__content">
+                {% for image in images %}
+                    <img src="{{ image.imagePath }}"
+                         alt="{{ image.caption ?: 'Image d\'inspiration' }}"
+                         class="inspiration-modal__image"
+                         data-inspiration-gallery-target="image"
+                         data-caption="{{ image.caption|e }}">
+                {% endfor %}
+            </div>
+
+            <div class="inspiration-modal__caption" data-inspiration-gallery-target="caption"></div>
+        </div>
+    </div>
+{% endblock %}
