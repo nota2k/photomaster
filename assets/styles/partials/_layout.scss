@@ -5,7 +5,7 @@
 .container {
     width: min($container-max-width, 92%);
     margin: 0 auto;
-    padding:  0;
+    padding:  1em 0 4em 0;
 }
 
 
@@ -89,6 +89,8 @@
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: flex-end;
+        margin: 0 auto;
+        width: 100%;
     }
 
     h1 {

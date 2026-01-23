@@ -111,6 +111,7 @@
     h2 {
         font-size: 24px;
         color: $color-text-dark;
+        margin-bottom: 1.2em;
     }
 
     p {
@@ -137,7 +138,7 @@
 .course-meta {
     display: flex;
     gap: $spacing-sm;
-    align-items: center;
+    align-items: baseline;
     flex-wrap: wrap;
     margin-top: $spacing-md;
 

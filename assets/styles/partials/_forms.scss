@@ -254,3 +254,29 @@ ul.invalid-feedback {
         font-size: $font-size-sm;
     }
 }
+
+input[type="file"]::file-selector-button{
+    border:none;
+    padding: 0.8em 1.2em;
+    border-radius: 1.2em;
+    color:white;
+    background-color: $color-primary;
+    transition: 1s;
+    margin-right: 10px;
+}
+
+.form-group {
+    textarea#inspiration_image_caption{
+        min-height: 150px;
+        max-width: 50%;
+        resize: none;
+    }
+}
+
+.form-gallery{
+    margin-top: $spacing-xl;
+
+    .form-actions{
+        justify-content: flex-start;
+    }
+}

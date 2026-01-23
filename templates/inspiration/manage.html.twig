@@ -6,11 +6,12 @@
     <div class="header-banner">
         <div class="container">
             <h1>Gérer les images d'inspiration</h1>
-            <a href="{{ path('inspiration_index') }}" class="button button--secondary">Voir la galerie</a>
         </div>
     </div>
 
     <div class="container">
+            <a href="{{ path('inspiration_index') }}" class="button button--secondary">Voir la galerie</a>
+
         <div class="form-gallery">
             <h2 class="form-section__title">Ajouter une image</h2>
             {{ form_start(form, {'attr': {'class': 'form', 'enctype': 'multipart/form-data'}}) }}

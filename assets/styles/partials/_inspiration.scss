@@ -9,8 +9,8 @@
 // Galerie masonry
 .inspiration-gallery {
     column-count: 4;
-    column-gap: $spacing-lg;
-    margin-top: $spacing-xl;
+    column-gap: $spacing-xs;
+    margin: $spacing-xl auto;
 
     @media (max-width: 1200px) {
         column-count: 3;
@@ -18,7 +18,7 @@
 
     @media (max-width: 768px) {
         column-count: 2;
-        column-gap: $spacing-md;
+        column-gap: $spacing-xs;
     }
 
     @media (max-width: 480px) {
