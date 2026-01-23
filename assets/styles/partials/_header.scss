@@ -41,9 +41,9 @@
             }
         }
 
-        &:hover:not(.active) {
-            color: $color-primary;
-        }
+        // &:hover:not(.active) {
+        //     color: $color-primary;
+        // }
     }
 }
 
@@ -53,7 +53,8 @@
     justify-content: space-between;
     gap: $spacing-md;
     margin: 0 auto;
-    max-width: 90%;
+    max-width: 1200px;
+    padding: 0 20px;
 }
 
 // Bouton burger (masqué sur desktop)

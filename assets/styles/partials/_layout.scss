@@ -9,40 +9,6 @@
 }
 
 
-// Boutons de navigation dans le header
-.button-nav {
-    padding: 8px 16px;
-    border-radius: 6px;
-    font-weight: 600;
-    font-size: 14px;
-    transition: all 0.3s ease;
-    border: 2px solid transparent;
-    color:white;
-
-
-    &:hover {
-        color:lighten(white, 10%);
-    }
-}
-
-.button-teacher {
-    background: rgb(100 93 144);
-    color: white;
-
-    &:hover {
-        background: darken(rgb(100 93 144), 10%);
-        color: white;
-    }
-}
-
-.button-student {
-    background: $color-blue-dark;
-    color: white;
-
-    &:hover {
-        background: darken($color-blue-dark, 10%);
-    }
-}
 
 .main {
     // padding: $spacing-xl 0 $spacing-3xl;

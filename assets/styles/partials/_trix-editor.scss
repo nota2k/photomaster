@@ -477,4 +477,9 @@ form[name="course"] {
         border-radius: $border-radius;
         font-size: 16px;
     }
+
+    .form-actions{
+        flex-direction: row!important;
+        justify-content: flex-start!important;
+    }
 }

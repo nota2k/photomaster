@@ -5,6 +5,7 @@
 .button {
     display: inline-block;
     padding: 10px 20px;
+    width: fit-content;
     background: $color-primary;
     color: white;
     border: none;
@@ -118,12 +119,28 @@
 }
 
 .button-logout {
-    background: $color-gray;
+    background: #37415b;
     color: white;
     padding: 5px 10px;
     font-size: 14px;
     font-weight: 600;
-    border-radius: 20px;
+    width: 40px;
+    border-radius: 40px;
     cursor: pointer;
     transition: all 0.3s ease;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+
+    svg {
+        margin-right: -4px;
+        width: 24px;
+        height: 24px;
+    }
+
+    &:hover {
+        background: darken(#37415b, 10%);
+    }
 }
