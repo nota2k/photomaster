@@ -6,6 +6,7 @@ use App\Entity\Exercise;
 use App\Enum\Level;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -32,6 +33,16 @@ class ExerciseType extends AbstractType
                 'choices' => Level::cases(),
                 'choice_label' => static fn (Level $level) => $level->label(),
                 'choice_value' => static fn (?Level $level) => $level?->value,
+            ])
+            ->add('dueDate', DateType::class, [
+                'label' => 'Date butoir (optionnel)',
+                'required' => false,
+                'widget' => 'single_text',
+                'input' => 'datetime_immutable',
+                'html5' => true,
+                'attr' => [
+                    'class' => 'date-input',
+                ],
             ]);
     }
 

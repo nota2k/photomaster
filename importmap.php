@@ -28,4 +28,10 @@ return [
     'trix' => [
         'version' => '2.1.7',
     ],
+    'sass' => [
+        'version' => '1.97.3',
+    ],
+    'immutable' => [
+        'version' => '5.1.4',
+    ],
 ];

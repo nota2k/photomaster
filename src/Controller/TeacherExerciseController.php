@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Exercise;
 use App\Entity\Submission;
+use App\Enum\Level;
 use App\Form\ExerciseType;
 use App\Repository\ExerciseRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -20,15 +21,52 @@ use Symfony\Component\Routing\Attribute\Route;
 class TeacherExerciseController extends AbstractController
 {
     #[Route('/', name: 'teacher_exercise_index')]
-    public function index(ExerciseRepository $exerciseRepository): Response
+    public function index(Request $request, ExerciseRepository $exerciseRepository): Response
     {
-        $exercises = $exerciseRepository->findBy(
-            ['teacher' => $this->getUser()],
+        $levelFilter = $request->query->get('level');
+        $tab = $request->query->get('tab', 'all'); // 'all' ou 'to_review'
+        
+        $criteria = ['teacher' => $this->getUser()];
+        
+        // Ajouter le filtre de niveau si présent
+        if ($levelFilter && $levelFilter !== 'all') {
+            $level = Level::tryFrom($levelFilter);
+            if ($level) {
+                $criteria['level'] = $level;
+            }
+        }
+        
+        $allExercises = $exerciseRepository->findBy(
+            $criteria,
             ['createdAt' => 'DESC']
         );
 
+        // Filtrer les exercices avec des soumissions à corriger
+        $exercisesToReview = [];
+        $toReviewCount = 0;
+        
+        foreach ($allExercises as $exercise) {
+            $hasUngraded = false;
+            foreach ($exercise->getSubmissions() as $submission) {
+                if ($submission->getGrade() === null) {
+                    $hasUngraded = true;
+                    $toReviewCount++;
+                }
+            }
+            if ($hasUngraded) {
+                $exercisesToReview[] = $exercise;
+            }
+        }
+
+        // Sélectionner les exercices à afficher selon l'onglet
+        $exercises = $tab === 'to_review' ? $exercisesToReview : $allExercises;
+
         return $this->render('teacher/exercise/index.html.twig', [
             'exercises' => $exercises,
+            'levels' => Level::cases(),
+            'currentLevel' => $levelFilter ?? 'all',
+            'currentTab' => $tab,
+            'toReviewCount' => $toReviewCount,
         ]);
     }
 

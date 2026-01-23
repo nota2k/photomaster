@@ -9,8 +9,31 @@
             <a class="button" href="{{ path('teacher_course_new') }}">Nouveau cours</a>
         </div>
 
+        {# Filtres par niveau #}
+        <div class="filter-bar">
+            <div class="filter-label">🔍 Filtrer par niveau :</div>
+            <div class="filter-buttons">
+                <a href="{{ path('teacher_course_index', {level: 'all'}) }}"
+                   class="filter-button {{ currentLevel == 'all' ? 'active' : '' }}">
+                    Tous
+                </a>
+                {% for level in levels %}
+                    <a href="{{ path('teacher_course_index', {level: level.value}) }}"
+                       class="filter-button {{ currentLevel == level.value ? 'active' : '' }}">
+                        {{ level.label }}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+
         {% if courses is empty %}
-            <p class="empty-state">Aucun cours pour le moment. Créez votre premier cours !</p>
+            <p class="empty-state">
+                {% if currentLevel != 'all' %}
+                    Aucun cours pour ce niveau. <a href="{{ path('teacher_course_index') }}">Voir tous les cours</a>
+                {% else %}
+                    Aucun cours pour le moment. Créez votre premier cours !
+                {% endif %}
+            </p>
         {% else %}
             <div class="card-list">
                 {% for course in courses %}

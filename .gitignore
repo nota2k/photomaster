@@ -20,3 +20,7 @@
 ###< symfony/asset-mapper ###
 
 .DS_Store
+
+###> symfonycasts/sass-bundle ###
+/public/assets/
+###< symfonycasts/sass-bundle ###

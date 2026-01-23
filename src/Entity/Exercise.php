@@ -39,6 +39,9 @@ class Exercise
     #[ORM\Column]
     private ?\DateTimeImmutable $updatedAt = null;
 
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $dueDate = null;
+
     public function __construct()
     {
         $this->submissions = new ArrayCollection();
@@ -148,5 +151,26 @@ class Exercise
     public function getUpdatedAt(): ?\DateTimeImmutable
     {
         return $this->updatedAt;
+    }
+
+    public function getDueDate(): ?\DateTimeImmutable
+    {
+        return $this->dueDate;
+    }
+
+    public function setDueDate(?\DateTimeImmutable $dueDate): self
+    {
+        $this->dueDate = $dueDate;
+
+        return $this;
+    }
+
+    public function isOverdue(): bool
+    {
+        if (!$this->dueDate) {
+            return false;
+        }
+
+        return $this->dueDate < new \DateTimeImmutable();
     }
 }

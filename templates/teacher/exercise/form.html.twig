@@ -36,6 +36,13 @@
             {{ form_row(form.title) }}
             {{ form_row(form.level) }}
 
+            <div class="form-group">
+                {{ form_label(form.dueDate) }}
+                {{ form_widget(form.dueDate) }}
+                {{ form_errors(form.dueDate) }}
+                <p class="form-help">📅 Date limite pour rendre l'exercice (optionnel)</p>
+            </div>
+
             <div class="form-group" data-controller="trix">
                 {{ form_label(form.instructions) }}
                 {{ form_widget(form.instructions, {'attr': {'style': 'display: none;'}}) }}

@@ -9,6 +9,15 @@
                 <h1>{{ exercise.title }}</h1>
                 <p class="course-meta">
                     <span class="badge">{{ exercise.level.label }}</span>
+                    {% if exercise.dueDate %}
+                        {% if exercise.isOverdue %}
+                            <span class="badge badge-danger">🔴 Échue le {{ exercise.dueDate|date('d/m/Y') }}</span>
+                        {% else %}
+                            <span class="badge badge-success">📅 Échéance : {{ exercise.dueDate|date('d/m/Y') }}</span>
+                        {% endif %}
+                    {% endif %}
+                </p>
+                <p class="course-meta">
                     <span class="text-muted">Créé le {{ exercise.createdAt|date('d/m/Y à H:i') }}</span>
                     {% if exercise.updatedAt != exercise.createdAt %}
                         <span class="text-muted">• Modifié le {{ exercise.updatedAt|date('d/m/Y à H:i') }}</span>

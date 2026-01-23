@@ -9,20 +9,85 @@
             <a class="button" href="{{ path('teacher_exercise_new') }}">Nouvel exercice</a>
         </div>
 
+        {# Onglets #}
+        <div class="tabs">
+            <a href="{{ path('teacher_exercise_index', {tab: 'all', level: currentLevel}) }}"
+               class="tab {{ currentTab == 'all' ? 'active' : '' }}">
+                📚 Tous les exercices
+            </a>
+            <a href="{{ path('teacher_exercise_index', {tab: 'to_review', level: currentLevel}) }}"
+               class="tab {{ currentTab == 'to_review' ? 'active' : '' }}">
+                📝 À corriger
+                {% if toReviewCount > 0 %}
+                    <span class="badge badge-warning">{{ toReviewCount }}</span>
+                {% endif %}
+            </a>
+        </div>
+
+        {# Filtres par niveau #}
+        <div class="filter-bar">
+            <div class="filter-label">🔍 Filtrer par niveau :</div>
+            <div class="filter-buttons">
+                <a href="{{ path('teacher_exercise_index', {level: 'all', tab: currentTab}) }}"
+                   class="filter-button {{ currentLevel == 'all' ? 'active' : '' }}">
+                    Tous
+                </a>
+                {% for level in levels %}
+                    <a href="{{ path('teacher_exercise_index', {level: level.value, tab: currentTab}) }}"
+                       class="filter-button {{ currentLevel == level.value ? 'active' : '' }}">
+                        {{ level.label }}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+
         {% if exercises is empty %}
-            <p class="empty-state">Aucun exercice pour le moment. Créez votre premier exercice !</p>
+            <p class="empty-state">
+                {% if currentTab == 'to_review' %}
+                    🎉 Aucune soumission à corriger pour le moment !
+                    {% if currentLevel != 'all' %}
+                        <br><a href="{{ path('teacher_exercise_index', {tab: 'to_review'}) }}">Voir tous les niveaux</a>
+                    {% endif %}
+                {% elseif currentLevel != 'all' %}
+                    Aucun exercice pour ce niveau. <a href="{{ path('teacher_exercise_index', {tab: currentTab}) }}">Voir tous les exercices</a>
+                {% else %}
+                    Aucun exercice pour le moment. Créez votre premier exercice !
+                {% endif %}
+            </p>
         {% else %}
             <div class="card-list">
                 {% for exercise in exercises %}
-                    <div class="card">
+                    {% set ungradedCount = 0 %}
+                    {% for submission in exercise.submissions %}
+                        {% if submission.grade is null %}
+                            {% set ungradedCount = ungradedCount + 1 %}
+                        {% endif %}
+                    {% endfor %}
+
+                    <div class="card {{ ungradedCount > 0 ? 'has-pending' : '' }} {{ exercise.isOverdue ? 'is-overdue' : '' }}">
                         <h2>{{ exercise.title }}</h2>
                         <p class="course-meta">
                             <span class="badge">{{ exercise.level.label }}</span>
                             {% if exercise.submissions|length > 0 %}
                                 <span class="badge badge-info">📤 {{ exercise.submissions|length }} soumission(s)</span>
                             {% endif %}
+                            {% if ungradedCount > 0 %}
+                                <span class="badge badge-warning">⏳ {{ ungradedCount }} à corriger</span>
+                            {% endif %}
+                            {% if exercise.dueDate %}
+                                {% if exercise.isOverdue %}
+                                    <span class="badge badge-danger">🔴 Échue</span>
+                                {% else %}
+                                    <span class="badge badge-success">📅 {{ exercise.dueDate|date('d/m/Y') }}</span>
+                                {% endif %}
+                            {% endif %}
                         </p>
-                        <p class="text-muted small">Créé le {{ exercise.createdAt|date('d/m/Y') }}</p>
+                        <p class="text-muted small">
+                            Créé le {{ exercise.createdAt|date('d/m/Y') }}
+                            {% if exercise.dueDate and not exercise.isOverdue %}
+                                • Échéance : {{ exercise.dueDate|date('d/m/Y') }}
+                            {% endif %}
+                        </p>
                         <div class="actions">
                             <a class="button button-small" href="{{ path('teacher_exercise_show', {id: exercise.id}) }}">👁️ Voir</a>
                             <a class="button button-small" href="{{ path('teacher_exercise_edit', {id: exercise.id}) }}">✏️ Modifier</a>

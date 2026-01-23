@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Course;
+use App\Enum\Level;
 use App\Form\CourseType;
 use App\Repository\CourseRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -20,15 +21,29 @@ use Symfony\Component\String\Slugger\SluggerInterface;
 class TeacherCourseController extends AbstractController
 {
     #[Route('/', name: 'teacher_course_index')]
-    public function index(CourseRepository $courseRepository): Response
+    public function index(Request $request, CourseRepository $courseRepository): Response
     {
+        $levelFilter = $request->query->get('level');
+
+        $criteria = ['teacher' => $this->getUser()];
+
+        // Ajouter le filtre de niveau si présent
+        if ($levelFilter && $levelFilter !== 'all') {
+            $level = Level::tryFrom($levelFilter);
+            if ($level) {
+                $criteria['level'] = $level;
+            }
+        }
+
         $courses = $courseRepository->findBy(
-            ['teacher' => $this->getUser()],
+            $criteria,
             ['createdAt' => 'DESC']
         );
 
         return $this->render('teacher/course/index.html.twig', [
             'courses' => $courses,
+            'levels' => Level::cases(),
+            'currentLevel' => $levelFilter ?? 'all',
         ]);
     }
 
