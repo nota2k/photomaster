@@ -22,16 +22,35 @@ use Symfony\Component\Validator\Constraints\File;
 class StudentExerciseController extends AbstractController
 {
     #[Route('/', name: 'student_exercise_index')]
-    public function index(ExerciseRepository $exerciseRepository): Response
-    {
+    public function index(
+        ExerciseRepository $exerciseRepository,
+        EntityManagerInterface $entityManager
+    ): Response {
         $user = $this->getUser();
         $level = method_exists($user, 'getLevel') ? $user->getLevel() : null;
 
         $criteria = $level ? ['level' => $level] : [];
-        $exercises = $exerciseRepository->findBy($criteria, ['createdAt' => 'DESC']);
+        $allExercises = $exerciseRepository->findBy($criteria, ['createdAt' => 'DESC']);
+
+        // Séparer les exercices terminés des exercices à faire
+        $exercisesToDo = [];
+        $exercisesCompleted = [];
+
+        $submissionRepository = $entityManager->getRepository(Submission::class);
+        $userSubmissions = $submissionRepository->findBy(['student' => $user]);
+        $completedExerciseIds = array_map(fn($s) => $s->getExercise()?->getId(), $userSubmissions);
+
+        foreach ($allExercises as $exercise) {
+            if (in_array($exercise->getId(), $completedExerciseIds, true)) {
+                $exercisesCompleted[] = $exercise;
+            } else {
+                $exercisesToDo[] = $exercise;
+            }
+        }
 
         return $this->render('student/exercise/index.html.twig', [
-            'exercises' => $exercises,
+            'exercisesToDo' => $exercisesToDo,
+            'exercisesCompleted' => $exercisesCompleted,
         ]);
     }
 

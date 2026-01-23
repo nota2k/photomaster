@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Exercices - Eleve
+{% block title %}Exercices - Élève
 {% endblock %}
 
 {% block body %}
@@ -11,21 +11,75 @@
 				<a class="button button-secondary" href="{{ path('student_dashboard') }}">← Tableau de bord</a>
 			</div>
 		</div>
-
 	</div>
+
 	<div class="container">
-
-
-		{% if exercises is empty %}
-			<p>Aucun exercice disponible.</p>
+		{# Exercices à faire #}
+		{% if exercisesToDo is empty %}
+			<div class="empty-state">
+				<p>Aucun exercice à faire pour le moment.</p>
+			</div>
 		{% else %}
+			<h2 class="section-title">Exercices à faire</h2>
 			<div class="card-list">
-				{% for exercise in exercises %}
+				{% for exercise in exercisesToDo %}
 					<div class="card">
 						<h2>{{ exercise.title }}</h2>
-						<p>Niveau:
-							{{ exercise.level.label }}</p>
-						<a href="{{ path('student_exercise_show', {id: exercise.id}) }}">Voir</a>
+						<p class="course-meta">
+							<span class="badge">{{ exercise.level.label }}</span>
+							{% if exercise.classe %}
+								<span class="badge badge-info">{{ exercise.classe.name }}</span>
+							{% endif %}
+							{% if exercise.dueDate %}
+								{% if exercise.isOverdue %}
+									<span class="badge badge-danger">Échue le {{ exercise.dueDate|date('d/m/Y') }}</span>
+								{% else %}
+									<span class="badge badge-success">Échéance : {{ exercise.dueDate|date('d/m/Y') }}</span>
+								{% endif %}
+							{% endif %}
+						</p>
+						{% if exercise.instructions %}
+							<div class="course-excerpt">
+								{{ exercise.instructions|striptags|slice(0, 150) }}{% if exercise.instructions|striptags|length > 150 %}...{% endif %}
+							</div>
+						{% endif %}
+						<div class="actions">
+							<a class="button button-small button-primary" href="{{ path('student_exercise_show', {id: exercise.id}) }}">Faire l'exercice</a>
+						</div>
+					</div>
+				{% endfor %}
+			</div>
+		{% endif %}
+
+		{# Exercices terminés #}
+		{% if exercisesCompleted is not empty %}
+			<h2 class="section-title section-title--spaced">Exercices terminés</h2>
+			<div class="card-list">
+				{% for exercise in exercisesCompleted %}
+					<div class="card">
+						<h2>{{ exercise.title }}</h2>
+						<p class="course-meta">
+							<span class="badge">{{ exercise.level.label }}</span>
+							{% if exercise.classe %}
+								<span class="badge badge-info">{{ exercise.classe.name }}</span>
+							{% endif %}
+							{% if exercise.dueDate %}
+								{% if exercise.isOverdue %}
+									<span class="badge badge-danger">Échue le {{ exercise.dueDate|date('d/m/Y') }}</span>
+								{% else %}
+									<span class="badge badge-success">Échéance : {{ exercise.dueDate|date('d/m/Y') }}</span>
+								{% endif %}
+							{% endif %}
+							<span class="badge badge-info">Terminé</span>
+						</p>
+						{% if exercise.instructions %}
+							<div class="course-excerpt">
+								{{ exercise.instructions|striptags|slice(0, 150) }}{% if exercise.instructions|striptags|length > 150 %}...{% endif %}
+							</div>
+						{% endif %}
+						<div class="actions">
+							<a class="button button-small button-secondary" href="{{ path('student_exercise_show', {id: exercise.id}) }}">Voir</a>
+						</div>
 					</div>
 				{% endfor %}
 			</div>

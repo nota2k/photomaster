@@ -185,6 +185,18 @@
     }
 }
 
+.section-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: $color-text-dark;
+    margin-bottom: $spacing-lg;
+    margin-top: $spacing-xl;
+
+    &--spaced {
+        margin-top: 3rem;
+    }
+}
+
 .course-meta {
     display: flex;
     gap: $spacing-sm;
