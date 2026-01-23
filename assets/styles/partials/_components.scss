@@ -127,7 +127,13 @@
     gap: $spacing-sm;
     align-items: center;
     flex-wrap: wrap;
-    margin: $spacing-sm 0;
+    margin-top: $spacing-md;
+
+    .text-muted {
+        color: white;
+    margin-top: $spacing-md;
+
+    }
 }
 
 // Filter bar
@@ -207,13 +213,21 @@
 
 // Preview banner
 .preview-banner {
-    background: linear-gradient(135deg, #fbbf24, #f59e0b);
-    color: #78350f;
-    padding: $spacing-md;
+    // padding: $spacing-md;
     border-radius: $border-radius;
     text-align: center;
     font-weight: 600;
     margin-bottom: $spacing-lg;
+    display: flex;
+    margin-left: $spacing-md;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+
+    svg {
+        width: 40px;
+        height: 40px;
+    }
 }
 
 // Danger zone
