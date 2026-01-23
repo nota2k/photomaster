@@ -6,11 +6,16 @@
     box-sizing: border-box;
 }
 
+html {
+    overflow-x: hidden;
+}
+
 body {
     margin: 0;
     font-family: $font-family;
     background-color: $color-bg-light;
     color: $color-text-dark;
+    overflow-x: hidden;
 }
 
 a {
