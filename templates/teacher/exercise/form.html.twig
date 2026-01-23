@@ -2,15 +2,56 @@
 
 {% block title %}{{ exercise.id ? 'Modifier l\'exercice' : 'Nouvel exercice' }}{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/trix@2.1.7/dist/trix.min.css">
+    <style>
+        trix-toolbar .trix-button-group--file-tools {
+            display: none;
+        }
+        trix-editor {
+            min-height: 300px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 12px;
+        }
+        trix-toolbar {
+            border: 1px solid #d1d5db;
+            border-radius: 6px 6px 0 0;
+            margin-bottom: -1px;
+        }
+    </style>
+{% endblock %}
+
 {% block body %}
     <div class="container">
-        <h1>{{ exercise.id ? 'Modifier l\'exercice' : 'Nouvel exercice' }}</h1>
+        <div class="header-row">
+            <h1>{{ exercise.id ? '✏️ Modifier l\'exercice' : '➕ Nouvel exercice' }}</h1>
+            {% if exercise.id %}
+                <a class="button button-secondary" href="{{ path('teacher_exercise_show', {id: exercise.id}) }}">👁️ Prévisualiser</a>
+            {% endif %}
+        </div>
 
-        {{ form_start(form) }}
+        {{ form_start(form, {'attr': {'class': 'course-form'}}) }}
             {{ form_row(form.title) }}
             {{ form_row(form.level) }}
-            {{ form_row(form.instructions) }}
-            <button class="button" type="submit">Enregistrer</button>
+
+            <div class="form-group" data-controller="trix">
+                {{ form_label(form.instructions) }}
+                {{ form_widget(form.instructions, {'attr': {'style': 'display: none;'}}) }}
+                <trix-editor input="{{ form.instructions.vars.id }}"></trix-editor>
+                {{ form_errors(form.instructions) }}
+                <p class="form-help">💡 Décrivez l'exercice et donnez les consignes aux étudiants. Vous pouvez ajouter des images.</p>
+            </div>
+
+            <div class="form-actions">
+                <button class="button" type="submit">💾 Enregistrer</button>
+                <a class="button button-secondary" href="{{ path('teacher_exercise_index') }}">Annuler</a>
+            </div>
         {{ form_end(form) }}
     </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
 {% endblock %}

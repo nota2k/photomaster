@@ -53,6 +53,17 @@ Pour chaque élève, la commande génère :
 - **Professeur** : Assigné au professeur spécifié
 - **Rôle** : `ROLE_STUDENT`
 
+### 3. Afficher les statistiques des utilisateurs
+
+```bash
+php bin/console app:users:stats
+```
+
+Cette commande affiche :
+- Le nombre total de professeurs et d'élèves
+- La liste des professeurs avec le nombre d'élèves assignés
+- Les 10 premiers élèves avec leurs informations (nom, email, niveau, professeur)
+
 ## Workflow complet
 
 Pour initialiser votre base de données avec des données de test :
@@ -64,7 +75,10 @@ php bin/console app:create-teacher
 # 2. Générer 30 élèves
 php bin/console app:generate-students 30
 
-# 3. Vous pouvez maintenant vous connecter avec :
+# 3. Vérifier les utilisateurs créés
+php bin/console app:users:stats
+
+# 4. Vous pouvez maintenant vous connecter avec :
 #    - root@gmail.com / root (professeur)
 #    - n'importe quel email généré / password (élève)
 ```

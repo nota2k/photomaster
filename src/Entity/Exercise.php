@@ -20,7 +20,7 @@ class Exercise
     #[ORM\Column(length: 150)]
     private ?string $title = null;
 
-    #[ORM\Column(type: 'text')]
+    #[ORM\Column(type: 'text', nullable: true)]
     private ?string $instructions = null;
 
     #[ORM\Column(enumType: Level::class)]
@@ -80,7 +80,7 @@ class Exercise
         return $this->instructions;
     }
 
-    public function setInstructions(string $instructions): self
+    public function setInstructions(?string $instructions): self
     {
         $this->instructions = $instructions;
 

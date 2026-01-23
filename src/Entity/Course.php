@@ -18,7 +18,7 @@ class Course
     #[ORM\Column(length: 150)]
     private ?string $title = null;
 
-    #[ORM\Column(type: 'text')]
+    #[ORM\Column(type: 'text', nullable: true)]
     private ?string $content = null;
 
     #[ORM\Column(enumType: Level::class)]
@@ -70,7 +70,7 @@ class Course
         return $this->content;
     }
 
-    public function setContent(string $content): self
+    public function setContent(?string $content): self
     {
         $this->content = $content;
 

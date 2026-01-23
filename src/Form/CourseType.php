@@ -22,19 +22,17 @@ class CourseType extends AbstractType
             ])
             ->add('content', TextareaType::class, [
                 'label' => 'Contenu',
-                'attr' => ['rows' => 10],
+                'required' => false,
+                'empty_data' => '',
+                'attr' => [
+                    'class' => 'trix-content',
+                ],
             ])
             ->add('level', ChoiceType::class, [
                 'label' => 'Niveau',
                 'choices' => Level::cases(),
                 'choice_label' => static fn (Level $level) => $level->label(),
                 'choice_value' => static fn (?Level $level) => $level?->value,
-            ])
-            ->add('images', FileType::class, [
-                'label' => 'Images (optionnel)',
-                'mapped' => false,
-                'required' => false,
-                'multiple' => true,
             ]);
     }
 

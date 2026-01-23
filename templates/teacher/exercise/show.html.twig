@@ -1,48 +1,89 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ exercise.title }}{% endblock %}
+{% block title %}{{ exercise.title }} - Prévisualisation{% endblock %}
 
 {% block body %}
     <div class="container">
         <div class="header-row">
             <div>
                 <h1>{{ exercise.title }}</h1>
-                <p>Niveau: {{ exercise.level.label }}</p>
+                <p class="course-meta">
+                    <span class="badge">{{ exercise.level.label }}</span>
+                    <span class="text-muted">Créé le {{ exercise.createdAt|date('d/m/Y à H:i') }}</span>
+                    {% if exercise.updatedAt != exercise.createdAt %}
+                        <span class="text-muted">• Modifié le {{ exercise.updatedAt|date('d/m/Y à H:i') }}</span>
+                    {% endif %}
+                </p>
             </div>
-            <a class="button" href="{{ path('teacher_exercise_edit', {id: exercise.id}) }}">Modifier</a>
+            <div class="actions">
+                <a class="button" href="{{ path('teacher_exercise_edit', {id: exercise.id}) }}">✏️ Modifier</a>
+                <a class="button button-secondary" href="{{ path('teacher_exercise_index') }}">← Retour</a>
+            </div>
         </div>
 
-        <div class="card">
-            <h2>Consignes</h2>
-            <p>{{ exercise.instructions }}</p>
+        <div class="preview-banner">
+            📋 Mode prévisualisation - Voici comment les étudiants verront cet exercice
         </div>
 
-        <h2>Soumissions</h2>
-        {% if exercise.submissions is empty %}
-            <p>Aucune soumission.</p>
-        {% else %}
-            <div class="card-list">
-                {% for submission in exercise.submissions %}
-                    <div class="card">
-                        <p><strong>Eleve:</strong> {{ submission.student.name }}</p>
-                        <p><strong>Envoyee le:</strong> {{ submission.submittedAt|date('d/m/Y H:i') }}</p>
-                        <p><strong>Note:</strong> {{ submission.grade ?? 'Non notee' }}</p>
-                        <p><strong>Commentaire:</strong> {{ submission.comment ?? 'Aucun' }}</p>
-                        <div class="metadata">
-                            <p><strong>Fichier:</strong> {{ submission.originalFilename }}</p>
-                            <p><strong>Taille:</strong> {{ submission.metadata.filesize ?? 'N/A' }}</p>
-                            <p><strong>MIME:</strong> {{ submission.metadata.mime ?? 'N/A' }}</p>
-                            <p><strong>SHA256:</strong> {{ submission.metadata.sha256 ?? 'N/A' }}</p>
+        <div class="course-content">
+            <h2>Description et consignes</h2>
+            {% if exercise.instructions %}
+                {{ exercise.instructions|raw }}
+            {% else %}
+                <p class="text-muted">Aucune description pour cet exercice.</p>
+            {% endif %}
+        </div>
+
+        <div class="course-content">
+            <h2>📤 Soumissions des étudiants</h2>
+            {% if exercise.submissions is empty %}
+                <p class="empty-state">Aucune soumission pour le moment.</p>
+            {% else %}
+                <div class="submissions-list">
+                    {% for submission in exercise.submissions %}
+                        <div class="submission-card">
+                            <div class="submission-header">
+                                <div>
+                                    <h3>👤 {{ submission.student.name }}</h3>
+                                    <p class="text-muted small">Envoyée le {{ submission.submittedAt|date('d/m/Y à H:i') }}</p>
+                                </div>
+                                <div>
+                                    {% if submission.grade %}
+                                        <span class="badge badge-success">✓ Noté: {{ submission.grade }}/20</span>
+                                    {% else %}
+                                        <span class="badge badge-warning">⏳ À noter</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="submission-body">
+                                <p><strong>📁 Fichier:</strong> {{ submission.originalFilename }}</p>
+                                {% if submission.metadata %}
+                                    <p class="text-muted small">
+                                        Taille: {{ (submission.metadata.filesize / 1024)|round(2) }} Ko •
+                                        Type: {{ submission.metadata.mime }}
+                                    </p>
+                                {% endif %}
+                                {% if submission.comment %}
+                                    <p><strong>💬 Commentaire:</strong> {{ submission.comment }}</p>
+                                {% endif %}
+                            </div>
+                            <div class="submission-actions">
+                                <a class="button button-small" href="{{ path('teacher_exercise_review', {id: submission.id}) }}">
+                                    {{ submission.grade ? '✏️ Modifier la note' : '📝 Noter' }}
+                                </a>
+                            </div>
                         </div>
-                        <a href="{{ path('teacher_exercise_review', {id: submission.id}) }}">Noter</a>
-                    </div>
-                {% endfor %}
-            </div>
-        {% endif %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
 
-        <form method="post" action="{{ path('teacher_exercise_delete', {id: exercise.id}) }}" onsubmit="return confirm('Supprimer cet exercice ?');">
-            <input type="hidden" name="_token" value="{{ csrf_token('delete-exercise-' ~ exercise.id) }}">
-            <button class="button button-danger" type="submit">Supprimer</button>
-        </form>
+        <div class="danger-zone">
+            <h3>Zone dangereuse</h3>
+            <form method="post" action="{{ path('teacher_exercise_delete', {id: exercise.id}) }}" onsubmit="return confirm('⚠️ Êtes-vous sûr de vouloir supprimer cet exercice ? Toutes les soumissions seront également supprimées. Cette action est irréversible.');">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete-exercise-' ~ exercise.id) }}">
+                <button class="button button-danger" type="submit">🗑️ Supprimer cet exercice</button>
+            </form>
+        </div>
     </div>
 {% endblock %}

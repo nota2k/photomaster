@@ -10,16 +10,22 @@
         </div>
 
         {% if exercises is empty %}
-            <p>Aucun exercice pour le moment.</p>
+            <p class="empty-state">Aucun exercice pour le moment. Créez votre premier exercice !</p>
         {% else %}
             <div class="card-list">
                 {% for exercise in exercises %}
                     <div class="card">
                         <h2>{{ exercise.title }}</h2>
-                        <p>Niveau: {{ exercise.level.label }}</p>
+                        <p class="course-meta">
+                            <span class="badge">{{ exercise.level.label }}</span>
+                            {% if exercise.submissions|length > 0 %}
+                                <span class="badge badge-info">📤 {{ exercise.submissions|length }} soumission(s)</span>
+                            {% endif %}
+                        </p>
+                        <p class="text-muted small">Créé le {{ exercise.createdAt|date('d/m/Y') }}</p>
                         <div class="actions">
-                            <a href="{{ path('teacher_exercise_show', {id: exercise.id}) }}">Voir</a>
-                            <a href="{{ path('teacher_exercise_edit', {id: exercise.id}) }}">Modifier</a>
+                            <a class="button button-small" href="{{ path('teacher_exercise_show', {id: exercise.id}) }}">👁️ Voir</a>
+                            <a class="button button-small" href="{{ path('teacher_exercise_edit', {id: exercise.id}) }}">✏️ Modifier</a>
                         </div>
                     </div>
                 {% endfor %}

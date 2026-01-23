@@ -25,4 +25,7 @@ return [
     '@hotwired/turbo' => [
         'version' => '7.3.0',
     ],
+    'trix' => [
+        'version' => '2.1.7',
+    ],
 ];

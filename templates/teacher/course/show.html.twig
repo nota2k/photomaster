@@ -1,24 +1,44 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ course.title }}{% endblock %}
+{% block title %}{{ course.title }} - Prévisualisation{% endblock %}
 
 {% block body %}
     <div class="container">
         <div class="header-row">
             <div>
                 <h1>{{ course.title }}</h1>
-                <p>Niveau: {{ course.level.label }}</p>
+                <p class="course-meta">
+                    <span class="badge">{{ course.level.label }}</span>
+                    <span class="text-muted">Créé le {{ course.createdAt|date('d/m/Y à H:i') }}</span>
+                    {% if course.updatedAt != course.createdAt %}
+                        <span class="text-muted">• Modifié le {{ course.updatedAt|date('d/m/Y à H:i') }}</span>
+                    {% endif %}
+                </p>
             </div>
-            <a class="button" href="{{ path('teacher_course_edit', {id: course.id}) }}">Modifier</a>
+            <div class="actions">
+                <a class="button" href="{{ path('teacher_course_edit', {id: course.id}) }}">✏️ Modifier</a>
+                <a class="button button-secondary" href="{{ path('teacher_course_index') }}">← Retour</a>
+            </div>
+        </div>
+
+        <div class="preview-banner">
+            📋 Mode prévisualisation - Voici comment les étudiants verront ce cours
         </div>
 
         <div class="course-content">
-            {{ course.content|raw }}
+            {% if course.content %}
+                {{ course.content|raw }}
+            {% else %}
+                <p class="text-muted">Aucun contenu pour ce cours.</p>
+            {% endif %}
         </div>
 
-        <form method="post" action="{{ path('teacher_course_delete', {id: course.id}) }}" onsubmit="return confirm('Supprimer ce cours ?');">
-            <input type="hidden" name="_token" value="{{ csrf_token('delete-course-' ~ course.id) }}">
-            <button class="button button-danger" type="submit">Supprimer</button>
-        </form>
+        <div class="danger-zone">
+            <h3>Zone dangereuse</h3>
+            <form method="post" action="{{ path('teacher_course_delete', {id: course.id}) }}" onsubmit="return confirm('⚠️ Êtes-vous sûr de vouloir supprimer ce cours ? Cette action est irréversible.');">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete-course-' ~ course.id) }}">
+                <button class="button button-danger" type="submit">🗑️ Supprimer ce cours</button>
+            </form>
+        </div>
     </div>
 {% endblock %}

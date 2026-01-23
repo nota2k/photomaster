@@ -8,6 +8,8 @@ use App\Repository\CourseRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Attribute\IsGranted;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -33,17 +35,13 @@ class TeacherCourseController extends AbstractController
     #[Route('/nouveau', name: 'teacher_course_new')]
     public function new(
         Request $request,
-        EntityManagerInterface $entityManager,
-        SluggerInterface $slugger,
-        string $courseImagesDir
+        EntityManagerInterface $entityManager
     ): Response {
         $course = new Course();
         $form = $this->createForm(CourseType::class, $course)->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $course->setTeacher($this->getUser());
-            $this->appendUploadedImages($course, $form->get('images')->getData(), $courseImagesDir, $slugger);
-
             $entityManager->persist($course);
             $entityManager->flush();
 
@@ -70,15 +68,12 @@ class TeacherCourseController extends AbstractController
     public function edit(
         Request $request,
         Course $course,
-        EntityManagerInterface $entityManager,
-        SluggerInterface $slugger,
-        string $courseImagesDir
+        EntityManagerInterface $entityManager
     ): Response {
         $this->assertTeacherOwnsCourse($course);
         $form = $this->createForm(CourseType::class, $course)->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->appendUploadedImages($course, $form->get('images')->getData(), $courseImagesDir, $slugger);
             $entityManager->flush();
 
             return $this->redirectToRoute('teacher_course_index');
@@ -102,36 +97,45 @@ class TeacherCourseController extends AbstractController
         return $this->redirectToRoute('teacher_course_index');
     }
 
-    private function appendUploadedImages(
-        Course $course,
-        ?array $images,
-        string $courseImagesDir,
-        SluggerInterface $slugger
-    ): void {
-        if (!$images) {
-            return;
+    #[Route('/upload-image', name: 'teacher_course_upload_image', methods: ['POST'])]
+    public function uploadImage(
+        Request $request,
+        SluggerInterface $slugger,
+        string $courseImagesDir
+    ): JsonResponse {
+        /** @var UploadedFile|null $file */
+        $file = $request->files->get('file');
+
+        if (!$file) {
+            return new JsonResponse(['error' => 'Aucun fichier fourni'], 400);
         }
 
+        // Vérifier le type MIME
+        $allowedMimeTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+        if (!in_array($file->getMimeType(), $allowedMimeTypes, true)) {
+            return new JsonResponse(['error' => 'Type de fichier non autorisé'], 400);
+        }
+
+        // Créer le dossier si nécessaire
         if (!is_dir($courseImagesDir)) {
             @mkdir($courseImagesDir, 0775, true);
         }
 
-        $content = $course->getContent() ?? '';
+        // Générer un nom de fichier sécurisé
+        $originalFilename = pathinfo((string) $file->getClientOriginalName(), PATHINFO_FILENAME);
+        $safeFilename = strtolower($slugger->slug($originalFilename));
+        $newFilename = $safeFilename . '-' . uniqid('', true) . '.' . $file->guessExtension();
 
-        foreach ($images as $image) {
-            $original = pathinfo((string) $image->getClientOriginalName(), PATHINFO_FILENAME);
-            $safeName = strtolower($slugger->slug($original));
-            $newFilename = $safeName . '-' . uniqid('', true) . '.' . $image->guessExtension();
-
-            $image->move($courseImagesDir, $newFilename);
-
-            $content = rtrim($content) . "\n\n" . sprintf(
-                '<img src="/uploads/course_images/%s" alt="">',
-                $newFilename
-            );
+        // Déplacer le fichier
+        try {
+            $file->move($courseImagesDir, $newFilename);
+        } catch (\Exception $e) {
+            return new JsonResponse(['error' => 'Erreur lors de l\'upload'], 500);
         }
 
-        $course->setContent($content);
+        return new JsonResponse([
+            'url' => '/uploads/course_images/' . $newFilename,
+        ]);
     }
 
     private function assertTeacherOwnsCourse(Course $course): void

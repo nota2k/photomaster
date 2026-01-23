@@ -20,8 +20,12 @@ class ExerciseType extends AbstractType
                 'label' => 'Titre',
             ])
             ->add('instructions', TextareaType::class, [
-                'label' => 'Consignes',
-                'attr' => ['rows' => 8],
+                'label' => 'Description / Consignes',
+                'required' => false,
+                'empty_data' => '',
+                'attr' => [
+                    'class' => 'trix-content',
+                ],
             ])
             ->add('level', ChoiceType::class, [
                 'label' => 'Niveau',

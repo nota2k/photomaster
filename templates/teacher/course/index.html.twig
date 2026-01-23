@@ -10,16 +10,19 @@
         </div>
 
         {% if courses is empty %}
-            <p>Aucun cours pour le moment.</p>
+            <p class="empty-state">Aucun cours pour le moment. Créez votre premier cours !</p>
         {% else %}
             <div class="card-list">
                 {% for course in courses %}
                     <div class="card">
                         <h2>{{ course.title }}</h2>
-                        <p>Niveau: {{ course.level.label }}</p>
+                        <p class="course-meta">
+                            <span class="badge">{{ course.level.label }}</span>
+                        </p>
+                        <p class="text-muted small">Créé le {{ course.createdAt|date('d/m/Y') }}</p>
                         <div class="actions">
-                            <a href="{{ path('teacher_course_show', {id: course.id}) }}">Voir</a>
-                            <a href="{{ path('teacher_course_edit', {id: course.id}) }}">Modifier</a>
+                            <a class="button button-small" href="{{ path('teacher_course_show', {id: course.id}) }}">👁️ Prévisualiser</a>
+                            <a class="button button-small" href="{{ path('teacher_course_edit', {id: course.id}) }}">✏️ Modifier</a>
                         </div>
                     </div>
                 {% endfor %}
