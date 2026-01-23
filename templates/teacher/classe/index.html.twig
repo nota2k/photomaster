@@ -4,7 +4,7 @@
 
 {% block body %}
     <div class="container">
-        <div class="header-row">
+        <div class="header-banner">
             <h1>Mes classes</h1>
             <a class="button" href="{{ path('teacher_classe_new') }}">Nouvelle classe</a>
         </div>
@@ -31,11 +31,9 @@
 
                         <div class="classe-stats">
                             <div class="stat-item-small">
-                                <span class="stat-icon">👥</span>
                                 <span class="stat-text">{{ classe.students|length }} élève(s)</span>
                             </div>
                             <div class="stat-item-small">
-                                <span class="stat-icon">📅</span>
                                 <span class="stat-text">Créée le {{ classe.createdAt|date('d/m/Y') }}</span>
                             </div>
                         </div>
@@ -62,7 +60,7 @@
                                   onsubmit="return confirm('⚠️ Supprimer la classe {{ classe.name }} ? Les élèves ne seront pas supprimés.');"
                                   class="inline-form">
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete-classe-' ~ classe.id) }}">
-                                <button type="submit" class="button button-small button-danger">🗑️ Supprimer</button>
+                                <button type="submit" class="button button-small button-danger">Supprimer</button>
                             </form>
                         </div>
                     </div>

@@ -5,7 +5,7 @@
 {% block body %}
     <div class="container">
         <div class="header-row">
-            <h1>👥 Mes élèves</h1>
+            <h1>Mes élèves</h1>
         </div>
 
         {# Messages flash #}
@@ -117,7 +117,7 @@
                                               onsubmit="return confirm('Êtes-vous sûr de vouloir retirer {{ student.name }} de votre liste ?');"
                                               class="inline-form">
                                             <input type="hidden" name="_token" value="{{ csrf_token('remove-student-' ~ student.id) }}">
-                                            <button type="submit" class="button button-small button-danger">🗑️ Retirer</button>
+                                            <button type="submit" class="button button-small button-danger">Supprimer</button>
                                         </form>
                                     </div>
                                 </td>

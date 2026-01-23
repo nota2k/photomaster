@@ -68,3 +68,13 @@
 .tiny {
     font-size: 0.8em;
 }
+
+.header-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-2xl;
+    min-height: 100px;
+    background: $color-blue-light;
+    padding: $spacing-lg;
+}
