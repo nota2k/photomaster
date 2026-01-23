@@ -17,7 +17,6 @@ export default class extends Controller {
         const imageUrl = event.params.image || event.currentTarget.dataset.photoModalImageParam;
 
         if (!imageUrl) {
-            console.error('No image URL provided');
             return;
         }
 

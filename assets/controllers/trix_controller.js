@@ -87,7 +87,6 @@ export default class extends Controller {
                     this.applyStylesToAllImages();
                 }, 100);
             } else {
-                console.error('Upload failed:', data);
                 // Supprimer le texte de chargement en cas d'erreur
                 editor.setSelectedRange([loadingPosition, loadingPosition + 20]);
                 editor.deleteInDirection('forward');
@@ -95,7 +94,6 @@ export default class extends Controller {
             }
         })
         .catch(error => {
-            console.error('Upload error:', error);
             // Supprimer le texte de chargement en cas d'erreur
             editor.setSelectedRange([loadingPosition, loadingPosition + 20]);
             editor.deleteInDirection('forward');

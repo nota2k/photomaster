@@ -66,7 +66,6 @@ export default class extends Controller {
                         });
                     } else {
                         // Si EXIF n'est pas disponible, afficher seulement les infos de base
-                        console.warn('EXIF library not loaded');
                         this.displayMetadata({}, file);
                     }
                 });
