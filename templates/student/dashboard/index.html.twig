@@ -1,0 +1,140 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon tableau de bord - Élève{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>👋 Bienvenue {{ app.user.name }} !</h1>
+            <p class="dashboard-subtitle">Voici un aperçu de votre progression</p>
+        </div>
+
+        {# Statistiques #}
+        <div class="stats-bar dashboard-stats">
+            <div class="stat-item">
+                <div class="stat-value">{{ totalSubmissions }}</div>
+                <div class="stat-label">Exercices rendus</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ gradedCount }}</div>
+                <div class="stat-label">Exercices notés</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ averageGrade > 0 ? averageGrade ~ '/20' : '-' }}</div>
+                <div class="stat-label">Moyenne générale</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ exercisesToDo|length }}</div>
+                <div class="stat-label">À faire</div>
+            </div>
+        </div>
+
+        {# Grille principale #}
+        <div class="dashboard-grid">
+            {# Dernier cours #}
+            <div class="dashboard-section">
+                <h2 class="section-header">📚 Dernier cours publié</h2>
+                {% if latestCourse %}
+                    <div class="course-card-dashboard">
+                        <div class="course-card-header">
+                            <h3>{{ latestCourse.title }}</h3>
+                            <span class="badge">{{ latestCourse.level.label }}</span>
+                        </div>
+                        {% if latestCourse.content %}
+                            <div class="course-excerpt">
+                                {{ latestCourse.content|striptags|slice(0, 150) }}...
+                            </div>
+                        {% endif %}
+                        <p class="text-muted small">Publié le {{ latestCourse.createdAt|date('d/m/Y') }}</p>
+                        <a href="{{ path('student_course_show', {id: latestCourse.id}) }}" class="button button-small">
+                            📖 Lire le cours
+                        </a>
+                    </div>
+                {% else %}
+                    <p class="empty-state">Aucun cours disponible pour le moment.</p>
+                {% endif %}
+            </div>
+
+            {# Exercices à faire #}
+            <div class="dashboard-section">
+                <h2 class="section-header">✏️ Exercices à faire</h2>
+                {% if exercisesToDo is empty %}
+                    <p class="empty-state">🎉 Tous vos exercices sont à jour !</p>
+                {% else %}
+                    <div class="exercises-list-dashboard">
+                        {% for exercise in exercisesToDo %}
+                            <div class="exercise-item-dashboard">
+                                <div class="exercise-item-content">
+                                    <h4>{{ exercise.title }}</h4>
+                                    <div class="exercise-meta">
+                                        <span class="badge badge-small">{{ exercise.level.label }}</span>
+                                        {% if exercise.classe %}
+                                            <span class="badge badge-info badge-small">{{ exercise.classe.name }}</span>
+                                        {% endif %}
+                                        {% if exercise.dueDate %}
+                                            {% if exercise.isOverdue %}
+                                                <span class="badge badge-danger badge-small">🔴 Échue</span>
+                                            {% else %}
+                                                <span class="badge badge-success badge-small">📅 {{ exercise.dueDate|date('d/m') }}</span>
+                                            {% endif %}
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <a href="{{ path('student_exercise_show', {id: exercise.id}) }}" class="button button-small button-primary">
+                                    Faire →
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <a href="{{ path('student_exercise_index') }}" class="button button-secondary" style="margin-top: 16px;">
+                        Voir tous les exercices
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+        {# Galerie photo #}
+        <div class="dashboard-section gallery-section">
+            <div class="section-header-with-action">
+                <h2 class="section-header">📸 Ma galerie photo</h2>
+                <span class="text-muted">{{ allSubmissions|length }} photo(s)</span>
+            </div>
+
+            {% if allSubmissions is empty %}
+                <p class="empty-state">Vous n'avez pas encore soumis de photos. Commencez par faire un exercice !</p>
+            {% else %}
+                <div class="photo-gallery">
+                    {% for submission in allSubmissions %}
+                        <div class="gallery-item">
+                            <div class="gallery-item-overlay">
+                                <div class="gallery-item-info">
+                                    <h4>{{ submission.exercise.title }}</h4>
+                                    <p class="small">{{ submission.submittedAt|date('d/m/Y') }}</p>
+                                    {% if submission.grade %}
+                                        <span class="badge badge-success">{{ submission.grade }}/20</span>
+                                    {% else %}
+                                        <span class="badge badge-warning">En attente</span>
+                                    {% endif %}
+                                </div>
+                                <div class="gallery-item-actions">
+                                    <a href="{{ path('student_exercise_show', {id: submission.exercise.id}) }}" class="button button-small">
+                                        Voir l'exercice
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="gallery-item-placeholder">
+                                <div class="photo-icon">📷</div>
+                                <p class="small">{{ submission.originalFilename }}</p>
+                                {% if submission.metadata %}
+                                    <p class="text-muted tiny">
+                                        {{ (submission.metadata.filesize / 1024 / 1024)|round(2) }} MB
+                                    </p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

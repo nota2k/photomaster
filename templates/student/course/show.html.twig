@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ course.title }} - Cours{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="header-row">
+            <div>
+                <h1>{{ course.title }}</h1>
+                <p class="course-meta">
+                    <span class="badge">{{ course.level.label }}</span>
+                    <span class="text-muted">Publié le {{ course.createdAt|date('d/m/Y') }}</span>
+                </p>
+            </div>
+            <div class="actions">
+                <a class="button button-secondary" href="{{ path('student_course_index') }}">← Retour aux cours</a>
+            </div>
+        </div>
+
+        <div class="course-content">
+            {% if course.content %}
+                {{ course.content|raw }}
+            {% else %}
+                <p class="text-muted">Ce cours n'a pas encore de contenu.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

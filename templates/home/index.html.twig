@@ -1,15 +1,229 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}PhotoMaster{% endblock %}
+{% block title %}PhotoMaster - Plateforme d'apprentissage de la photographie{% endblock %}
 
 {% block body %}
-    <div class="container">
-        <h1>PhotoMaster</h1>
-        <p>Plateforme d'apprentissage de la photo pour professeurs et eleves.</p>
+    {# Messages flash #}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success" style="margin: 20px auto; max-width: 1200px;">{{ message }}</div>
+    {% endfor %}
 
-        <div class="actions">
-            <a class="button" href="{{ path('teacher_course_index') }}">Espace prof</a>
-            <a class="button" href="{{ path('student_exercise_index') }}">Espace eleve</a>
+    {# Hero Section #}
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Apprenez la photographie avec PhotoMaster</h1>
+            <p class="hero-subtitle">La plateforme complète pour les professeurs et les élèves passionnés de photographie</p>
+            <div class="hero-actions">
+                {% if app.user %}
+                    {% if is_granted('ROLE_TEACHER') %}
+                        <a class="button button-hero" href="{{ path('teacher_course_index') }}">📚 Accéder à mon espace</a>
+                    {% elseif is_granted('ROLE_STUDENT') %}
+                        <a class="button button-hero" href="{{ path('student_exercise_index') }}">📖 Mes exercices</a>
+                    {% endif %}
+                {% else %}
+                    <a class="button button-hero" href="{{ path('app_login') }}">🚀 Commencer maintenant</a>
+                    <a class="button button-hero-secondary" href="#contact">💬 Nous contacter</a>
+                {% endif %}
+            </div>
         </div>
-    </div>
+    </section>
+
+    {# Features Section #}
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Pourquoi choisir PhotoMaster ?</h2>
+            <p class="section-subtitle">Une plateforme pensée pour faciliter l'apprentissage et l'enseignement de la photographie</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Cours interactifs</h3>
+                    <p>Créez et partagez des cours riches en contenu avec vos élèves. Intégrez du texte, des images et des exemples pratiques.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">✏️</div>
+                    <h3>Exercices personnalisés</h3>
+                    <p>Assignez des exercices adaptés au niveau de chaque classe. Suivez les progrès et corrigez les travaux en ligne.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🏫</div>
+                    <h3>Gestion de classes</h3>
+                    <p>Organisez vos élèves en classes par niveau. Gérez facilement les groupes et personnalisez l'enseignement.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Suivi des progrès</h3>
+                    <p>Visualisez les statistiques de complétion, identifiez les élèves en difficulté et célébrez les réussites.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⏰</div>
+                    <h3>Dates limites</h3>
+                    <p>Définissez des échéances pour vos exercices. Les élèves sont notifiés et peuvent gérer leur temps efficacement.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Feedback personnalisé</h3>
+                    <p>Notez et commentez les travaux de vos élèves. Offrez un retour constructif pour les aider à progresser.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# How it works Section #}
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Comment ça marche ?</h2>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Créez votre compte</h3>
+                        <p>Inscrivez-vous en tant que professeur ou élève en quelques secondes</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Organisez vos classes</h3>
+                        <p>Créez des classes par niveau et invitez vos élèves</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Partagez du contenu</h3>
+                        <p>Créez des cours et des exercices adaptés à chaque niveau</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Suivez les progrès</h3>
+                        <p>Corrigez les travaux et accompagnez vos élèves dans leur progression</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# Stats Section #}
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Gratuit</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Cours illimités</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Accès permanent</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">📱</div>
+                    <div class="stat-label">Multi-plateforme</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# CTA Section #}
+    <section class="cta-section">
+        <div class="container">
+            <h2>Prêt à transformer votre enseignement ?</h2>
+            <p>Rejoignez PhotoMaster dès aujourd'hui et offrez à vos élèves une expérience d'apprentissage moderne</p>
+            {% if not app.user %}
+                <a class="button button-cta" href="{{ path('app_login') }}">🚀 Commencer gratuitement</a>
+            {% endif %}
+        </div>
+    </section>
+
+    {# Contact Section #}
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contactez-nous</h2>
+            <p class="section-subtitle">Une question ? Une suggestion ? N'hésitez pas à nous écrire !</p>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>📍 Informations</h3>
+                    <div class="contact-item">
+                        <strong>Email :</strong>
+                        <p>contact@photomaster.fr</p>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Téléphone :</strong>
+                        <p>+33 1 23 45 67 89</p>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Horaires :</strong>
+                        <p>Lundi - Vendredi : 9h - 18h</p>
+                    </div>
+                </div>
+
+                <form class="contact-form" method="post" action="{{ path('contact') }}">
+                    <div class="form-group">
+                        <label for="name">Nom complet *</label>
+                        <input type="text" id="name" name="name" required placeholder="Votre nom">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="votre@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="6" required placeholder="Votre message..."></textarea>
+                    </div>
+
+                    <button type="submit" class="button button-primary">📤 Envoyer le message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    {# Footer #}
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>PhotoMaster</h4>
+                    <p>La plateforme d'apprentissage de la photographie pour tous</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="{{ path('home') }}">Accueil</a></li>
+                        <li><a href="{{ path('app_login') }}">Connexion</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Suivez-nous</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; {{ 'now'|date('Y') }} PhotoMaster. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
 {% endblock %}
