@@ -1,21 +1,211 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Notation{% endblock %}
+{% block title %}Notation - {{ submission.student.name }}{% endblock %}
 
 {% block body %}
-    <div class="container">
-        <h1>Noter la soumission</h1>
-
-        <div class="card">
-            <p><strong>Exercice:</strong> {{ submission.exercise.title }}</p>
-            <p><strong>Eleve:</strong> {{ submission.student.name }}</p>
-            <p><strong>Fichier:</strong> {{ submission.originalFilename }}</p>
+    <div class="container" data-controller="photo-modal">
+        <div class="header-banner">
+            <div>
+                <h1>Correction de la soumission</h1>
+                <p class="course-meta">
+                    <span class="badge">{{ submission.exercise.title }}</span>
+                    <span class="badge badge-info">{{ submission.student.name }}</span>
+                </p>
+            </div>
+            <a class="button button-secondary" href="{{ path('teacher_exercise_show', {id: submission.exercise.id}) }}">← Retour</a>
         </div>
 
-        {{ form_start(form) }}
-            {{ form_row(form.grade) }}
-            {{ form_row(form.comment) }}
-            <button class="button" type="submit">Enregistrer</button>
-        {{ form_end(form) }}
+        <div class="review-layout">
+            {# Colonne gauche : Photo et métadonnées #}
+            <div class="review-photo-section">
+                <div class="review-photo-card">
+                    <div class="review-photo-header">
+                        <h2>Photo soumise</h2>
+                        <button type="button"
+                                class="button button-secondary button-small"
+                                data-action="click->photo-modal#openModal"
+                                data-photo-modal-image-param="{{ asset('uploads/photos/' ~ submission.storedFilename) }}">
+                            Plein écran
+                        </button>
+                    </div>
+
+                    <div class="review-photo-preview">
+                        <img src="{{ asset('uploads/photos/' ~ submission.storedFilename) }}"
+                             alt="{{ submission.originalFilename }}"
+                             class="review-photo-image"
+                             data-action="click->photo-modal#openModal"
+                             data-photo-modal-image-param="{{ asset('uploads/photos/' ~ submission.storedFilename) }}"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23ddd%22 width=%22400%22 height=%22300%22/%3E%3Ctext fill=%22%23999%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22%3EImage non disponible%3C/text%3E%3C/svg%3E';">
+                    </div>
+
+                    <div class="review-photo-info">
+                        <p><strong>Nom du fichier :</strong> {{ submission.originalFilename }}</p>
+                        <p><strong>Soumis le :</strong> {{ submission.submittedAt|date('d/m/Y à H:i') }}</p>
+                        {% if submission.reviewedAt %}
+                            <p><strong>Dernière correction :</strong> {{ submission.reviewedAt|date('d/m/Y à H:i') }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# Métadonnées EXIF #}
+                {% if submission.metadata %}
+                    <div class="review-metadata-card">
+                        <h3>Métadonnées de la photo</h3>
+
+                        {# Paramètres principaux #}
+                        {% if submission.metadata.settings is defined and submission.metadata.settings %}
+                            <div class="metadata-grid">
+                                {% if submission.metadata.settings.iso %}
+                                    <div class="metadata-item">
+                                        <span class="metadata-item__label">ISO</span>
+                                        <span class="metadata-item__value">{{ submission.metadata.settings.iso }}</span>
+                                    </div>
+                                {% endif %}
+
+                                {% if submission.metadata.settings.aperture %}
+                                    <div class="metadata-item">
+                                        <span class="metadata-item__label">Ouverture</span>
+                                        <span class="metadata-item__value">{{ submission.metadata.settings.aperture }}</span>
+                                    </div>
+                                {% endif %}
+
+                                {% if submission.metadata.settings.shutter_speed %}
+                                    <div class="metadata-item">
+                                        <span class="metadata-item__label">Vitesse</span>
+                                        <span class="metadata-item__value">{{ submission.metadata.settings.shutter_speed }}</span>
+                                    </div>
+                                {% endif %}
+
+                                {% if submission.metadata.settings.focal_length %}
+                                    <div class="metadata-item">
+                                        <span class="metadata-item__label">Focale</span>
+                                        <span class="metadata-item__value">{{ submission.metadata.settings.focal_length }}</span>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+
+                        {# Informations appareil #}
+                        {% if submission.metadata.camera is defined %}
+                            <div class="metadata-section">
+                                <h4>Appareil photo</h4>
+                                <div class="metadata-list">
+                                    {% if submission.metadata.camera.make or submission.metadata.camera.model %}
+                                        <p><strong>Modèle :</strong> {{ submission.metadata.camera.make }} {{ submission.metadata.camera.model }}</p>
+                                    {% endif %}
+                                    {% if submission.metadata.camera.lens %}
+                                        <p><strong>Objectif :</strong> {{ submission.metadata.camera.lens }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endif %}
+
+                        {# Informations fichier #}
+                        <div class="metadata-section">
+                            <h4>Informations fichier</h4>
+                            <div class="metadata-list">
+                                {% if submission.metadata.filesize %}
+                                    <p><strong>Taille :</strong> {{ (submission.metadata.filesize / 1024 / 1024)|round(2) }} MB</p>
+                                {% endif %}
+                                {% if submission.metadata.dimensions is defined %}
+                                    {% if submission.metadata.dimensions.width and submission.metadata.dimensions.height %}
+                                        <p><strong>Dimensions :</strong> {{ submission.metadata.dimensions.width }} × {{ submission.metadata.dimensions.height }} px</p>
+                                    {% endif %}
+                                {% endif %}
+                                {% if submission.metadata.datetime %}
+                                    <p><strong>Date de prise :</strong> {{ submission.metadata.datetime }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        {# Détails complets (repliable) #}
+                        <details class="metadata-details">
+                            <summary>Voir toutes les métadonnées</summary>
+                            <pre class="metadata-raw">{{ submission.metadata|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre>
+                        </details>
+                    </div>
+                {% endif %}
+            </div>
+
+            {# Colonne droite : Formulaire de notation #}
+            <div class="review-form-section">
+                <div class="review-form-card">
+                    <h2>Évaluation</h2>
+
+                    {{ form_start(form, {'attr': {'class': 'review-form'}}) }}
+
+                        <div class="form-group">
+                            {{ form_label(form.grade, 'Note sur 20') }}
+                            {{ form_widget(form.grade, {
+                                'attr': {
+                                    'class': 'form-input form-input--large',
+                                    'min': '0',
+                                    'max': '20',
+                                    'placeholder': 'Note entre 0 et 20'
+                                }
+                            }) }}
+                            {{ form_errors(form.grade) }}
+                            <div class="form-help">
+                                Saisissez une note entre 0 et 20. Laissez vide si vous ne souhaitez pas noter pour le moment.
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            {{ form_label(form.comment, 'Commentaire') }}
+                            {{ form_widget(form.comment, {
+                                'attr': {
+                                    'class': 'form-input form-textarea',
+                                    'rows': '10',
+                                    'placeholder': 'Laissez un commentaire détaillé pour l\'élève...'
+                                }
+                            }) }}
+                            {{ form_errors(form.comment) }}
+                            <div class="form-help">
+                                Donnez un retour constructif à l'élève sur sa photo : composition, exposition, respect des consignes, etc.
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="button button--primary button--large">
+                                Enregistrer la correction
+                            </button>
+                            <a href="{{ path('teacher_exercise_show', {id: submission.exercise.id}) }}" class="button button-secondary">
+                                Annuler
+                            </a>
+                        </div>
+
+                    {{ form_end(form) }}
+                </div>
+
+                {# Historique de correction #}
+                {% if submission.reviewedAt %}
+                    <div class="review-history-card">
+                        <h3>Historique</h3>
+                        <p class="text-muted">
+                            Cette soumission a été corrigée le {{ submission.reviewedAt|date('d/m/Y à H:i') }}.
+                        </p>
+                        {% if submission.grade %}
+                            <p><strong>Note actuelle :</strong> <span class="badge badge-success">{{ submission.grade }}/20</span></p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        {# Modale plein écran #}
+        <div class="photo-modal" data-photo-modal-target="modal" data-action="click->photo-modal#closeOnBackdrop">
+            <div class="photo-modal__content">
+                <button type="button"
+                        class="photo-modal__close"
+                        data-action="click->photo-modal#closeModal"
+                        aria-label="Fermer">
+                    ×
+                </button>
+                <img src=""
+                     alt="Photo en plein écran"
+                     class="photo-modal__image"
+                     data-photo-modal-target="modalImage">
+            </div>
+        </div>
     </div>
 {% endblock %}

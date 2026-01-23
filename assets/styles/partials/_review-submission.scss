@@ -1,0 +1,335 @@
+// ============================================
+// Review Submission - Interface de correction
+// ============================================
+
+.review-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-xl;
+    margin-top: $spacing-lg;
+
+    @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+// ============================================
+// Section photo (colonne gauche)
+// ============================================
+
+.review-photo-section {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+}
+
+.review-photo-card {
+    background: white;
+    border: 1px solid $color-border;
+    padding: $spacing-lg;
+}
+
+.review-photo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-lg;
+    padding-bottom: $spacing-md;
+    border-bottom: 2px solid $color-primary;
+
+    h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: $color-text-dark;
+    }
+}
+
+.review-photo-preview {
+    margin-bottom: $spacing-lg;
+    text-align: center;
+    background: $color-bg-light;
+    padding: $spacing-md;
+    border: 1px solid $color-border;
+}
+
+.review-photo-image {
+    max-width: 100%;
+    height: auto;
+    max-height: 500px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+        opacity: 0.9;
+    }
+}
+
+.review-photo-info {
+    background: $color-bg-light;
+    padding: $spacing-md;
+    border: 1px solid $color-border;
+
+    p {
+        margin: $spacing-xs 0;
+        font-size: 0.95rem;
+        color: $color-text-dark;
+
+        strong {
+            color: $color-text-muted;
+            font-weight: 500;
+        }
+    }
+}
+
+// ============================================
+// Métadonnées
+// ============================================
+
+.review-metadata-card {
+    background: white;
+    border: 1px solid $color-border;
+    padding: $spacing-lg;
+
+    h3 {
+        margin: 0 0 $spacing-lg 0;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: $color-text-dark;
+        padding-bottom: $spacing-sm;
+        border-bottom: 2px solid $color-primary;
+    }
+
+    h4 {
+        margin: $spacing-lg 0 $spacing-md 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: $color-text-dark;
+    }
+}
+
+.metadata-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-md;
+    margin-bottom: $spacing-lg;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.metadata-item {
+    background: $color-bg-light;
+    padding: $spacing-md;
+    border: 1px solid $color-border;
+    text-align: center;
+
+    &__label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: $color-text-muted;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: $spacing-xs;
+    }
+
+    &__value {
+        display: block;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: $color-primary;
+    }
+}
+
+.metadata-section {
+    margin-bottom: $spacing-lg;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.metadata-list {
+    p {
+        margin: $spacing-xs 0;
+        font-size: 0.95rem;
+        color: $color-text-dark;
+
+        strong {
+            color: $color-text-muted;
+            font-weight: 500;
+        }
+    }
+}
+
+.metadata-details {
+    margin-top: $spacing-lg;
+    padding-top: $spacing-lg;
+    border-top: 1px solid $color-border;
+
+    summary {
+        cursor: pointer;
+        font-weight: 500;
+        color: $color-primary;
+        padding: $spacing-sm;
+        background: $color-bg-light;
+        border: 1px solid $color-border;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+            background-color: lighten($color-primary, 45%);
+        }
+    }
+}
+
+.metadata-raw {
+    margin-top: $spacing-md;
+    padding: $spacing-md;
+    background: $color-bg-dark;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    border: 1px solid $color-border;
+}
+
+// ============================================
+// Section formulaire (colonne droite)
+// ============================================
+
+.review-form-section {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+}
+
+.review-form-card {
+    background: white;
+    border: 1px solid $color-border;
+    padding: $spacing-lg;
+
+    h2 {
+        margin: 0 0 $spacing-lg 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: $color-text-dark;
+        padding-bottom: $spacing-sm;
+        border-bottom: 2px solid $color-primary;
+    }
+}
+
+.review-form {
+    .form-group {
+        margin-bottom: $spacing-lg;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .form-input--large {
+        font-size: 1.2rem;
+        padding: $spacing-md;
+        font-weight: 600;
+    }
+
+    .form-textarea {
+        min-height: 200px;
+        resize: vertical;
+    }
+}
+
+.form-actions {
+    display: flex;
+    gap: $spacing-md;
+    margin-top: $spacing-xl;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+    }
+}
+
+.review-history-card {
+    background: lighten($color-primary, 45%);
+    border: 1px solid $color-primary;
+    padding: $spacing-lg;
+
+    h3 {
+        margin: 0 0 $spacing-md 0;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: $color-text-dark;
+    }
+
+    p {
+        margin: $spacing-xs 0;
+        font-size: 0.95rem;
+        color: $color-text-dark;
+    }
+}
+
+// ============================================
+// Modale plein écran
+// ============================================
+
+.photo-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    &--active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 1;
+    }
+
+    &__content {
+        position: relative;
+        max-width: 95%;
+        max-height: 95%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__image {
+        max-width: 100%;
+        max-height: 95vh;
+        height: auto;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    &__close {
+        position: absolute;
+        top: -50px;
+        right: 0;
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 3rem;
+        cursor: pointer;
+        padding: $spacing-sm $spacing-md;
+        line-height: 1;
+        transition: opacity 0.3s ease;
+
+        &:hover {
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            top: -40px;
+            font-size: 2.5rem;
+        }
+    }
+}

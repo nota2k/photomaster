@@ -136,6 +136,20 @@ element.innerHTML = `
 - Personnaliser le rendu avec des themes Twig si nécessaire
 - Appliquer BEM aux classes de formulaires
 
+## Documentation
+
+### Création de fichiers de documentation
+- **NE PAS** créer automatiquement de fichiers de documentation (*.md, README, etc.)
+- **TOUJOURS** demander à l'utilisateur s'il souhaite une documentation après avoir terminé une tâche
+- Ne créer de la documentation que si l'utilisateur le demande explicitement
+- Privilégier l'explication orale/textuelle plutôt que la création systématique de fichiers
+
+### Exemple de comportement attendu
+```
+❌ MAUVAIS : Créer automatiquement un fichier FEATURE_DOCUMENTATION.md
+✅ BON : "Souhaitez-vous que je crée un fichier de documentation pour cette fonctionnalité ?"
+```
+
 ## Bonnes pratiques générales
 
 ### Accessibilité

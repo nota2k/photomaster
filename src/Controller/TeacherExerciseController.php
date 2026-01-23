@@ -144,20 +144,41 @@ class TeacherExerciseController extends AbstractController
 
         $form = $this->createFormBuilder($submission)
             ->add('grade', IntegerType::class, [
-                'label' => 'Note',
+                'label' => 'Note sur 20',
                 'required' => false,
+                'attr' => [
+                    'min' => 0,
+                    'max' => 20,
+                    'placeholder' => 'Note entre 0 et 20',
+                ],
             ])
             ->add('comment', TextareaType::class, [
                 'label' => 'Commentaire',
                 'required' => false,
-                'attr' => ['rows' => 6],
+                'attr' => [
+                    'rows' => 10,
+                    'placeholder' => 'Laissez un commentaire détaillé pour l\'élève...',
+                ],
             ])
             ->getForm()
             ->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $grade = $submission->getGrade();
+
+            // Validation de la note
+            if ($grade !== null && ($grade < 0 || $grade > 20)) {
+                $this->addFlash('error', 'La note doit être comprise entre 0 et 20.');
+                return $this->render('teacher/exercise/review_submission.html.twig', [
+                    'submission' => $submission,
+                    'form' => $form->createView(),
+                ]);
+            }
+
             $submission->setReviewedAt(new \DateTimeImmutable());
             $entityManager->flush();
+
+            $this->addFlash('success', 'La correction a été enregistrée avec succès.');
 
             return $this->redirectToRoute('teacher_exercise_show', [
                 'id' => $submission->getExercise()?->getId(),
