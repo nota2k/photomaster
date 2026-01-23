@@ -1,0 +1,147 @@
+// ============================================
+// Photo Preview & EXIF Metadata Display
+// ============================================
+
+.photo-preview-section {
+    margin-top: $spacing-lg;
+    padding: $spacing-lg;
+    background: $color-bg-light;
+    border: 2px dashed $color-border;
+    transition: all 0.3s ease;
+
+    &.hidden {
+        display: none;
+    }
+}
+
+// Aperçu de la photo
+.photo-preview {
+    margin-bottom: $spacing-lg;
+    text-align: center;
+
+    &__image {
+        max-width: 100%;
+        max-height: 500px;
+        height: auto;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border: 1px solid $color-border;
+    }
+}
+
+// Métadonnées EXIF
+.photo-metadata {
+    background: white;
+    padding: $spacing-lg;
+    border: 1px solid $color-border;
+
+    &__title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: $color-text-dark;
+        margin-bottom: $spacing-lg;
+        padding-bottom: $spacing-sm;
+        border-bottom: 2px solid $color-primary;
+    }
+
+    &__grid {
+        display: flex;
+        justify-content: center;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    &__section {
+        padding: $spacing-lg;
+        // background: $color-bg-light;
+        border: 2px solid $color-border;
+        flex: 1;
+
+        &--highlight {
+            //   background: lighten($color-primary, 45%);
+            //   border-color: $color-primary;
+
+            .photo-metadata__section-title {
+                color: $color-primary;
+            }
+        }
+    }
+
+    &__section-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: $color-text-dark;
+        margin-bottom: $spacing-md;
+        padding-bottom: $spacing-xs;
+        border-bottom: 1px solid $color-border;
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-md;
+    }
+
+    &__item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: $spacing-sm 0;
+        font-size: 1rem;
+    }
+
+    &__label {
+        font-weight: 500;
+        color: $color-text-muted;
+        flex-shrink: 0;
+        margin-right: $spacing-sm;
+    }
+
+    &__value {
+        font-weight: 400;
+        color: $color-text-dark;
+        text-align: right;
+        word-break: break-word;
+
+        &--important {
+            font-weight: 700;
+            color: $color-primary;
+            font-size: 1.2rem;
+        }
+    }
+}
+
+// Responsive
+@media (max-width: 768px) {
+    .photo-metadata {
+        &__grid {
+            grid-template-columns: 1fr;
+        }
+
+        &__item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: $spacing-xs;
+        }
+
+        &__value {
+            text-align: left;
+        }
+    }
+}
+
+// Animation d'apparition
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.photo-preview-section:not(.hidden) {
+    animation: fadeIn 0.3s ease;
+}

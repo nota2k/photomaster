@@ -69,38 +69,43 @@ class StudentExerciseController extends AbstractController
             ->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $file = $form->get('photoFile')->getData();
-            if ($file) {
-                $extension = strtolower((string) $file->getClientOriginalExtension());
-                $allowedExtensions = ['jpg', 'jpeg', 'png'];
+            /** @var \Symfony\Component\HttpFoundation\File\UploadedFile $photoFile */
+            $photoFile = $form->get('photoFile')->getData();
 
-                if (!in_array($extension, $allowedExtensions, true)) {
-                    $form->addError(new FormError('Le fichier doit être au format JPEG ou PNG.'));
-                } else {
-                    if (!is_dir($rawUploadsDir)) {
-                        @mkdir($rawUploadsDir, 0775, true);
-                    }
-
-                    $original = pathinfo((string) $file->getClientOriginalName(), PATHINFO_FILENAME);
-                    $safeName = strtolower($slugger->slug($original));
-                    $storedFilename = $safeName . '-' . uniqid('', true) . '.' . $extension;
-                    $file->move($rawUploadsDir, $storedFilename);
-
-                    $submission = new Submission();
-                    $submission
-                        ->setExercise($exercise)
-                        ->setStudent($this->getUser())
-                        ->setStoredFilename($storedFilename)
-                        ->setOriginalFilename((string) $file->getClientOriginalName())
-                        ->setMetadata($metadataExtractor->extract($rawUploadsDir . '/' . $storedFilename));
-
-                    $entityManager->persist($submission);
-                    $entityManager->flush();
-
-                    $this->addFlash('success', 'Votre photo a été soumise avec succès ! Les métadonnées ont été extraites.');
-
-                    return $this->redirectToRoute('student_exercise_show', ['id' => $exercise->getId()]);
+            if ($photoFile) {
+                // Créer le dossier de destination si nécessaire
+                if (!is_dir($rawUploadsDir)) {
+                    @mkdir($rawUploadsDir, 0775, true);
                 }
+
+                // Générer le nom du fichier
+                $originalFilename = $photoFile->getClientOriginalName();
+                $extension = $photoFile->guessExtension() ?: pathinfo($originalFilename, PATHINFO_EXTENSION);
+                $safeName = strtolower($slugger->slug(pathinfo($originalFilename, PATHINFO_FILENAME)));
+                $storedFilename = $safeName . '-' . uniqid('', true) . '.' . $extension;
+
+                // Déplacer le fichier uploadé
+                $photoFile->move($rawUploadsDir, $storedFilename);
+                $finalPath = $rawUploadsDir . '/' . $storedFilename;
+
+                // Extraire les métadonnées EXIF
+                $metadata = $metadataExtractor->extract($finalPath);
+
+                // Créer la soumission
+                $submission = new Submission();
+                $submission
+                    ->setExercise($exercise)
+                    ->setStudent($this->getUser())
+                    ->setStoredFilename($storedFilename)
+                    ->setOriginalFilename($originalFilename)
+                    ->setMetadata($metadata);
+
+                $entityManager->persist($submission);
+                $entityManager->flush();
+
+                $this->addFlash('success', 'Votre photo a été soumise avec succès !');
+
+                return $this->redirectToRoute('student_exercise_show', ['id' => $exercise->getId()]);
             }
         }
 

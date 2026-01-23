@@ -9,6 +9,7 @@
 parameters:
     course_images_dir: '%kernel.project_dir%/public/uploads/course_images'
     raw_uploads_dir: '%kernel.project_dir%/public/uploads/photos'
+    temp_uploads_dir: '%kernel.project_dir%/public/uploads/temp'
 
 services:
     # default configuration for services in *this* file
