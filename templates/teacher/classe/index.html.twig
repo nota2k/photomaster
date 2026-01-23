@@ -3,11 +3,14 @@
 {% block title %}Mes classes - Prof{% endblock %}
 
 {% block body %}
-    <div class="container">
-        <div class="header-banner">
+<div class="header-banner">
+    <div class="contained">
             <h1>Mes classes</h1>
             <a class="button" href="{{ path('teacher_classe_new') }}">Nouvelle classe</a>
         </div>
+    </div>
+    <div class="container">
+
 
         {# Messages flash #}
         {% for message in app.flashes('success') %}

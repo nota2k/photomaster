@@ -3,11 +3,13 @@
 {% block title %}Mes élèves - Prof{% endblock %}
 
 {% block body %}
-    <div class="container">
-        <div class="header-banner">
+<div class="header-banner">
+    <div class="contained">
             <h1>Mes élèves</h1>
-            <a href="{{ path('teacher_student_invite') }}" class="button button--primary">Inviter un élève</a>
         </div>
+    </div>
+    <div class="container">
+
 
         {# Messages flash #}
         {% for message in app.flashes('success') %}

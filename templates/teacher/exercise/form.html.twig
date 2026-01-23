@@ -8,13 +8,16 @@
 {% endblock %}
 
 {% block body %}
-    <div class="container">
-        <div class="header-banner">
+<div class="header-banner">
+    <div class="contained">
             <h1>{{ exercise.id ? 'Modifier l\'exercice' : 'Nouvel exercice' }}</h1>
             {% if exercise.id %}
                 <a class="button button-secondary" href="{{ path('teacher_exercise_show', {id: exercise.id}) }}">Prévisualiser</a>
             {% endif %}
         </div>
+    </div>
+    <div class="container">
+
 
         {{ form_start(form, {'attr': {'class': 'course-form'}}) }}
             {{ form_row(form.title) }}

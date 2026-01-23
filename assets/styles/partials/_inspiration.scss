@@ -2,6 +2,10 @@
 // Inspiration Gallery Styles
 // ============================================
 
+.container:has(.inspiration-gallery) {
+    padding-top: 0;
+}
+
 // Galerie masonry
 .inspiration-gallery {
     column-count: 4;

@@ -5,7 +5,7 @@
 .container {
     width: min($container-max-width, 92%);
     margin: 0 auto;
-    padding: 3em 0;
+    padding:  0;
 }
 
 
@@ -74,15 +74,22 @@
 
 .header-banner {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    align-items: flex-end;
+    flex-direction: column;
+    justify-content: flex-end;
     gap: $spacing-xl;
     margin-bottom: $spacing-lg;
     min-height: 30vh;
     background: $color-blue;
     padding: $spacing-2xl $spacing-2xl;
     color: white;
+
+    .contained {
+        max-width: 1200px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+    }
 
     h1 {
         font-size: 7vh;

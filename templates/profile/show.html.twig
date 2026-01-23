@@ -3,8 +3,8 @@
 {% block title %}Mon profil{% endblock %}
 
 {% block body %}
-    <div class="container">
-        <div class="header-banner">
+<div class="header-banner">
+    <div class="contained">
             <h1>Mon profil</h1>
             <div class="actions">
                 <a href="{{ path('profile_edit') }}" class="button button--primary">Modifier mon profil</a>
@@ -15,6 +15,9 @@
                 {% endif %}
             </div>
         </div>
+    </div>
+    <div class="container">
+
 
         <div class="profile-layout">
             {# Informations du profil #}

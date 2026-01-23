@@ -7,13 +7,13 @@
         <div class="container">
             <h1>Inspiration</h1>
             <p>Découvrez une collection de photos inspirantes pour nourrir votre créativité</p>
-            {% if is_granted('ROLE_TEACHER') %}
-                <a href="{{ path('inspiration_manage') }}" class="button button--primary">Gérer les images</a>
-            {% endif %}
         </div>
     </div>
 
     <div class="container" data-controller="inspiration-gallery">
+    {% if is_granted('ROLE_TEACHER') %}
+                <a href="{{ path('inspiration_manage') }}" class="button button--primary">Gérer les images</a>
+            {% endif %}
         <div class="inspiration-gallery">
             {% for image in images %}
                 <div class="inspiration-gallery__item"

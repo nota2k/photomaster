@@ -3,11 +3,14 @@
 {% block title %}{{ classe.id ? 'Modifier la classe' : 'Nouvelle classe' }}{% endblock %}
 
 {% block body %}
-    <div class="container">
-        <div class="header-banner">
+<div class="header-banner">
+    <div class="contained">
             <h1>{{ classe.id ? 'Modifier la classe' : 'Nouvelle classe' }}</h1>
-            <a class="button button-secondary" href="{{ path('teacher_classe_index') }}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">   <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" /> </svg> Retour</a>
+            <a class="button button-secondary" href="{{ path('teacher_classe_index') }}">← Retour</a>
         </div>
+    </div>
+    <div class="container">
+
 
         {{ form_start(form, {'attr': {'class': 'course-form'}}) }}
             {{ form_row(form.name) }}
