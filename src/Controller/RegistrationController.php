@@ -49,6 +49,9 @@ class RegistrationController extends AbstractController
                 )
             );
 
+            // Définir le champ name à partir de firstName et lastName
+            $user->setName($user->getFirstName() . ' ' . $user->getLastName());
+
             // Définir le rôle enseignant
             $user->setRoles(['ROLE_TEACHER']);
 
