@@ -1,0 +1,154 @@
+# Règles du projet PhotoMaster
+
+## Architecture du projet
+Ce projet est une application Symfony utilisant Twig pour les templates, SCSS pour les styles, et Stimulus pour les interactions JavaScript.
+
+## Organisation SCSS
+
+### Structure des fichiers
+- Organiser le SCSS par feuille dédiée et par type d'éléments
+- Séparer les styles en fichiers partiels logiques (variables, base, layout, components, etc.)
+- Chaque fichier partiel doit avoir une responsabilité claire et unique
+- Utiliser la structure actuelle dans `assets/styles/partials/`
+
+### Exemples d'organisation
+- `_variables.scss` : variables globales (couleurs, typographie, espacements)
+- `_base.scss` : styles de base et reset
+- `_layout.scss` : structure de mise en page
+- `_buttons.scss` : tous les styles de boutons
+- `_forms.scss` : tous les styles de formulaires
+- `_cards.scss` : tous les styles de cartes
+- etc.
+
+## Méthodologie BEM (Block Element Modifier)
+
+### Règles de nommage strictes
+Toujours utiliser la convention BEM pour nommer les classes CSS :
+- **Block** : `.block-name`
+- **Element** : `.block-name__element-name`
+- **Modifier** : `.block-name--modifier-name` ou `.block-name__element-name--modifier-name`
+
+### Exemples corrects
+```scss
+// Block
+.student-card { }
+
+// Element
+.student-card__header { }
+.student-card__title { }
+.student-card__content { }
+
+// Modifier
+.student-card--featured { }
+.student-card__title--large { }
+```
+
+### À éviter
+- Pas de nesting profond (max 2 niveaux)
+- Pas de classes génériques non-BEM mélangées avec BEM
+- Pas de camelCase ou PascalCase dans les noms de classes
+
+## Génération de texte
+
+### Interdiction des emojis
+- Ne JAMAIS utiliser d'emojis dans le code généré
+- Ne pas utiliser d'emojis dans les commentaires
+- Ne pas utiliser d'emojis dans les messages utilisateur
+- Utiliser du texte simple et clair
+
+## Styles d'interaction
+
+### Hover et transitions
+- **INTERDICTION** : Ne pas utiliser de `transform` sur les états `:hover`
+- Privilégier les changements de couleur, opacité, ou border
+- Utiliser `transition` pour des animations fluides mais sans transformation géométrique
+
+### Exemples autorisés
+```scss
+.button {
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+
+  &:hover {
+    background-color: $color-primary-dark;
+    opacity: 0.9;
+  }
+}
+```
+
+### Exemples interdits
+```scss
+.button {
+  &:hover {
+    transform: scale(1.05); // ❌ INTERDIT
+    transform: translateY(-2px); // ❌ INTERDIT
+  }
+}
+```
+
+## JavaScript et génération HTML
+
+### Principe fondamental
+Éviter au maximum la génération de HTML via JavaScript.
+
+### Approches privilégiées
+1. **Utiliser Turbo/Hotwired** : Laisser le serveur générer le HTML
+2. **Templates Twig** : Générer tout le HTML côté serveur
+3. **Attributs data-*** : Utiliser des attributs pour stocker les données
+4. **Classes CSS** : Manipuler les classes plutôt que créer du HTML
+5. **Stimulus controllers** : Pour l'interactivité, pas pour la génération de contenu
+
+### Exceptions acceptables
+- Manipulation de petits éléments simples (ex: `<span>`, `<i>`)
+- Ajout de classes ou d'attributs
+- Affichage/masquage d'éléments existants
+
+### Exemples à privilégier
+```javascript
+// ✅ BON : Manipuler des éléments existants
+element.classList.add('is-active');
+element.setAttribute('aria-expanded', 'true');
+
+// ✅ BON : Utiliser des templates côté serveur
+// Laisser Turbo Frame ou Turbo Stream gérer le HTML
+```
+
+### Exemples à éviter
+```javascript
+// ❌ MAUVAIS : Générer du HTML complexe
+element.innerHTML = `
+  <div class="card">
+    <h2>${title}</h2>
+    <p>${content}</p>
+  </div>
+`;
+```
+
+## Symfony et Twig
+
+### Templates
+- Utiliser l'héritage Twig (`{% extends %}`)
+- Créer des composants réutilisables avec `{% include %}`
+- Utiliser les blocks Twig pour la flexibilité
+- Privilégier la logique côté contrôleur, pas dans les templates
+
+### Formulaires
+- Utiliser les FormTypes Symfony
+- Personnaliser le rendu avec des themes Twig si nécessaire
+- Appliquer BEM aux classes de formulaires
+
+## Bonnes pratiques générales
+
+### Accessibilité
+- Toujours inclure les attributs ARIA appropriés
+- Utiliser des balises sémantiques HTML5
+- Assurer un contraste suffisant pour les textes
+
+### Performance
+- Minimiser les requêtes JavaScript
+- Utiliser le lazy loading pour les images
+- Optimiser les sélecteurs CSS
+
+### Maintenabilité
+- Commenter le code complexe (sans emojis)
+- Suivre les conventions de nommage établies
+- Garder les fonctions et méthodes courtes et focalisées

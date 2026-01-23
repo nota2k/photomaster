@@ -97,7 +97,7 @@ class StudentExerciseController extends AbstractController
                     $entityManager->persist($submission);
                     $entityManager->flush();
 
-                    $this->addFlash('success', '✅ Votre photo a été soumise avec succès ! Les métadonnées ont été extraites.');
+                    $this->addFlash('success', 'Votre photo a été soumise avec succès ! Les métadonnées ont été extraites.');
 
                     return $this->redirectToRoute('student_exercise_show', ['id' => $exercise->getId()]);
                 }

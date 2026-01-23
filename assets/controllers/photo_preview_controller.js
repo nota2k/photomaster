@@ -54,7 +54,7 @@ export default class extends Controller {
         const previewHTML = `
             <div class="photo-preview-container">
                 <div class="photo-preview-header">
-                    <h3>📷 Aperçu de la photo</h3>
+                    <h3>Aperçu de la photo</h3>
                     <button type="button" class="button-close" data-action="click->photo-preview#clearPreview">✕</button>
                 </div>
 
@@ -65,7 +65,7 @@ export default class extends Controller {
                     </div>
 
                     <div class="photo-metadata-preview">
-                        <h4>📁 Informations du fichier</h4>
+                        <h4>Informations du fichier</h4>
                         <div class="metadata-grid-preview">
                             <div class="metadata-item-preview">
                                 <span class="metadata-label">Nom :</span>
@@ -86,7 +86,7 @@ export default class extends Controller {
                         </div>
 
                         <div class="metadata-note">
-                            <p>ℹ️ <strong>Note :</strong> Les métadonnées EXIF complètes (appareil, paramètres de prise de vue, etc.) seront extraites et affichées après l'upload du fichier.</p>
+                            <p><strong>Note :</strong> Les métadonnées EXIF complètes (appareil, paramètres de prise de vue, etc.) seront extraites et affichées après l'upload du fichier.</p>
                         </div>
                     </div>
                 </div>
@@ -188,7 +188,7 @@ export default class extends Controller {
 
         this.previewTarget.innerHTML = `
             <div class="photo-preview-error">
-                <p>❌ ${message}</p>
+                <p>${message}</p>
             </div>
         `;
         this.previewTarget.style.display = 'block';

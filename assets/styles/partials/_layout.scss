@@ -71,10 +71,33 @@
 
 .header-banner {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: flex-start;
+    align-items: flex-end;
+    gap: $spacing-xl;
     margin-bottom: $spacing-2xl;
-    min-height: 100px;
-    background: $color-blue-light;
-    padding: $spacing-lg;
+    min-height: 30vh;
+    background: $color-blue;
+    padding: $spacing-2xl $spacing-2xl;
+    color: white;
+
+    h1 {
+        font-size: 7vh;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    a {
+        background: white;
+        color: $color-blue;
+        padding: $spacing-sm $spacing-md;
+        border-radius: $border-radius-sm;
+        font-weight: 600;
+        font-size: $font-size-md;
+        margin-bottom: 15px;
+
+        &:hover {
+            background: darken(white, 10%);
+        }
+    }
+
 }

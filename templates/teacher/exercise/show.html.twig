@@ -12,7 +12,7 @@
                     {% if exercise.classe %}
                         <span class="badge badge-info">{{ exercise.classe.name }}</span>
                     {% else %}
-                        <span class="badge">👥 Tous les élèves du niveau</span>
+                        <span class="badge">Tous les élèves du niveau</span>
                     {% endif %}
                     {% if exercise.dueDate %}
                         {% if exercise.isOverdue %}
@@ -88,7 +88,7 @@
                         <div class="submission-card">
                             <div class="submission-header">
                                 <div>
-                                    <h3>👤 {{ submission.student.name }}</h3>
+                                    <h3>{{ submission.student.name }}</h3>
                                     <p class="text-muted small">Envoyée le {{ submission.submittedAt|date('d/m/Y à H:i') }}</p>
                                 </div>
                                 <div>
@@ -113,7 +113,7 @@
                             </div>
                             <div class="submission-actions">
                                 <a class="button button-small" href="{{ path('teacher_exercise_review', {id: submission.id}) }}">
-                                    {{ submission.grade ? 'Modifier la note' : '📝 Noter' }}
+                                    {{ submission.grade ? 'Modifier la note' : 'Noter' }}
                                 </a>
                             </div>
                         </div>
@@ -124,9 +124,9 @@
 
         <div class="danger-zone">
             <h3>Zone dangereuse</h3>
-            <form method="post" action="{{ path('teacher_exercise_delete', {id: exercise.id}) }}" onsubmit="return confirm('⚠️ Êtes-vous sûr de vouloir supprimer cet exercice ? Toutes les soumissions seront également supprimées. Cette action est irréversible.');">
+            <form method="post" action="{{ path('teacher_exercise_delete', {id: exercise.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet exercice ? Toutes les soumissions seront également supprimées. Cette action est irréversible.');">
                 <input type="hidden" name="_token" value="{{ csrf_token('delete-exercise-' ~ exercise.id) }}">
-                <button class="button button-danger" type="submit">🗑️ Supprimer cet exercice</button>
+                <button class="button button-danger" type="submit">Supprimer cet exercice</button>
             </form>
         </div>
     </div>

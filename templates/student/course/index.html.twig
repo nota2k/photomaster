@@ -5,7 +5,7 @@
 {% block body %}
     <div class="container">
         <div class="header-row">
-            <h1>📚 Mes cours</h1>
+            <h1>Mes cours</h1>
             <a class="button button-secondary" href="{{ path('student_dashboard') }}">← Tableau de bord</a>
         </div>
 
@@ -17,7 +17,7 @@
                         type="text"
                         name="search"
                         value="{{ search }}"
-                        placeholder="🔍 Rechercher un cours par titre ou contenu..."
+                        placeholder="Rechercher un cours par titre ou contenu..."
                         class="search-input"
                     >
                     <button type="submit" class="button button-primary">Rechercher</button>
@@ -56,7 +56,7 @@
                             </div>
                         {% endif %}
                         <div class="actions">
-                            <a class="button button-small" href="{{ path('student_course_show', {id: course.id}) }}">📖 Lire le cours</a>
+                            <a class="button button-small" href="{{ path('student_course_show', {id: course.id}) }}">Lire le cours</a>
                         </div>
                     </div>
                 {% endfor %}

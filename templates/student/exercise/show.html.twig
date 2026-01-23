@@ -14,9 +14,9 @@
                     {% endif %}
                     {% if exercise.dueDate %}
                         {% if exercise.isOverdue %}
-                            <span class="badge badge-danger">🔴 Échue le {{ exercise.dueDate|date('d/m/Y') }}</span>
+                            <span class="badge badge-danger">Échue le {{ exercise.dueDate|date('d/m/Y') }}</span>
                         {% else %}
-                            <span class="badge badge-success">📅 Échéance : {{ exercise.dueDate|date('d/m/Y') }}</span>
+                            <span class="badge badge-success">Échéance : {{ exercise.dueDate|date('d/m/Y') }}</span>
                         {% endif %}
                     {% endif %}
                 </p>
@@ -26,7 +26,7 @@
 
         {# Consignes #}
         <div class="course-content">
-            <h2>📋 Consignes</h2>
+            <h2>Consignes</h2>
             {% if exercise.instructions %}
                 {{ exercise.instructions|raw }}
             {% else %}
@@ -39,18 +39,18 @@
 
         {% if mySubmissions is not empty %}
             <div class="submissions-section">
-                <h2>📤 Mes soumissions</h2>
+                <h2>Mes soumissions</h2>
                 {% for submission in mySubmissions %}
                     <div class="submission-layout">
                         {# Colonne gauche : Métadonnées et commentaire #}
                         <div class="submission-sidebar">
                             <div class="submission-header-compact">
-                                <h3>📷 {{ submission.originalFilename }}</h3>
+                                <h3>{{ submission.originalFilename }}</h3>
                                 <p class="text-muted small">{{ submission.submittedAt|date('d/m/Y à H:i') }}</p>
                                 {% if submission.grade %}
-                                    <span class="badge badge-success">✓ Noté: {{ submission.grade }}/20</span>
+                                    <span class="badge badge-success">Noté: {{ submission.grade }}/20</span>
                                 {% else %}
-                                    <span class="badge badge-warning">⏳ En attente</span>
+                                    <span class="badge badge-warning">En attente</span>
                                 {% endif %}
                             </div>
 
@@ -65,11 +65,11 @@
                                             <span class="meta-label">Statut :</span>
                                             <span class="meta-value">
                                                 {% if submission.metadata.extraction_status == 'success' %}
-                                                    ✅ Extraites
+                                                    Extraites
                                                 {% elseif submission.metadata.extraction_status == 'no_exif_data' %}
-                                                    ⚠️ Pas de données EXIF
+                                                    Pas de données EXIF
                                                 {% else %}
-                                                    ❌ {{ submission.metadata.extraction_status }}
+                                                    {{ submission.metadata.extraction_status }}
                                                 {% endif %}
                                             </span>
                                         </div>
@@ -152,7 +152,7 @@
 
                                     {# Debug : Afficher toutes les métadonnées brutes #}
                                     <details class="metadata-debug">
-                                        <summary>🔍 Voir toutes les métadonnées brutes</summary>
+                                        <summary>Voir toutes les métadonnées brutes</summary>
                                         <pre class="metadata-raw">{{ submission.metadata|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre>
                                     </details>
                                 </div>
@@ -172,7 +172,7 @@
                                     </div>
                                 {% else %}
                                     <div class="no-comment-box">
-                                        <p>💬 Aucun commentaire du professeur pour le moment.</p>
+                                        <p>Aucun commentaire du professeur pour le moment.</p>
                                     </div>
                                 {% endif %}
                             </div>
@@ -181,7 +181,6 @@
                             <div class="submission-status-box">
                                 {% if submission.grade %}
                                     <div class="status-graded">
-                                        <span class="status-icon">✅</span>
                                         <div>
                                             <strong>Exercice noté</strong>
                                             <p>Note : {{ submission.grade }}/20</p>
@@ -189,7 +188,6 @@
                                     </div>
                                 {% else %}
                                     <div class="status-pending">
-                                        <span class="status-icon">⏳</span>
                                         <div>
                                             <strong>En attente de correction</strong>
                                             <p>Votre photo a bien été soumise</p>
@@ -215,11 +213,11 @@
 
                         {# Détails supplémentaires (optionnel) #}
                         <details class="submission-details-toggle">
-                            <summary>📋 Voir tous les détails techniques</summary>
+                            <summary>Voir tous les détails techniques</summary>
                             <div class="photo-metadata-grid">
                                 {# Informations fichier #}
                                 <div class="metadata-section">
-                                    <h4>📁 Fichier</h4>
+                                    <h4>Fichier</h4>
                                     <div class="metadata-list">
                                         <div class="metadata-item">
                                             <span class="metadata-label">Taille :</span>
@@ -235,7 +233,7 @@
                                 {# Appareil photo #}
                                 {% if submission.metadata.camera is defined %}
                                     <div class="metadata-section">
-                                        <h4>📷 Appareil</h4>
+                                        <h4>Appareil</h4>
                                         <div class="metadata-list">
                                             {% if submission.metadata.camera.make %}
                                                 <div class="metadata-item">
@@ -261,7 +259,7 @@
 
                                 {# Dimensions et date #}
                                 <div class="metadata-section">
-                                    <h4>ℹ️ Informations</h4>
+                                    <h4>Informations</h4>
                                     <div class="metadata-list">
                                         {% if submission.metadata.dimensions is defined %}
                                             {% if submission.metadata.dimensions.width and submission.metadata.dimensions.height %}
@@ -290,10 +288,10 @@
         {# Formulaire d'upload #}
         {% if mySubmissions is empty %}
             <div class="upload-section" data-controller="photo-preview">
-                <h2>📤 Soumettre votre photo pour cet exercice</h2>
+                <h2>Soumettre votre photo pour cet exercice</h2>
                 <div class="upload-card">
                     <div class="upload-instructions">
-                        <p>📸 Sélectionnez votre photo JPEG ou PNG pour la soumettre. Les métadonnées (ISO, ouverture, focale, vitesse) seront automatiquement extraites.</p>
+                        <p>Sélectionnez votre photo JPEG ou PNG pour la soumettre. Les métadonnées (ISO, ouverture, focale, vitesse) seront automatiquement extraites.</p>
                     </div>
 
                     {{ form_start(form) }}
@@ -316,7 +314,7 @@
                         <div data-photo-preview-target="preview" class="photo-preview-zone" style="display: none;"></div>
 
                         <button class="button button-primary button-large" type="submit" data-photo-preview-target="submitButton">
-                            ✅ Soumettre mon exercice
+                            Soumettre mon exercice
                         </button>
                     {{ form_end(form) }}
                 </div>
@@ -324,7 +322,6 @@
         {% else %}
             <div class="upload-section-disabled">
                 <div class="already-submitted-message">
-                    <span class="check-icon">✅</span>
                     <div>
                         <h3>Exercice déjà soumis</h3>
                         <p>Vous avez déjà soumis une photo pour cet exercice. Consultez votre soumission ci-dessus.</p>

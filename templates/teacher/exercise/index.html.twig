@@ -13,11 +13,11 @@
         <div class="tabs">
             <a href="{{ path('teacher_exercise_index', {tab: 'all', level: currentLevel}) }}"
                class="tab {{ currentTab == 'all' ? 'active' : '' }}">
-                📚 Tous les exercices
+                Tous les exercices
             </a>
             <a href="{{ path('teacher_exercise_index', {tab: 'to_review', level: currentLevel}) }}"
                class="tab {{ currentTab == 'to_review' ? 'active' : '' }}">
-                📝 À corriger
+                À corriger
                 {% if toReviewCount > 0 %}
                     <span class="badge badge-warning">{{ toReviewCount }}</span>
                 {% endif %}
@@ -44,7 +44,7 @@
         {% if exercises is empty %}
             <p class="empty-state">
                 {% if currentTab == 'to_review' %}
-                    🎉 Aucune soumission à corriger pour le moment !
+                    Aucune soumission à corriger pour le moment !
                     {% if currentLevel != 'all' %}
                         <br><a href="{{ path('teacher_exercise_index', {tab: 'to_review'}) }}">Voir tous les niveaux</a>
                     {% endif %}
@@ -77,22 +77,22 @@
                         <p class="course-meta">
                             <span class="badge">{{ exercise.level.label }}</span>
                             {% if exercise.classe %}
-                                <span class="badge badge-info">🏫 {{ exercise.classe.name }}</span>
+                                <span class="badge badge-info">{{ exercise.classe.name }}</span>
                             {% else %}
-                                <span class="badge">👥 Tous les élèves</span>
+                                <span class="badge">Tous les élèves</span>
                             {% endif %}
-                            <span class="badge badge-info">👥 {{ submittedCount }}/{{ totalStudents }} élève(s)</span>
+                            <span class="badge badge-info">{{ submittedCount }}/{{ totalStudents }} élève(s)</span>
                             {% if completionRate == 100 %}
-                                <span class="badge badge-success">✅ Complet</span>
+                                <span class="badge badge-success">Complet</span>
                             {% endif %}
                             {% if ungradedCount > 0 %}
-                                <span class="badge badge-warning">⏳ {{ ungradedCount }} à corriger</span>
+                                <span class="badge badge-warning">{{ ungradedCount }} à corriger</span>
                             {% endif %}
                             {% if exercise.dueDate %}
                                 {% if exercise.isOverdue %}
-                                    <span class="badge badge-danger">🔴 Échue</span>
+                                    <span class="badge badge-danger">Échue</span>
                                 {% else %}
-                                    <span class="badge badge-success">📅 {{ exercise.dueDate|date('d/m/Y') }}</span>
+                                    <span class="badge badge-success">{{ exercise.dueDate|date('d/m/Y') }}</span>
                                 {% endif %}
                             {% endif %}
                         </p>

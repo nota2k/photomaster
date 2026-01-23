@@ -41,11 +41,11 @@
                 {{ form_widget(form.content, {'attr': {'style': 'display: none;'}}) }}
                 <trix-editor input="{{ form.content.vars.id }}"></trix-editor>
                 {{ form_errors(form.content) }}
-                <p class="form-help">💡 Vous pouvez glisser-déposer des images directement dans l'éditeur</p>
+                <p class="form-help">Vous pouvez glisser-déposer des images directement dans l'éditeur</p>
             </div>
 
             <div class="form-actions">
-                <button class="button" type="submit">💾 Enregistrer</button>
+                <button class="button" type="submit">Enregistrer</button>
                 <a class="button button-secondary" href="{{ path('teacher_course_index') }}">Annuler</a>
             </div>
         {{ form_end(form) }}

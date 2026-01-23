@@ -26,7 +26,7 @@
 {% block body %}
     <div class="container">
         <div class="header-row">
-            <h1>{{ exercise.id ? 'Modifier l\'exercice' : '➕ Nouvel exercice' }}</h1>
+            <h1>{{ exercise.id ? 'Modifier l\'exercice' : 'Nouvel exercice' }}</h1>
             {% if exercise.id %}
                 <a class="button button-secondary" href="{{ path('teacher_exercise_show', {id: exercise.id}) }}">Prévisualiser</a>
             {% endif %}
@@ -40,7 +40,7 @@
                 {{ form_label(form.dueDate) }}
                 {{ form_widget(form.dueDate) }}
                 {{ form_errors(form.dueDate) }}
-                <p class="form-help">📅 Date limite pour rendre l'exercice (optionnel)</p>
+                <p class="form-help">Date limite pour rendre l'exercice (optionnel)</p>
             </div>
 
             <div class="form-group" data-controller="trix">
@@ -48,11 +48,11 @@
                 {{ form_widget(form.instructions, {'attr': {'style': 'display: none;'}}) }}
                 <trix-editor input="{{ form.instructions.vars.id }}"></trix-editor>
                 {{ form_errors(form.instructions) }}
-                <p class="form-help">💡 Décrivez l'exercice et donnez les consignes aux étudiants. Vous pouvez ajouter des images.</p>
+                <p class="form-help">Décrivez l'exercice et donnez les consignes aux étudiants. Vous pouvez ajouter des images.</p>
             </div>
 
             <div class="form-actions">
-                <button class="button" type="submit">💾 Enregistrer</button>
+                <button class="button" type="submit">Enregistrer</button>
                 <a class="button button-secondary" href="{{ path('teacher_exercise_index') }}">Annuler</a>
             </div>
         {{ form_end(form) }}

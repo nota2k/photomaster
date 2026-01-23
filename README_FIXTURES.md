@@ -1,6 +1,6 @@
-# 📚 Système de Fixtures avec Faker
+# Système de Fixtures avec Faker
 
-## ✅ Ce qui a été créé
+## Ce qui a été créé
 
 ### 1. Commandes Symfony
 
@@ -31,7 +31,7 @@ src/Command/
 └── ShowUsersStatsCommand.php     (nouveau)
 ```
 
-## 🚀 Utilisation rapide
+## Utilisation rapide
 
 ```bash
 # Créer le professeur root
@@ -44,32 +44,32 @@ php bin/console app:generate-students 20
 php bin/console app:users:stats
 ```
 
-## 📊 État actuel de la base de données
+## État actuel de la base de données
 
 Actuellement dans votre base :
 - **1 professeur** : root@gmail.com (mot de passe : root)
 - **20 élèves** : tous assignés au professeur root, mot de passe : password
 
-## 🎯 Fonctionnalités
+## Fonctionnalités
 
 ### Génération intelligente avec Faker
-- ✅ Noms français réalistes
-- ✅ Emails uniques automatiquement
-- ✅ Niveaux aléatoires
-- ✅ Assignation automatique au professeur
-- ✅ Barre de progression
-- ✅ Optimisation des performances (flush par batch)
+- Noms français réalistes
+- Emails uniques automatiquement
+- Niveaux aléatoires
+- Assignation automatique au professeur
+- Barre de progression
+- Optimisation des performances (flush par batch)
 
 ### Affichage des statistiques
-- ✅ Nombre de professeurs et d'élèves
-- ✅ Liste des professeurs avec leur nombre d'élèves
-- ✅ Aperçu des élèves générés
+- Nombre de professeurs et d'élèves
+- Liste des professeurs avec leur nombre d'élèves
+- Aperçu des élèves générés
 
-## 📖 Documentation complète
+## Documentation complète
 
 Consultez le fichier `FIXTURES.md` pour la documentation détaillée avec tous les exemples d'utilisation.
 
-## 🔐 Identifiants de connexion
+## Identifiants de connexion
 
 ### Professeur
 - Email : `root@gmail.com`

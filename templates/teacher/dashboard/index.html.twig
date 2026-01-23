@@ -12,7 +12,6 @@
         {# Statistiques générales #}
         <div class="stats-grid">
             <div class="stat-card stat-primary">
-                <div class="stat-icon">📚</div>
                 <div class="stat-content">
                     <div class="stat-value">{{ stats.totalExercises }}</div>
                     <div class="stat-label">Exercices créés</div>
@@ -20,7 +19,6 @@
             </div>
 
             <div class="stat-card stat-warning">
-                <div class="stat-icon">📝</div>
                 <div class="stat-content">
                     <div class="stat-value">{{ stats.totalToReview }}</div>
                     <div class="stat-label">À corriger</div>
@@ -28,7 +26,6 @@
             </div>
 
             <div class="stat-card stat-danger">
-                <div class="stat-icon">⏰</div>
                 <div class="stat-content">
                     <div class="stat-value">{{ stats.overdueCount }}</div>
                     <div class="stat-label">En retard</div>
@@ -36,7 +33,6 @@
             </div>
 
             <div class="stat-card stat-success">
-                <div class="stat-icon">👥</div>
                 <div class="stat-content">
                     <div class="stat-value">{{ stats.totalStudents }}</div>
                     <div class="stat-label">Élèves</div>
@@ -44,11 +40,30 @@
             </div>
         </div>
 
+        {# Actions rapides #}
+        <section class="quick-actions">
+            <h2>Actions rapides</h2>
+            <div class="quick-actions-grid">
+                <a href="{{ path('teacher_exercise_new') }}" class="quick-action-card">
+                    <span class="quick-action-label">Créer un exercice</span>
+                </a>
+                <a href="{{ path('teacher_course_new') }}" class="quick-action-card">
+                    <span class="quick-action-label">Créer un cours</span>
+                </a>
+                <a href="{{ path('teacher_student_index') }}" class="quick-action-card">
+                    <span class="quick-action-label">Gérer les élèves</span>
+                </a>
+                <a href="{{ path('teacher_classe_index') }}" class="quick-action-card">
+                    <span class="quick-action-label">Gérer les classes</span>
+                </a>
+            </div>
+        </section>
+
         {# Exercices à corriger #}
         {% if exercisesToReview is not empty %}
             <section class="dashboard-section">
                 <div class="section-header">
-                    <h2>📝 Exercices à corriger</h2>
+                    <h2>Exercices à corriger</h2>
                     <span class="badge badge-warning">{{ stats.totalToReview }} soumission(s)</span>
                 </div>
 
@@ -64,7 +79,7 @@
                                             <span class="badge badge-info">{{ item.exercise.classe.name }}</span>
                                         {% endif %}
                                         {% if item.exercise.dueDate %}
-                                            <span class="text-muted">📅 Échéance : {{ item.exercise.dueDate|date('d/m/Y') }}</span>
+                                            <span class="text-muted">Échéance : {{ item.exercise.dueDate|date('d/m/Y') }}</span>
                                         {% endif %}
                                     </p>
                                 </div>
@@ -85,7 +100,7 @@
         {% if overdueExercises is not empty %}
             <section class="dashboard-section">
                 <div class="section-header">
-                    <h2>⏰ Exercices avec date butoir dépassée</h2>
+                    <h2>Exercices avec date butoir dépassée</h2>
                     <span class="badge badge-danger">{{ overdueExercises|length }} exercice(s)</span>
                 </div>
 
@@ -100,7 +115,7 @@
                                         {% if item.exercise.classe %}
                                             <span class="badge badge-info">{{ item.exercise.classe.name }}</span>
                                         {% endif %}
-                                        <span class="badge badge-danger">🔴 Échue le {{ item.exercise.dueDate|date('d/m/Y') }}</span>
+                                        <span class="badge badge-danger">Échue le {{ item.exercise.dueDate|date('d/m/Y') }}</span>
                                     </p>
                                 </div>
                                 <div class="exercise-card-actions">
@@ -122,7 +137,7 @@
         {% if exercisesWithMissingSubmissions is not empty %}
             <section class="dashboard-section">
                 <div class="section-header">
-                    <h2>⚠️ Élèves n'ayant pas rendu leurs exercices</h2>
+                    <h2>Élèves n'ayant pas rendu leurs exercices</h2>
                     <span class="badge badge-warning">{{ exercisesWithMissingSubmissions|length }} exercice(s)</span>
                 </div>
 
@@ -139,9 +154,9 @@
                                         {% endif %}
                                         {% if item.exercise.dueDate %}
                                             {% if item.exercise.isOverdue %}
-                                                <span class="badge badge-danger">🔴 Échue</span>
+                                                <span class="badge badge-danger">Échue</span>
                                             {% else %}
-                                                <span class="badge badge-success">📅 {{ item.exercise.dueDate|date('d/m/Y') }}</span>
+                                                <span class="badge badge-success">{{ item.exercise.dueDate|date('d/m/Y') }}</span>
                                             {% endif %}
                                         {% endif %}
                                     </p>
@@ -174,36 +189,12 @@
         {# Message si tout est à jour #}
         {% if exercisesToReview is empty and overdueExercises is empty and exercisesWithMissingSubmissions is empty %}
             <div class="all-clear-message">
-                <div class="all-clear-icon">✅</div>
                 <h2>Tout est à jour !</h2>
-                <p>Aucun exercice à corriger, aucun retard. Excellent travail ! 🎉</p>
+                <p>Aucun exercice à corriger, aucun retard. Excellent travail !</p>
                 <a href="{{ path('teacher_exercise_new') }}" class="button button-primary">
-                    ➕ Créer un nouvel exercice
+                    Créer un nouvel exercice
                 </a>
             </div>
         {% endif %}
-
-        {# Actions rapides #}
-        <section class="quick-actions">
-            <h2>Actions rapides</h2>
-            <div class="quick-actions-grid">
-                <a href="{{ path('teacher_exercise_new') }}" class="quick-action-card">
-                    <span class="quick-action-icon">➕</span>
-                    <span class="quick-action-label">Créer un exercice</span>
-                </a>
-                <a href="{{ path('teacher_course_new') }}" class="quick-action-card">
-                    <span class="quick-action-icon">📖</span>
-                    <span class="quick-action-label">Créer un cours</span>
-                </a>
-                <a href="{{ path('teacher_student_index') }}" class="quick-action-card">
-                    <span class="quick-action-icon">👥</span>
-                    <span class="quick-action-label">Gérer les élèves</span>
-                </a>
-                <a href="{{ path('teacher_classe_index') }}" class="quick-action-card">
-                    <span class="quick-action-icon">🏫</span>
-                    <span class="quick-action-label">Gérer les classes</span>
-                </a>
-            </div>
-        </section>
     </div>
 {% endblock %}
