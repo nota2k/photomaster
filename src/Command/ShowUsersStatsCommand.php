@@ -30,7 +30,7 @@ class ShowUsersStatsCommand extends Command
 
         // Récupérer tous les utilisateurs
         $allUsers = $userRepository->findAll();
-        
+
         $teachers = [];
         $students = [];
 

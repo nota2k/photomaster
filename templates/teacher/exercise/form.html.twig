@@ -25,7 +25,7 @@
 
 {% block body %}
     <div class="container">
-        <div class="header-row">
+        <div class="header-banner">
             <h1>{{ exercise.id ? 'Modifier l\'exercice' : 'Nouvel exercice' }}</h1>
             {% if exercise.id %}
                 <a class="button button-secondary" href="{{ path('teacher_exercise_show', {id: exercise.id}) }}">Prévisualiser</a>

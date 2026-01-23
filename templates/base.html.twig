@@ -31,10 +31,9 @@
                         <a href="{{ path('student_exercise_index') }}" class="{{ currentRoute starts with 'student_exercise' ? 'active' : '' }}">Exercices</a>
                     {% endif %}
                     {% if app.user %}
-                        <a href="{{ path('app_logout') }}">Déconnexion</a>
+                        <a class="button-nav button-logout" href="{{ path('app_logout') }}">Déconnexion</a>
                     {% else %}
-                        <a href="{{ path('app_login') }}" class="button-nav button-teacher">Enseignant</a>
-                        <a href="{{ path('app_login') }}" class="button-nav button-student">Élève</a>
+                        <a href="{{ path('app_login') }}" class="button-nav button-primary">Connexion / Inscription</a>
                     {% endif %}
                 </nav>
             </div>

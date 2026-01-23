@@ -17,8 +17,11 @@
     font-size: 14px;
     transition: all 0.3s ease;
     border: 2px solid transparent;
+    color:white;
+
 
     &:hover {
+        color:lighten(white, 10%);
     }
 }
 
@@ -96,7 +99,7 @@
         margin-bottom: 15px;
 
         &:hover {
-            background: darken(white, 10%);
+            background: darken($color-blue, 10%);
         }
     }
 
