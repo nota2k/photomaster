@@ -19,11 +19,17 @@
 }
 
 .dashboard-stats {
-    background: white;
+    // background: white;
     padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    // border-radius: 12px;
+    // box-shadow: $box-shadow;
     margin-bottom: 40px;
+
+    .stat-label {
+        font-size: 1em;
+        color: $color-blue;
+        text-transform: initial;
+    }
 }
 
 .dashboard-grid {
@@ -38,10 +44,10 @@
 }
 
 .dashboard-section {
-    background: white;
+    // background: white;
     padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    // border-radius: 12px;
+    // box-shadow: $box-shadow;
 }
 
 .section-header {
@@ -60,10 +66,8 @@
 }
 
 .course-card-dashboard {
-    background: $color-bg-light;
     padding: 20px;
-    border-radius: 8px;
-    border-left: 4px solid $color-primary;
+    border: 1px solid $color-blue;
 
     .course-card-header {
         display: flex;

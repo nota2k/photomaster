@@ -93,7 +93,7 @@
             </div>
         </div>
 
-        {# Galerie photo #}
+        {# Galerie photo - Carousel #}
         <div class="dashboard-section gallery-section">
             <div class="section-header-with-action">
                 <h2 class="section-header">Ma galerie photo</h2>
@@ -101,37 +101,72 @@
             </div>
 
             {% if allSubmissions is empty %}
-                <p class="empty-state">Vous n'avez pas encore soumis de photos. Commencez par faire un exercice !</p>
+                <div class="empty-state-small">
+                    <p>Vous n'avez pas encore soumis de photos.</p>
+                    <a href="{{ path('student_exercise_index') }}" class="button button-small button-primary">
+                        Voir les exercices
+                    </a>
+                </div>
             {% else %}
-                <div class="photo-gallery">
-                    {% for submission in allSubmissions %}
-                        <div class="gallery-item">
-                            <div class="gallery-item-overlay">
-                                <div class="gallery-item-info">
-                                    <h4>{{ submission.exercise.title }}</h4>
-                                    <p class="small">{{ submission.submittedAt|date('d/m/Y') }}</p>
-                                    {% if submission.grade %}
-                                        <span class="badge badge-success">{{ submission.grade }}/20</span>
-                                    {% else %}
-                                        <span class="badge badge-warning">En attente</span>
-                                    {% endif %}
+                <div class="photo-slider" data-controller="photo-slider">
+                    <div class="slider-container">
+                        <button class="slider-button slider-button--prev" data-action="click->photo-slider#scrollLeft" aria-label="Défiler vers la gauche">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+
+                        <div class="slider-track" data-photo-slider-target="track">
+                            {% for submission in allSubmissions %}
+                                <div class="slider-item"
+                                     data-action="click->photo-slider#openModal"
+                                     data-photo-url="{{ asset('uploads/photos/' ~ submission.storedFilename) }}"
+                                     data-photo-title="{{ submission.exercise.title }}"
+                                     data-photo-index="{{ loop.index0 }}"
+                                     data-photo-slider-target="photo">
+                                    <img src="{{ asset('uploads/photos/' ~ submission.storedFilename) }}"
+                                         alt="Photo pour {{ submission.exercise.title }}"
+                                         loading="lazy">
                                 </div>
-                                <div class="gallery-item-actions">
-                                    <a href="{{ path('student_exercise_show', {id: submission.exercise.id}) }}" class="button button-small">
-                                        Voir l'exercice
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="gallery-item-placeholder">
-                                <p class="small">{{ submission.originalFilename }}</p>
-                                {% if submission.metadata %}
-                                    <p class="text-muted tiny">
-                                        {{ (submission.metadata.filesize / 1024 / 1024)|round(2) }} MB
-                                    </p>
-                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                        <button class="slider-button slider-button--next" data-action="click->photo-slider#scrollRight" aria-label="Défiler vers la droite">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+
+                    {# Modale pour afficher la photo en plein écran #}
+                    <div class="photo-modal" data-photo-slider-target="modal" data-action="click->photo-slider#closeModal">
+                        <button class="photo-modal-close" data-action="click->photo-slider#closeModal" aria-label="Fermer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+
+                        <button class="photo-modal-nav photo-modal-nav--prev" data-action="click->photo-slider#previousPhoto" aria-label="Photo précédente">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+
+                        <div class="photo-modal-content" data-action="click->photo-slider#stopPropagation">
+                            <img data-photo-slider-target="modalImage" src="" alt="">
+                            <div class="photo-modal-info">
+                                <h3 data-photo-slider-target="modalTitle" class="photo-modal-title"></h3>
+                                <span class="photo-modal-counter" data-photo-slider-target="modalCounter"></span>
                             </div>
                         </div>
-                    {% endfor %}
+
+                        <button class="photo-modal-nav photo-modal-nav--next" data-action="click->photo-slider#nextPhoto" aria-label="Photo suivante">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             {% endif %}
         </div>

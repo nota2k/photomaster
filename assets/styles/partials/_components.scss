@@ -27,12 +27,13 @@
 // Stats bar
 .stats-bar {
     display: flex;
+    width: 100%;
     gap: $spacing-lg;
     justify-content: space-around;
     background: white;
     padding: $spacing-lg;
-    border-radius: $border-radius-lg;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    // border-radius: $border-radius-lg;
+    // box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
     margin-bottom: $spacing-lg;
     flex-wrap: wrap;
 }
@@ -107,6 +108,7 @@
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
     transition: all 0.3s ease;
 
+
     &:hover {
         transform: translateY(-5px);
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
@@ -119,6 +121,22 @@
 
     p {
         margin: 8px 0;
+        margin-bottom: 30px;
+    }
+
+    a{
+        color: $color-primary;
+        background: $color-primary-light;
+        padding: $spacing-sm $spacing-md;
+        border-radius: $border-radius;
+        margin-top: $spacing-sm;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+
+        &:hover {
+            background: darken($color-primary-light, 10%);
+        }
     }
 }
 

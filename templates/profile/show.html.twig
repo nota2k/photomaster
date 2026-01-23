@@ -11,7 +11,7 @@
                 {% if is_granted('ROLE_TEACHER') %}
                     <a href="{{ path('teacher_dashboard_index') }}" class="button button-secondary">← Tableau de bord</a>
                 {% else %}
-                    <a href="{{ path('student_dashboard_index') }}" class="button button-secondary">← Tableau de bord</a>
+                    <a href="{{ path('student_dashboard') }}" class="button button-secondary">← Tableau de bord</a>
                 {% endif %}
             </div>
         </div>
