@@ -1,69 +1,68 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mes cours - Élève{% endblock %}
+{% block title %}Mes cours - Élève
+{% endblock %}
 
 {% block body %}
-<div class="header-banner">
-    <div class="contained">
-            <h1>Mes cours</h1>
-            <a class="button button-secondary" href="{{ path('student_dashboard') }}">← Tableau de bord</a>
-        </div>
-    </div>
-    <div class="container">
+	<div class="header-banner">
+		<div class="contained">
+			<h1>Mes cours</h1>
+			<a class="button button-secondary" href="{{ path('student_dashboard') }}">← Tableau de bord</a>
+		</div>
+	</div>
+</div>
+<div
+	class="container">
 
 
-        {# Barre de recherche #}
-        <div class="search-bar">
-            <form method="get" action="{{ path('student_course_index') }}" class="search-form">
-                <div class="search-input-group">
-                    <input
-                        type="text"
-                        name="search"
-                        value="{{ search }}"
-                        placeholder="Rechercher un cours par titre ou contenu..."
-                        class="search-input"
-                    >
-                    <button type="submit" class="button button-primary">Rechercher</button>
-                    {% if search %}
-                        <a href="{{ path('student_course_index') }}" class="button button-secondary">Effacer</a>
-                    {% endif %}
-                </div>
-            </form>
-            {% if search %}
-                <p class="search-results-info">
-                    {{ courses|length }} résultat(s) pour "<strong>{{ search }}</strong>"
-                </p>
-            {% endif %}
-        </div>
+	{# Barre de recherche #}
+	<div class="search-bar">
+		<form method="get" action="{{ path('student_course_index') }}" class="search-form">
+			<div class="search-input-group">
+				<input type="text" name="search" value="{{ search }}" placeholder="Rechercher un cours par titre ou contenu..." class="search-input">
+				<button type="submit" class="button button-primary">Rechercher</button>
+				{% if search %}
+					<a href="{{ path('student_course_index') }}" class="button button-secondary">Effacer</a>
+				{% endif %}
+			</div>
+		</form>
+		{% if search %}
+			<p class="search-results-info">
+				{{ courses|length }}
+				résultat(s) pour "<strong>{{ search }}</strong>"
+			</p>
+		{% endif %}
+	</div>
 
-        {% if courses is empty %}
-            <p class="empty-state">
-                {% if search %}
-                    Aucun cours trouvé pour votre recherche. <a href="{{ path('student_course_index') }}">Voir tous les cours</a>
-                {% else %}
-                    Aucun cours disponible pour votre niveau pour le moment.
-                {% endif %}
-            </p>
-        {% else %}
-            <div class="card-list">
-                {% for course in courses %}
-                    <div class="card">
-                        <h2>{{ course.title }}</h2>
-                        <p class="course-meta">
-                            <span class="badge">{{ course.level.label }}</span>
-                            <span class="text-muted">Publié le {{ course.createdAt|date('d/m/Y') }}</span>
-                        </p>
-                        {% if course.content %}
-                            <div class="course-excerpt">
-                                {{ course.content|striptags|slice(0, 200) }}...
-                            </div>
-                        {% endif %}
-                        <div class="actions">
-                            <a class="button button-small" href="{{ path('student_course_show', {id: course.id}) }}">Lire le cours</a>
-                        </div>
-                    </div>
-                {% endfor %}
-            </div>
-        {% endif %}
-    </div>
-{% endblock %}
+	{% if courses is empty %}
+		<p class="empty-state">
+			{% if search %}
+				Aucun cours trouvé pour votre recherche.
+				<a href="{{ path('student_course_index') }}">Voir tous les cours</a>
+			{% else %}
+				Aucun cours disponible pour votre niveau pour le moment.
+			{% endif %}
+		</p>
+	{% else %}
+		<div class="card-list">
+			{% for course in courses %}
+				<div class="card">
+					<h2>{{ course.title }}</h2>
+					<p class="course-meta">
+						<span class="badge">{{ course.level.label }}</span>
+						<span class="text-muted">Publié le
+							{{ course.createdAt|date('d/m/Y') }}</span>
+					</p>
+					{% if course.content %}
+						<div class="course-excerpt">
+							{{ course.content|striptags|slice(0, 200) }}...
+						</div>
+					{% endif %}
+					<div class="actions">
+						<a class="button button-small" href="{{ path('student_course_show', {id: course.id}) }}">Lire le cours</a>
+					</div>
+				</div>
+			{% endfor %}
+		</div>
+	{% endif %}
+</div>{% endblock %}

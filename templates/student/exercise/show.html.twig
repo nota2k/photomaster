@@ -1,306 +1,327 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ exercise.title }}{% endblock %}
+{% block title %}
+	{{ exercise.title }}
+{% endblock %}
 
 {% block javascripts %}
-    <script src="https://cdn.jsdelivr.net/npm/exif-js@2.3.0/exif.min.js"></script>
-    {{ parent() }}
+	<script src="https://cdn.jsdelivr.net/npm/exif-js@2.3.0/exif.min.js"></script>
+	{{ parent() }}
 {% endblock %}
 
 {% block body %}
-    <div class="container">
-        <div class="header-banner">
-            <div>
-                <h1>{{ exercise.title }}</h1>
-                <p class="course-meta">
-                    <span class="badge">{{ exercise.level.label }}</span>
-                    {% if exercise.classe %}
-                        <span class="badge badge-info">{{ exercise.classe.name }}</span>
-                    {% endif %}
-                    {% if exercise.dueDate %}
-                        {% if exercise.isOverdue %}
-                            <span class="badge badge-danger">Échue le {{ exercise.dueDate|date('d/m/Y') }}</span>
-                        {% else %}
-                            <span class="badge badge-success">Échéance : {{ exercise.dueDate|date('d/m/Y') }}</span>
-                        {% endif %}
-                    {% endif %}
-                </p>
-            </div>
-            <a class="button button-secondary" href="{{ path('student_exercise_index') }}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">   <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" /> </svg> Retour</a>
-        </div>
+	<div class="header-banner">
+		<div class="contained">
+			<h1>{{ exercise.title }}</h1>
+			<a class="button button-secondary" href="{{ path('student_exercise_index') }}">
+				<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+				</svg>
+				Retour</a>
 
-        {# Consignes #}
-        <div class="course-content">
-            <h2>Consignes</h2>
-            {% if exercise.instructions %}
-                {{ exercise.instructions|raw }}
-            {% else %}
-                <p class="text-muted">Aucune consigne spécifique.</p>
-            {% endif %}
-        </div>
+			<p class="course-meta">
+				<span class="badge">{{ exercise.level.label }}</span>
+				{% if exercise.classe %}
+					<span class="badge badge-info">{{ exercise.classe.name }}</span>
+				{% endif %}
+				{% if exercise.dueDate %}
+					{% if exercise.isOverdue %}
+						<span class="badge badge-danger">Échue le
+							{{ exercise.dueDate|date('d/m/Y') }}</span>
+					{% else %}
+						<span class="badge badge-success">Échéance :
+							{{ exercise.dueDate|date('d/m/Y') }}</span>
+					{% endif %}
+				{% endif %}
+			</p>
+		</div>
+	</div>
+	<div
+		class="container">
 
-        {# Mes soumissions #}
-        {% set mySubmissions = exercise.submissions|filter(s => s.student.id == app.user.id) %}
 
-        {% if mySubmissions is not empty %}
-            <div class="submissions-section">
-                <h2>Mes soumissions</h2>
-                {% for submission in mySubmissions %}
-                    <div class="submission-layout">
-                        {# Colonne gauche : Métadonnées et commentaire #}
-                        <div class="submission-sidebar">
-                            <div class="submission-header-compact">
-                                <h3>{{ submission.originalFilename }}</h3>
-                                <p class="text-muted small">{{ submission.submittedAt|date('d/m/Y à H:i') }}</p>
-                                {% if submission.grade %}
-                                    <span class="badge badge-success">Noté: {{ submission.grade }}/20</span>
-                                {% else %}
-                                    <span class="badge badge-warning">En attente</span>
-                                {% endif %}
-                            </div>
+		{# Consignes #}
+		<div class="course-content">
+			<h2>Consignes</h2>
+			{% if exercise.instructions %}
+				{{ exercise.instructions|raw }}
+			{% else %}
+				<p class="text-muted">Aucune consigne spécifique.</p>
+			{% endif %}
+		</div>
 
-                            {# Métadonnées principales #}
-                            {% if submission.metadata %}
-                                <div class="metadata-compact-section">
-                                    <h4>Métadonnées :</h4>
+		{# Mes soumissions #}
+		{% set mySubmissions = exercise.submissions|filter(s => s.student.id == app.user.id) %}
 
-                                    {# Statut d'extraction #}
-                                    {% if submission.metadata.extraction_status is defined %}
-                                        <div class="metadata-row">
-                                            <span class="meta-label">Statut :</span>
-                                            <span class="meta-value">
-                                                {% if submission.metadata.extraction_status == 'success' %}
-                                                    Extraites
-                                                {% elseif submission.metadata.extraction_status == 'no_exif_data' %}
-                                                    Pas de données EXIF
-                                                {% else %}
-                                                    {{ submission.metadata.extraction_status }}
-                                                {% endif %}
-                                            </span>
-                                        </div>
-                                    {% endif %}
+		{% if mySubmissions is not empty %}
+			<div class="submissions-section">
+				<h2>Mes soumissions</h2>
+				{% for submission in mySubmissions %}
+					<div
+						class="submission-layout">
+						{# Colonne gauche : Métadonnées et commentaire #}
+						<div class="submission-sidebar">
+							<div class="submission-header-compact">
+								<h3>{{ submission.originalFilename }}</h3>
+								<p class="text-muted small">{{ submission.submittedAt|date('d/m/Y à H:i') }}</p>
+								{% if submission.grade %}
+									<span class="badge badge-success">Noté:
+										{{ submission.grade }}/20</span>
+								{% else %}
+									<span class="badge badge-warning">En attente</span>
+								{% endif %}
+							</div>
 
-                                    {# Afficher les métadonnées formatées si disponibles #}
-                                    {% if submission.metadata.settings is defined and submission.metadata.settings %}
-                                        {% if submission.metadata.settings.focal_length %}
-                                            <div class="metadata-row">
-                                                <span class="meta-label">Focal :</span>
-                                                <span class="meta-value">{{ submission.metadata.settings.focal_length }}</span>
-                                            </div>
-                                        {% endif %}
+							{# Métadonnées principales #}
+							{% if submission.metadata %}
+								<div class="metadata-compact-section">
+									<h4>Métadonnées :</h4>
 
-                                        {% if submission.metadata.settings.aperture %}
-                                            <div class="metadata-row">
-                                                <span class="meta-label">Ouverture :</span>
-                                                <span class="meta-value">{{ submission.metadata.settings.aperture }}</span>
-                                            </div>
-                                        {% endif %}
+									{# Statut d'extraction #}
+									{% if submission.metadata.extraction_status is defined %}
+										<div class="metadata-row">
+											<span class="meta-label">Statut :</span>
+											<span class="meta-value">
+												{% if submission.metadata.extraction_status == 'success' %}
+													Extraites
+												{% elseif submission.metadata.extraction_status == 'no_exif_data' %}
+													Pas de données EXIF
+												{% else %}
+													{{ submission.metadata.extraction_status }}
+												{% endif %}
+											</span>
+										</div>
+									{% endif %}
 
-                                        {% if submission.metadata.settings.iso %}
-                                            <div class="metadata-row">
-                                                <span class="meta-label">ISO :</span>
-                                                <span class="meta-value">{{ submission.metadata.settings.iso }}</span>
-                                            </div>
-                                        {% endif %}
+									{# Afficher les métadonnées formatées si disponibles #}
+									{% if submission.metadata.settings is defined and submission.metadata.settings %}
+										{% if submission.metadata.settings.focal_length %}
+											<div class="metadata-row">
+												<span class="meta-label">Focal :</span>
+												<span class="meta-value">{{ submission.metadata.settings.focal_length }}</span>
+											</div>
+										{% endif %}
 
-                                        {% if submission.metadata.settings.shutter_speed %}
-                                            <div class="metadata-row">
-                                                <span class="meta-label">Vitesse :</span>
-                                                <span class="meta-value">{{ submission.metadata.settings.shutter_speed }}</span>
-                                            </div>
-                                        {% endif %}
-                                    {% endif %}
+										{% if submission.metadata.settings.aperture %}
+											<div class="metadata-row">
+												<span class="meta-label">Ouverture :</span>
+												<span class="meta-value">{{ submission.metadata.settings.aperture }}</span>
+											</div>
+										{% endif %}
 
-                                    {# Informations fichier #}
-                                    {% if submission.metadata.filesize %}
-                                        <div class="metadata-row">
-                                            <span class="meta-label">Taille :</span>
-                                            <span class="meta-value">{{ (submission.metadata.filesize / 1024 / 1024)|round(2) }} MB</span>
-                                        </div>
-                                    {% endif %}
+										{% if submission.metadata.settings.iso %}
+											<div class="metadata-row">
+												<span class="meta-label">ISO :</span>
+												<span class="meta-value">{{ submission.metadata.settings.iso }}</span>
+											</div>
+										{% endif %}
 
-                                    {# Dimensions #}
-                                    {% if submission.metadata.dimensions is defined %}
-                                        {% if submission.metadata.dimensions.width and submission.metadata.dimensions.height %}
-                                            <div class="metadata-row">
-                                                <span class="meta-label">Dimensions :</span>
-                                                <span class="meta-value">{{ submission.metadata.dimensions.width }} × {{ submission.metadata.dimensions.height }} px</span>
-                                            </div>
-                                        {% endif %}
-                                    {% endif %}
+										{% if submission.metadata.settings.shutter_speed %}
+											<div class="metadata-row">
+												<span class="meta-label">Vitesse :</span>
+												<span class="meta-value">{{ submission.metadata.settings.shutter_speed }}</span>
+											</div>
+										{% endif %}
+									{% endif %}
 
-                                    {# Date de prise de vue #}
-                                    {% if submission.metadata.datetime %}
-                                        <div class="metadata-row">
-                                            <span class="meta-label">Date prise :</span>
-                                            <span class="meta-value">{{ submission.metadata.datetime }}</span>
-                                        </div>
-                                    {% endif %}
+									{# Informations fichier #}
+									{% if submission.metadata.filesize %}
+										<div class="metadata-row">
+											<span class="meta-label">Taille :</span>
+											<span class="meta-value">{{ (submission.metadata.filesize / 1024 / 1024)|round(2) }}
+												MB</span>
+										</div>
+									{% endif %}
 
-                                    {# Appareil photo #}
-                                    {% if submission.metadata.camera is defined %}
-                                        {% if submission.metadata.camera.make or submission.metadata.camera.model %}
-                                            <div class="metadata-row">
-                                                <span class="meta-label">Appareil :</span>
-                                                <span class="meta-value">
-                                                    {{ submission.metadata.camera.make }} {{ submission.metadata.camera.model }}
-                                                </span>
-                                            </div>
-                                        {% endif %}
-                                        {% if submission.metadata.camera.lens %}
-                                            <div class="metadata-row">
-                                                <span class="meta-label">Objectif :</span>
-                                                <span class="meta-value">{{ submission.metadata.camera.lens }}</span>
-                                            </div>
-                                        {% endif %}
-                                    {% endif %}
+									{# Dimensions #}
+									{% if submission.metadata.dimensions is defined %}
+										{% if submission.metadata.dimensions.width and submission.metadata.dimensions.height %}
+											<div class="metadata-row">
+												<span class="meta-label">Dimensions :</span>
+												<span class="meta-value">{{ submission.metadata.dimensions.width }}
+													×
+													{{ submission.metadata.dimensions.height }}
+													px</span>
+											</div>
+										{% endif %}
+									{% endif %}
 
-                                    {# Debug : Afficher toutes les métadonnées brutes #}
-                                    <details class="metadata-debug">
-                                        <summary>Voir toutes les métadonnées brutes</summary>
-                                        <pre class="metadata-raw">{{ submission.metadata|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre>
-                                    </details>
-                                </div>
-                            {% else %}
-                                <div class="metadata-compact-section">
-                                    <h4>Métadonnées :</h4>
-                                    <p class="text-muted small">Aucune métadonnée disponible</p>
-                                </div>
-                            {% endif %}
+									{# Date de prise de vue #}
+									{% if submission.metadata.datetime %}
+										<div class="metadata-row">
+											<span class="meta-label">Date prise :</span>
+											<span class="meta-value">{{ submission.metadata.datetime }}</span>
+										</div>
+									{% endif %}
 
-                            {# Commentaire du professeur #}
-                            <div class="comment-section">
-                                <h4>Commentaire</h4>
-                                {% if submission.comment %}
-                                    <div class="teacher-comment-box">
-                                        <p>{{ submission.comment }}</p>
-                                    </div>
-                                {% else %}
-                                    <div class="no-comment-box">
-                                        <p>Aucun commentaire du professeur pour le moment.</p>
-                                    </div>
-                                {% endif %}
-                            </div>
+									{# Appareil photo #}
+									{% if submission.metadata.camera is defined %}
+										{% if submission.metadata.camera.make or submission.metadata.camera.model %}
+											<div class="metadata-row">
+												<span class="meta-label">Appareil :</span>
+												<span class="meta-value">
+													{{ submission.metadata.camera.make }}
+													{{ submission.metadata.camera.model }}
+												</span>
+											</div>
+										{% endif %}
+										{% if submission.metadata.camera.lens %}
+											<div class="metadata-row">
+												<span class="meta-label">Objectif :</span>
+												<span class="meta-value">{{ submission.metadata.camera.lens }}</span>
+											</div>
+										{% endif %}
+									{% endif %}
 
-                            {# Statut de la soumission #}
-                            <div class="submission-status-box">
-                                {% if submission.grade %}
-                                    <div class="status-graded">
-                                        <div>
-                                            <strong>Exercice noté</strong>
-                                            <p>Note : {{ submission.grade }}/20</p>
-                                        </div>
-                                    </div>
-                                {% else %}
-                                    <div class="status-pending">
-                                        <div>
-                                            <strong>En attente de correction</strong>
-                                            <p>Votre photo a bien été soumise</p>
-                                        </div>
-                                    </div>
-                                {% endif %}
-                            </div>
-                        </div>
+									{# Debug : Afficher toutes les métadonnées brutes #}
+									<details class="metadata-debug">
+										<summary>Voir toutes les métadonnées brutes</summary>
+										<pre class="metadata-raw">{{ submission.metadata|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre>
+									</details>
+								</div>
+							{% else %}
+								<div class="metadata-compact-section">
+									<h4>Métadonnées :</h4>
+									<p class="text-muted small">Aucune métadonnée disponible</p>
+								</div>
+							{% endif %}
 
-                        {# Colonne droite : Aperçu de la photo #}
-                        <div class="submission-preview">
-                            <div class="submission-image-display">
-                                <img src="{{ asset('uploads/photos/' ~ submission.storedFilename) }}"
-                                     alt="{{ submission.originalFilename }}"
-                                     class="submission-photo"
-                                     onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23ddd%22 width=%22400%22 height=%22300%22/%3E%3Ctext fill=%22%23999%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22%3EImage non disponible%3C/text%3E%3C/svg%3E';">
-                            </div>
-                        </div>
-                    </div>
+							{# Commentaire du professeur #}
+							<div class="comment-section">
+								<h4>Commentaire</h4>
+								{% if submission.comment %}
+									<div class="teacher-comment-box">
+										<p>{{ submission.comment }}</p>
+									</div>
+								{% else %}
+									<div class="no-comment-box">
+										<p>Aucun commentaire du professeur pour le moment.</p>
+									</div>
+								{% endif %}
+							</div>
 
-                    {# Section détails supplémentaires (repliable) #}
-                    {% if submission.metadata %}
+							{# Statut de la soumission #}
+							<div class="submission-status-box">
+								{% if submission.grade %}
+									<div class="status-graded">
+										<div>
+											<strong>Exercice noté</strong>
+											<p>Note :
+												{{ submission.grade }}/20</p>
+										</div>
+									</div>
+								{% else %}
+									<div class="status-pending">
+										<div>
+											<strong>En attente de correction</strong>
+											<p>Votre photo a bien été soumise</p>
+										</div>
+									</div>
+								{% endif %}
+							</div>
+						</div>
 
-                        {# Détails supplémentaires (optionnel) #}
-                        <details class="submission-details-toggle">
-                            <summary>Voir tous les détails techniques</summary>
-                            <div class="photo-metadata-grid">
-                                {# Informations fichier #}
-                                <div class="metadata-section">
-                                    <h4>Fichier</h4>
-                                    <div class="metadata-list">
-                                        <div class="metadata-item">
-                                            <span class="metadata-label">Taille :</span>
-                                            <span class="metadata-value">{{ (submission.metadata.filesize / 1024 / 1024)|round(2) }} MB</span>
-                                        </div>
-                                        <div class="metadata-item">
-                                            <span class="metadata-label">Type :</span>
-                                            <span class="metadata-value">{{ submission.metadata.mime ?? 'N/A' }}</span>
-                                        </div>
-                                    </div>
-                                </div>
+						{# Colonne droite : Aperçu de la photo #}
+						<div class="submission-preview">
+							<div class="submission-image-display">
+								<img src="{{ asset('uploads/photos/' ~ submission.storedFilename) }}" alt="{{ submission.originalFilename }}" class="submission-photo" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23ddd%22 width=%22400%22 height=%22300%22/%3E%3Ctext fill=%22%23999%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22%3EImage non disponible%3C/text%3E%3C/svg%3E';">
+							</div>
+						</div>
+					</div>
 
-                                {# Appareil photo #}
-                                {% if submission.metadata.camera is defined %}
-                                    <div class="metadata-section">
-                                        <h4>Appareil</h4>
-                                        <div class="metadata-list">
-                                            {% if submission.metadata.camera.make %}
-                                                <div class="metadata-item">
-                                                    <span class="metadata-label">Marque :</span>
-                                                    <span class="metadata-value">{{ submission.metadata.camera.make }}</span>
-                                                </div>
-                                            {% endif %}
-                                            {% if submission.metadata.camera.model %}
-                                                <div class="metadata-item">
-                                                    <span class="metadata-label">Modèle :</span>
-                                                    <span class="metadata-value">{{ submission.metadata.camera.model }}</span>
-                                                </div>
-                                            {% endif %}
-                                            {% if submission.metadata.camera.lens %}
-                                                <div class="metadata-item">
-                                                    <span class="metadata-label">Objectif :</span>
-                                                    <span class="metadata-value">{{ submission.metadata.camera.lens }}</span>
-                                                </div>
-                                            {% endif %}
-                                        </div>
-                                    </div>
-                                {% endif %}
+					{# Section détails supplémentaires (repliable) #}
+					{% if submission.metadata %}
 
-                                {# Dimensions et date #}
-                                <div class="metadata-section">
-                                    <h4>Informations</h4>
-                                    <div class="metadata-list">
-                                        {% if submission.metadata.dimensions is defined %}
-                                            {% if submission.metadata.dimensions.width and submission.metadata.dimensions.height %}
-                                                <div class="metadata-item">
-                                                    <span class="metadata-label">Dimensions :</span>
-                                                    <span class="metadata-value">{{ submission.metadata.dimensions.width }} × {{ submission.metadata.dimensions.height }} px</span>
-                                                </div>
-                                            {% endif %}
-                                        {% endif %}
-                                        {% if submission.metadata.datetime %}
-                                            <div class="metadata-item">
-                                                <span class="metadata-label">Date prise :</span>
-                                                <span class="metadata-value">{{ submission.metadata.datetime }}</span>
-                                            </div>
-                                        {% endif %}
-                                    </div>
-                                </div>
-                            </div>
-                        </details>
-                    {% endif %}
-                    </div>
-                {% endfor %}
-            </div>
-        {% endif %}
+						{# Détails supplémentaires (optionnel) #}
+						<details class="submission-details-toggle">
+							<summary>Voir tous les détails techniques</summary>
+							<div
+								class="photo-metadata-grid">
+								{# Informations fichier #}
+								<div class="metadata-section">
+									<h4>Fichier</h4>
+									<div class="metadata-list">
+										<div class="metadata-item">
+											<span class="metadata-label">Taille :</span>
+											<span class="metadata-value">{{ (submission.metadata.filesize / 1024 / 1024)|round(2) }}
+												MB</span>
+										</div>
+										<div class="metadata-item">
+											<span class="metadata-label">Type :</span>
+											<span class="metadata-value">{{ submission.metadata.mime ?? 'N/A' }}</span>
+										</div>
+									</div>
+								</div>
 
-        {# Formulaire d'upload avec prévisualisation #}
-        {% if mySubmissions is empty %}
-            <div class="upload-section" data-controller="photo-preview">
-                <h2>Soumettre votre photo pour cet exercice</h2>
+								{# Appareil photo #}
+								{% if submission.metadata.camera is defined %}
+									<div class="metadata-section">
+										<h4>Appareil</h4>
+										<div class="metadata-list">
+											{% if submission.metadata.camera.make %}
+												<div class="metadata-item">
+													<span class="metadata-label">Marque :</span>
+													<span class="metadata-value">{{ submission.metadata.camera.make }}</span>
+												</div>
+											{% endif %}
+											{% if submission.metadata.camera.model %}
+												<div class="metadata-item">
+													<span class="metadata-label">Modèle :</span>
+													<span class="metadata-value">{{ submission.metadata.camera.model }}</span>
+												</div>
+											{% endif %}
+											{% if submission.metadata.camera.lens %}
+												<div class="metadata-item">
+													<span class="metadata-label">Objectif :</span>
+													<span class="metadata-value">{{ submission.metadata.camera.lens }}</span>
+												</div>
+											{% endif %}
+										</div>
+									</div>
+								{% endif %}
 
-                <div class="upload-card">
-                    {{ form_start(form, {'attr': {'class': 'submission-form', 'data-turbo': 'false'}}) }}
+								{# Dimensions et date #}
+								<div class="metadata-section">
+									<h4>Informations</h4>
+									<div class="metadata-list">
+										{% if submission.metadata.dimensions is defined %}
+											{% if submission.metadata.dimensions.width and submission.metadata.dimensions.height %}
+												<div class="metadata-item">
+													<span class="metadata-label">Dimensions :</span>
+													<span class="metadata-value">{{ submission.metadata.dimensions.width }}
+														×
+														{{ submission.metadata.dimensions.height }}
+														px</span>
+												</div>
+											{% endif %}
+										{% endif %}
+										{% if submission.metadata.datetime %}
+											<div class="metadata-item">
+												<span class="metadata-label">Date prise :</span>
+												<span class="metadata-value">{{ submission.metadata.datetime }}</span>
+											</div>
+										{% endif %}
+									</div>
+								</div>
+							</div>
+						</details>
+					{% endif %}
+				</div>
+			{% endfor %}
+		</div>
+	{% endif %}
 
-                        <div class="form-group">
-                            {{ form_label(form.photoFile, 'Photo (JPEG ou PNG)') }}
-                            {{ form_widget(form.photoFile, {
+	{# Formulaire d'upload avec prévisualisation #}
+	{% if mySubmissions is empty %}
+		<div class="upload-section" data-controller="photo-preview">
+			<h2>Soumettre votre photo pour cet exercice</h2>
+
+			<div class="upload-card">
+				{{ form_start(form, {'attr': {'class': 'submission-form', 'data-turbo': 'false'}}) }}
+
+				<div class="form-group">
+					{{ form_label(form.photoFile, 'Photo (JPEG ou PNG)') }}
+					{{ form_widget(form.photoFile, {
                                 'attr': {
                                     'class': 'form-input',
                                     'accept': 'image/jpeg,image/jpg,image/png,.jpg,.jpeg,.png',
@@ -308,42 +329,44 @@
                                     'data-action': 'change->photo-preview#onFileSelect'
                                 }
                             }) }}
-                            {{ form_errors(form.photoFile) }}
+					{{ form_errors(form.photoFile) }}
 
-                            <div class="form-help">
-                                <strong>Formats acceptés :</strong> JPEG (.jpg, .jpeg) et PNG (.png)<br>
-                                <strong>Taille maximale :</strong> 50 MB<br>
-                                <strong>Note :</strong> Les métadonnées EXIF seront affichées automatiquement après la sélection.
-                            </div>
-                        </div>
+					<div class="form-help">
+						<strong>Formats acceptés :</strong>
+						JPEG (.jpg, .jpeg) et PNG (.png)<br>
+						<strong>Taille maximale :</strong>
+						50 MB<br>
+						<strong>Note :</strong>
+						Les métadonnées EXIF seront affichées automatiquement après la sélection.
+					</div>
+				</div>
 
-                        {# Section de prévisualisation et métadonnées #}
-                        <div class="photo-preview-section hidden" data-photo-preview-target="previewSection">
-                            <h3>Aperçu de votre photo</h3>
+				{# Section de prévisualisation et métadonnées #}
+				<div class="photo-preview-section hidden" data-photo-preview-target="previewSection">
+					<h3>Aperçu de votre photo</h3>
 
-                            {# Aperçu de l'image #}
-                            <div class="photo-preview" data-photo-preview-target="preview"></div>
+					{# Aperçu de l'image #}
+					<div class="photo-preview" data-photo-preview-target="preview"></div>
 
-                            {# Métadonnées EXIF #}
-                            <div data-photo-preview-target="metadata"></div>
-                        </div>
+					{# Métadonnées EXIF #}
+					<div data-photo-preview-target="metadata"></div>
+				</div>
 
-                        <button type="submit" class="button button--primary button--large">
-                            Soumettre mon exercice
-                        </button>
+				<button type="submit" class="button button--primary button--large">
+					Soumettre mon exercice
+				</button>
 
-                    {{ form_end(form) }}
-                </div>
-            </div>
-        {% else %}
-            <div class="upload-section-disabled">
-                <div class="already-submitted-message">
-                    <div>
-                        <h3>Exercice déjà soumis</h3>
-                        <p>Vous avez déjà soumis une photo pour cet exercice. Consultez votre soumission ci-dessus.</p>
-                    </div>
-                </div>
-            </div>
-        {% endif %}
-    </div>
-{% endblock %}
+				{{ form_end(form) }}
+			</div>
+		</div>
+	{% else %}
+		<div class="upload-section-disabled">
+			<div class="already-submitted-message">
+				<div>
+					<h3>Exercice déjà soumis</h3>
+					<p>Vous avez déjà soumis une photo pour cet exercice. Consultez votre soumission ci-dessus.</p>
+				</div>
+			</div>
+		</div>
+	{% endif %}
+</div>{% endblock %}
