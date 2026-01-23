@@ -22,10 +22,27 @@ class RegistrationFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('name', TextType::class, [
-                'label' => 'Nom complet',
+            ->add('firstName', TextType::class, [
+                'label' => 'Prénom',
                 'attr' => [
-                    'placeholder' => 'Votre nom complet',
+                    'placeholder' => 'Votre prénom',
+                    'class' => 'form-input'
+                ],
+                'constraints' => [
+                    new NotBlank(
+                        message: 'Veuillez entrer votre prénom',
+                    ),
+                    new Length(
+                        min: 2,
+                        minMessage: 'Votre prénom doit contenir au moins {{ limit }} caractères',
+                        max: 80,
+                    ),
+                ],
+            ])
+            ->add('lastName', TextType::class, [
+                'label' => 'Nom',
+                'attr' => [
+                    'placeholder' => 'Votre nom',
                     'class' => 'form-input'
                 ],
                 'constraints' => [
@@ -35,7 +52,7 @@ class RegistrationFormType extends AbstractType
                     new Length(
                         min: 2,
                         minMessage: 'Votre nom doit contenir au moins {{ limit }} caractères',
-                        max: 100,
+                        max: 80,
                     ),
                 ],
             ])

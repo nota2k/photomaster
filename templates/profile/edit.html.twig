@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier mon profil{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="header-banner">
+            <h1>Modifier mon profil</h1>
+            <a href="{{ path('profile_show') }}" class="button button-secondary">← Retour</a>
+        </div>
+
+        <div class="profile-edit-layout">
+            <div class="profile-edit-card">
+                <div class="profile-card-header">
+                    <h2>Informations personnelles</h2>
+                    <p class="text-muted">Modifiez vos informations de profil</p>
+                </div>
+
+                {{ form_start(form, {'attr': {'class': 'profile-form'}}) }}
+
+                    <div class="form-group">
+                        {{ form_label(form.firstName) }}
+                        {{ form_widget(form.firstName) }}
+                        {{ form_errors(form.firstName) }}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form_label(form.lastName) }}
+                        {{ form_widget(form.lastName) }}
+                        {{ form_errors(form.lastName) }}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form_label(form.email) }}
+                        {{ form_widget(form.email) }}
+                        {{ form_errors(form.email) }}
+                        <div class="form-help">
+                            Votre adresse email est utilisée pour vous connecter à la plateforme.
+                        </div>
+                    </div>
+
+                    <div class="form-section-divider">
+                        <h3>Changer de mot de passe</h3>
+                        <p class="text-muted">Laissez vide si vous ne souhaitez pas changer votre mot de passe</p>
+                    </div>
+
+                    <div class="form-group">
+                        {{ form_label(form.plainPassword.first) }}
+                        {{ form_widget(form.plainPassword.first) }}
+                        {{ form_errors(form.plainPassword.first) }}
+                        <div class="form-help">
+                            Le mot de passe doit contenir au moins 6 caractères.
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        {{ form_label(form.plainPassword.second) }}
+                        {{ form_widget(form.plainPassword.second) }}
+                        {{ form_errors(form.plainPassword.second) }}
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="button button--primary button--large">
+                            Enregistrer les modifications
+                        </button>
+                        <a href="{{ path('profile_show') }}" class="button button-secondary">
+                            Annuler
+                        </a>
+                    </div>
+
+                {{ form_end(form) }}
+            </div>
+
+            <div class="profile-help-card">
+                <div class="profile-card-header">
+                    <h3>Aide</h3>
+                </div>
+
+                <div class="help-content">
+                    <h4>Modification de l'email</h4>
+                    <p>
+                        Votre adresse email est utilisée pour vous connecter. Si vous la modifiez,
+                        pensez à utiliser la nouvelle adresse lors de votre prochaine connexion.
+                    </p>
+
+                    <h4>Sécurité du mot de passe</h4>
+                    <p>
+                        Pour votre sécurité, choisissez un mot de passe :
+                    </p>
+                    <ul>
+                        <li>D'au moins 6 caractères</li>
+                        <li>Contenant des lettres et des chiffres</li>
+                        <li>Unique à cette plateforme</li>
+                    </ul>
+
+                    <h4>Protection des données</h4>
+                    <p>
+                        Vos données personnelles sont protégées et ne sont jamais partagées avec des tiers.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

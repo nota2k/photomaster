@@ -20,17 +20,33 @@ class StudentInvitationType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('name', TextType::class, [
-                'label' => 'Nom complet de l\'élève',
+            ->add('firstName', TextType::class, [
+                'label' => 'Prénom de l\'élève',
                 'attr' => [
-                    'placeholder' => 'Ex: Marie Dupont',
+                    'placeholder' => 'Ex: Marie',
+                    'class' => 'form-input'
+                ],
+                'constraints' => [
+                    new NotBlank(message: 'Le prénom est obligatoire'),
+                    new Length(
+                        min: 2,
+                        max: 80,
+                        minMessage: 'Le prénom doit contenir au moins {{ limit }} caractères',
+                        maxMessage: 'Le prénom ne peut pas dépasser {{ limit }} caractères'
+                    ),
+                ],
+            ])
+            ->add('lastName', TextType::class, [
+                'label' => 'Nom de l\'élève',
+                'attr' => [
+                    'placeholder' => 'Ex: Dupont',
                     'class' => 'form-input'
                 ],
                 'constraints' => [
                     new NotBlank(message: 'Le nom est obligatoire'),
                     new Length(
                         min: 2,
-                        max: 120,
+                        max: 80,
                         minMessage: 'Le nom doit contenir au moins {{ limit }} caractères',
                         maxMessage: 'Le nom ne peut pas dépasser {{ limit }} caractères'
                     ),

@@ -227,3 +227,32 @@ ul.invalid-feedback {
         }
     }
 }
+
+
+.course-form{
+    > div{
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-sm;
+        margin-bottom: $spacing-md;
+    }
+    label{
+        font-size:20px;
+        font-weight: 600;
+    }
+    input,select{
+        height: 30px;
+        padding: 0 10px;
+        border: 1px solid $color-border;
+        border-radius: $border-radius;
+        font-size: $font-size-sm;
+    }
+
+    textarea{
+        min-height: 200px;
+        padding: 10px;
+        border: 1px solid $color-border;
+        border-radius: $border-radius;
+        font-size: $font-size-sm;
+    }
+}

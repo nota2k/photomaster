@@ -33,6 +33,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 120)]
     private ?string $name = null;
 
+    #[ORM\Column(length: 80)]
+    private ?string $firstName = null;
+
+    #[ORM\Column(length: 80)]
+    private ?string $lastName = null;
+
     #[ORM\Column(enumType: Level::class, nullable: true)]
     private ?Level $level = null;
 
@@ -130,12 +136,42 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getName(): ?string
     {
+        // Si firstName et lastName existent, les utiliser
+        if ($this->firstName && $this->lastName) {
+            return $this->firstName . ' ' . $this->lastName;
+        }
+        
+        // Sinon, utiliser l'ancien champ name
         return $this->name;
     }
 
     public function setName(string $name): self
     {
         $this->name = $name;
+
+        return $this;
+    }
+
+    public function getFirstName(): ?string
+    {
+        return $this->firstName;
+    }
+
+    public function setFirstName(string $firstName): self
+    {
+        $this->firstName = $firstName;
+
+        return $this;
+    }
+
+    public function getLastName(): ?string
+    {
+        return $this->lastName;
+    }
+
+    public function setLastName(string $lastName): self
+    {
+        $this->lastName = $lastName;
 
         return $this;
     }

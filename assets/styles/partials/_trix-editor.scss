@@ -4,7 +4,7 @@
 
 // Styles de base pour l'éditeur
 trix-editor {
-    min-height: 600px;
+    min-height: 600px!important;
     border: 1px solid $color-border;
     padding: $spacing-md;
     background: white;
@@ -445,7 +445,8 @@ trix-editor {
 }
 
 
-form[name="exercise"] {
+form[name="exercise"],
+form[name="course"] {
     > div{
         display: flex;
         flex-direction: column;

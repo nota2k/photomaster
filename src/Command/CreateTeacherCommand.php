@@ -39,7 +39,9 @@ class CreateTeacherCommand extends Command
         // Créer le nouvel utilisateur
         $user = new User();
         $user->setEmail('root@gmail.com');
-        $user->setName('Root Teacher');
+        $user->setFirstName('Root');
+        $user->setLastName('Teacher');
+        $user->setName('Root Teacher'); // Garde le champ name pour compatibilité
         $user->setRoles(['ROLE_TEACHER']);
 
         // Hasher le mot de passe

@@ -43,7 +43,7 @@
                                 <strong>Élèves :</strong>
                                 <ul>
                                     {% for student in classe.students|slice(0, 5) %}
-                                        <li>{{ student.name }}</li>
+                                        <li>{{ student.firstName }} {{ student.lastName }}</li>
                                     {% endfor %}
                                     {% if classe.students|length > 5 %}
                                         <li class="text-muted">... et {{ classe.students|length - 5 }} autre(s)</li>

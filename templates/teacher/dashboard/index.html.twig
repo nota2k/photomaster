@@ -6,7 +6,7 @@
     <div class="container">
         <div class="dashboard-header">
             <h1>Tableau de bord</h1>
-            <p class="welcome-text">Bienvenue, {{ app.user.name }}</p>
+            <p class="welcome-text">Bienvenue, {{ app.user.firstName }} {{ app.user.lastName }}</p>
         </div>
 
         {# Statistiques générales #}
@@ -185,7 +185,7 @@ Gérer les classes</span>
                                 <div class="missing-students-list">
                                     {% for student in item.missingStudents %}
                                         <div class="missing-student-item">
-                                            <span class="student-name">{{ student.name }}</span>
+                                            <span class="student-name">{{ student.firstName }} {{ student.lastName }}</span>
                                             <span class="student-email">{{ student.email }}</span>
                                         </div>
                                     {% endfor %}

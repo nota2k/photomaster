@@ -48,7 +48,9 @@ class StudentInvitationController extends AbstractController
             // Créer le compte élève inactif
             $student = new User();
             $student->setEmail($data['email']);
-            $student->setName($data['name']);
+            $student->setFirstName($data['firstName']);
+            $student->setLastName($data['lastName']);
+            $student->setName($data['firstName'] . ' ' . $data['lastName']); // Garde le champ name pour compatibilité
             $student->setRoles(['ROLE_STUDENT']);
             $student->setTeacher($teacher);
             $student->setIsActive(false);

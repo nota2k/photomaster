@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Notation - {{ submission.student.name }}{% endblock %}
+{% block title %}Notation - {{ submission.student.firstName }} {{ submission.student.lastName }}{% endblock %}
 
 {% block body %}
     <div class="container" data-controller="photo-modal">
@@ -9,7 +9,7 @@
                 <h1>Correction de la soumission</h1>
                 <p class="course-meta">
                     <span class="badge">{{ submission.exercise.title }}</span>
-                    <span class="badge badge-info">{{ submission.student.name }}</span>
+                    <span class="badge badge-info">{{ submission.student.firstName }} {{ submission.student.lastName }}</span>
                 </p>
             </div>
             <a class="button button-secondary" href="{{ path('teacher_exercise_show', {id: submission.exercise.id}) }}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">   <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" /> </svg> Retour</a>

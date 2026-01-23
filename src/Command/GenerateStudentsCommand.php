@@ -72,7 +72,11 @@ class GenerateStudentsCommand extends Command
             // Créer l'élève
             $student = new User();
             $student->setEmail($email);
-            $student->setName($faker->name());
+            $firstName = $faker->firstName();
+            $lastName = $faker->lastName();
+            $student->setFirstName($firstName);
+            $student->setLastName($lastName);
+            $student->setName($firstName . ' ' . $lastName); // Garde le champ name pour compatibilité
             $student->setRoles(['ROLE_STUDENT']);
             $student->setLevel($faker->randomElement($levels));
             $student->setTeacher($teacher);

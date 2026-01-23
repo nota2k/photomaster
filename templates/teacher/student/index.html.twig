@@ -71,9 +71,6 @@
                     </thead>
                     <tbody>
                         {% for student in students %}
-                            {% set nameParts = student.name|split(' ') %}
-                            {% set firstName = nameParts[0] ?? '' %}
-                            {% set lastName = nameParts|slice(1)|join(' ') %}
                             <tr class="{{ not student.isActive ? 'inactive-row' : '' }}">
                                 <td>
                                     {% if student.isActive %}
@@ -83,10 +80,10 @@
                                     {% endif %}
                                 </td>
                                 <td>
-                                    <strong>{{ firstName }}</strong>
+                                    <strong>{{ student.firstName }}</strong>
                                 </td>
                                 <td>
-                                    <strong>{{ lastName }}</strong>
+                                    <strong>{{ student.lastName }}</strong>
                                 </td>
                                 <td>{{ student.email }}</td>
                                 <td>
@@ -131,7 +128,7 @@
 
                                         {# Bouton pour retirer l'élève #}
                                         <form method="post" action="{{ path('teacher_student_remove', {id: student.id}) }}"
-                                              onsubmit="return confirm('Êtes-vous sûr de vouloir retirer {{ student.name }} de votre liste ?');"
+                                              onsubmit="return confirm('Êtes-vous sûr de vouloir retirer {{ student.firstName }} {{ student.lastName }} de votre liste ?');"
                                               class="inline-form">
                                             <input type="hidden" name="_token" value="{{ csrf_token('remove-student-' ~ student.id) }}">
                                             <button type="submit" class="button button--small button--danger">Supprimer</button>

@@ -31,7 +31,8 @@ class CreateStudentCommand extends Command
         $this
             ->addArgument('email', InputArgument::REQUIRED, 'Email de l\'élève')
             ->addArgument('password', InputArgument::REQUIRED, 'Mot de passe')
-            ->addArgument('name', InputArgument::OPTIONAL, 'Nom de l\'élève', 'Élève')
+            ->addArgument('firstName', InputArgument::OPTIONAL, 'Prénom de l\'élève', 'Prénom')
+            ->addArgument('lastName', InputArgument::OPTIONAL, 'Nom de l\'élève', 'Nom')
             ->addArgument('level', InputArgument::OPTIONAL, 'Niveau (beginner/intermediate/advanced)', 'beginner')
             ->addArgument('teacher-email', InputArgument::OPTIONAL, 'Email du professeur', 'root@gmail.com')
         ;
@@ -42,7 +43,8 @@ class CreateStudentCommand extends Command
         $io = new SymfonyStyle($input, $output);
         $email = $input->getArgument('email');
         $password = $input->getArgument('password');
-        $name = $input->getArgument('name');
+        $firstName = $input->getArgument('firstName');
+        $lastName = $input->getArgument('lastName');
         $levelValue = $input->getArgument('level');
         $teacherEmail = $input->getArgument('teacher-email');
 
@@ -77,7 +79,9 @@ class CreateStudentCommand extends Command
         // Créer l'élève
         $student = new User();
         $student->setEmail($email);
-        $student->setName($name);
+        $student->setFirstName($firstName);
+        $student->setLastName($lastName);
+        $student->setName($firstName . ' ' . $lastName); // Garde le champ name pour compatibilité
         $student->setRoles(['ROLE_STUDENT']);
         $student->setLevel($level);
         $student->setTeacher($teacher);
@@ -88,12 +92,13 @@ class CreateStudentCommand extends Command
         $this->entityManager->persist($student);
         $this->entityManager->flush();
 
-        $io->success(sprintf('Élève "%s" créé avec succès !', $name));
+        $io->success(sprintf('Élève "%s %s" créé avec succès !', $firstName, $lastName));
         $io->table(
             ['Propriété', 'Valeur'],
             [
                 ['Email', $email],
-                ['Nom', $name],
+                ['Prénom', $firstName],
+                ['Nom', $lastName],
                 ['Niveau', $level->label()],
                 ['Professeur', sprintf('%s (%s)', $teacher->getName(), $teacher->getEmail())],
                 ['Rôles', 'ROLE_STUDENT'],

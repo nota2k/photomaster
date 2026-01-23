@@ -1,0 +1,177 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="header-banner">
+            <h1>Mon profil</h1>
+            <div class="actions">
+                <a href="{{ path('profile_edit') }}" class="button button--primary">Modifier mon profil</a>
+                {% if is_granted('ROLE_TEACHER') %}
+                    <a href="{{ path('teacher_dashboard_index') }}" class="button button-secondary">← Tableau de bord</a>
+                {% else %}
+                    <a href="{{ path('student_dashboard_index') }}" class="button button-secondary">← Tableau de bord</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="profile-layout">
+            {# Informations du profil #}
+            <div class="profile-card">
+                <div class="profile-card-header">
+                    <h2>Informations personnelles</h2>
+                </div>
+
+                <div class="profile-info">
+                    <div class="profile-info-item">
+                        <span class="profile-info-label">Prénom</span>
+                        <span class="profile-info-value">{{ user.firstName }}</span>
+                    </div>
+
+                    <div class="profile-info-item">
+                        <span class="profile-info-label">Nom</span>
+                        <span class="profile-info-value">{{ user.lastName }}</span>
+                    </div>
+
+                    <div class="profile-info-item">
+                        <span class="profile-info-label">Adresse email</span>
+                        <span class="profile-info-value">{{ user.email }}</span>
+                    </div>
+
+                    <div class="profile-info-item">
+                        <span class="profile-info-label">Rôle</span>
+                        <span class="profile-info-value">
+                            {% if is_granted('ROLE_TEACHER') %}
+                                <span class="badge badge-info">Professeur</span>
+                            {% else %}
+                                <span class="badge badge-success">Élève</span>
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    {% if user.level %}
+                        <div class="profile-info-item">
+                            <span class="profile-info-label">Niveau</span>
+                            <span class="profile-info-value">
+                                <span class="badge">{{ user.level.label }}</span>
+                            </span>
+                        </div>
+                    {% endif %}
+
+                    {% if user.classe %}
+                        <div class="profile-info-item">
+                            <span class="profile-info-label">Classe</span>
+                            <span class="profile-info-value">{{ user.classe.name }}</span>
+                        </div>
+                    {% endif %}
+
+                    {% if is_granted('ROLE_STUDENT') and user.teacher %}
+                        <div class="profile-info-item">
+                            <span class="profile-info-label">Professeur</span>
+                            <span class="profile-info-value">{{ user.teacher.name }}</span>
+                        </div>
+                    {% endif %}
+
+                    <div class="profile-info-item">
+                        <span class="profile-info-label">Statut du compte</span>
+                        <span class="profile-info-value">
+                            {% if user.isActive %}
+                                <span class="badge badge-success">Actif</span>
+                            {% else %}
+                                <span class="badge badge-danger">Inactif</span>
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            {# Statistiques pour les professeurs #}
+            {% if is_granted('ROLE_TEACHER') %}
+                <div class="profile-stats-card">
+                    <div class="profile-card-header">
+                        <h2>Statistiques</h2>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="profile-stat-item">
+                            <div class="profile-stat-value">{{ user.students|length }}</div>
+                            <div class="profile-stat-label">Élèves</div>
+                        </div>
+
+                        <div class="profile-stat-item">
+                            <div class="profile-stat-value">{{ user.courses|length }}</div>
+                            <div class="profile-stat-label">Cours</div>
+                        </div>
+
+                        <div class="profile-stat-item">
+                            <div class="profile-stat-value">{{ user.exercises|length }}</div>
+                            <div class="profile-stat-label">Exercices</div>
+                        </div>
+
+                        <div class="profile-stat-item">
+                            <div class="profile-stat-value">{{ user.classes|length }}</div>
+                            <div class="profile-stat-label">Classes</div>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            {# Statistiques pour les élèves #}
+            {% if is_granted('ROLE_STUDENT') %}
+                <div class="profile-stats-card">
+                    <div class="profile-card-header">
+                        <h2>Statistiques</h2>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="profile-stat-item">
+                            <div class="profile-stat-value">{{ user.submissions|length }}</div>
+                            <div class="profile-stat-label">Exercices rendus</div>
+                        </div>
+
+                        <div class="profile-stat-item">
+                            <div class="profile-stat-value">
+                                {{ user.submissions|filter(s => s.grade is not null)|length }}
+                            </div>
+                            <div class="profile-stat-label">Notés</div>
+                        </div>
+
+                        <div class="profile-stat-item">
+                            <div class="profile-stat-value">
+                                {% set totalGrades = 0 %}
+                                {% set gradedCount = 0 %}
+                                {% for submission in user.submissions %}
+                                    {% if submission.grade is not null %}
+                                        {% set totalGrades = totalGrades + submission.grade %}
+                                        {% set gradedCount = gradedCount + 1 %}
+                                    {% endif %}
+                                {% endfor %}
+                                {% if gradedCount > 0 %}
+                                    {{ (totalGrades / gradedCount)|round(1) }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </div>
+                            <div class="profile-stat-label">Moyenne</div>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        {# Zone dangereuse pour les professeurs #}
+        {% if is_granted('ROLE_TEACHER') %}
+            <div class="danger-zone">
+                <p class="danger-zone-text">
+                    La suppression de votre compte est irréversible. Toutes vos données (cours, exercices, classes) seront définitivement supprimées.
+                </p>
+                <form method="post" action="{{ path('profile_delete') }}"
+                      onsubmit="return confirm('Êtes-vous absolument sûr de vouloir supprimer votre compte ?\n\nCette action est IRRÉVERSIBLE et supprimera :\n- Tous vos cours\n- Tous vos exercices\n- Toutes vos classes\n- Tous les liens avec vos élèves\n\nTapez OUI dans la fenêtre suivante pour confirmer.');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete-profile-' ~ user.id) }}">
+                    <button class="button button-danger" type="submit">Supprimer définitivement mon compte</button>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

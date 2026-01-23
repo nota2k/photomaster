@@ -1,0 +1,243 @@
+// ============================================
+// Profile - Page de profil utilisateur
+// ============================================
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: $spacing-xl;
+    margin-top: $spacing-lg;
+
+    @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.profile-edit-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: $spacing-xl;
+    margin-top: $spacing-lg;
+
+    @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+// ============================================
+// Cartes de profil
+// ============================================
+
+.profile-card,
+.profile-stats-card,
+.profile-edit-card,
+.profile-help-card {
+    background: white;
+    border: 1px solid $color-border;
+    padding: $spacing-xl;
+}
+
+.profile-card-header {
+    margin-bottom: $spacing-lg;
+    padding-bottom: $spacing-md;
+    border-bottom: 2px solid $color-primary;
+
+    h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: $color-text-dark;
+    }
+
+    h3 {
+        margin: 0;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: $color-text-dark;
+    }
+
+    p {
+        margin: $spacing-xs 0 0 0;
+        font-size: 0.95rem;
+        color: $color-text-muted;
+    }
+}
+
+// ============================================
+// Informations du profil
+// ============================================
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+}
+
+.profile-info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-md;
+    background: $color-bg-light;
+    border: 1px solid $color-border;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $spacing-xs;
+    }
+}
+
+.profile-info-label {
+    font-weight: 500;
+    color: $color-text-muted;
+    font-size: 0.95rem;
+}
+
+.profile-info-value {
+    font-weight: 400;
+    color: $color-text-dark;
+    font-size: 1rem;
+    text-align: right;
+
+    @media (max-width: 768px) {
+        text-align: left;
+    }
+}
+
+// ============================================
+// Statistiques
+// ============================================
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-md;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.profile-stat-item {
+    background: $color-bg-light;
+    border: 1px solid $color-border;
+    padding: $spacing-lg;
+    text-align: center;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+
+    &:hover {
+        background-color: lighten($color-primary, 45%);
+        border-color: $color-primary;
+    }
+}
+
+.profile-stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: $color-primary;
+    margin-bottom: $spacing-xs;
+}
+
+.profile-stat-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+// ============================================
+// Formulaire de profil
+// ============================================
+
+.profile-form {
+    .form-section-divider {
+        margin: $spacing-xl 0 $spacing-lg 0;
+        padding-top: $spacing-lg;
+        border-top: 1px solid $color-border;
+
+        h3 {
+            margin: 0 0 $spacing-xs 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: $color-text-dark;
+        }
+
+        p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: $color-text-muted;
+        }
+    }
+}
+
+// ============================================
+// Carte d'aide
+// ============================================
+
+.profile-help-card {
+    background: lighten($color-primary, 45%);
+    border-color: $color-primary;
+}
+
+.help-content {
+    h4 {
+        margin: $spacing-lg 0 $spacing-sm 0;
+        font-size: 1rem;
+        font-weight: 600;
+        color: $color-text-dark;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    p {
+        margin: $spacing-xs 0;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: $color-text-dark;
+    }
+
+    ul {
+        margin: $spacing-sm 0;
+        padding-left: $spacing-lg;
+        font-size: 0.95rem;
+        color: $color-text-dark;
+
+        li {
+            margin: $spacing-xs 0;
+            line-height: 1.5;
+        }
+    }
+}
+
+// ============================================
+// Zone dangereuse
+// ============================================
+
+.danger-zone {
+
+    h3 {
+        margin: 0 0 $spacing-md 0;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #dc3545;
+    }
+
+    p {
+        margin: 0 0 $spacing-lg 0;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: $color-text-dark;
+    }
+
+    form {
+        margin: 0;
+    }
+}
+
+.danger-zone-text {
+    margin-bottom: $spacing-lg;
+}
