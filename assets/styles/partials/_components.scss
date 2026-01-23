@@ -1,0 +1,244 @@
+// ============================================
+// Components
+// ============================================
+
+// Progress bars
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background: $color-border;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: $spacing-sm 0;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, $color-primary, lighten($color-primary, 10%));
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.progress-bar-large {
+    height: 12px;
+    margin: $spacing-md 0;
+}
+
+// Stats bar
+.stats-bar {
+    display: flex;
+    gap: $spacing-lg;
+    justify-content: space-around;
+    background: white;
+    padding: $spacing-lg;
+    border-radius: $border-radius-lg;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: $spacing-lg;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    text-align: center;
+    flex: 1;
+    min-width: 100px;
+}
+
+.stat-value {
+    font-size: 2em;
+    font-weight: 700;
+    color: $color-primary;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+// Badges
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    background: #dbeafe;
+    color: #1e40af;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.badge-small {
+    font-size: 11px;
+    padding: 3px 8px;
+}
+
+.badge-success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.badge-warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-info {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.badge-danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+// Cards
+.card-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: $spacing-lg;
+}
+
+.card {
+    background: white;
+    padding: $spacing-lg;
+    border-radius: $border-radius-lg;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    h2 {
+        font-size: 18px;
+        color: #111827;
+    }
+
+    p {
+        margin: 8px 0;
+    }
+}
+
+.course-meta {
+    display: flex;
+    gap: $spacing-sm;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: $spacing-sm 0;
+}
+
+// Filter bar
+.filter-bar {
+    display: flex;
+    gap: $spacing-md;
+    align-items: center;
+    background: white;
+    padding: $spacing-md;
+    border-radius: $border-radius;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: $spacing-lg;
+    flex-wrap: wrap;
+}
+
+.filter-label {
+    font-weight: 600;
+    color: $color-text-dark;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: $spacing-sm;
+    flex-wrap: wrap;
+}
+
+.filter-button {
+    padding: 8px 16px;
+    background: $color-bg-light;
+    color: $color-text-dark;
+    border-radius: $border-radius;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background: darken($color-bg-light, 5%);
+    }
+
+    &.active {
+        background: $color-primary;
+        color: white;
+    }
+}
+
+// Tabs
+.tabs {
+    display: flex;
+    gap: $spacing-sm;
+    background: white;
+    padding: $spacing-md;
+    border-radius: $border-radius;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: $spacing-lg;
+}
+
+.tab {
+    padding: 10px 20px;
+    background: $color-bg-light;
+    color: $color-text-dark;
+    border-radius: $border-radius;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+
+    &:hover {
+        background: darken($color-bg-light, 5%);
+    }
+
+    &.active {
+        background: $color-primary;
+        color: white;
+    }
+}
+
+// Preview banner
+.preview-banner {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #78350f;
+    padding: $spacing-md;
+    border-radius: $border-radius;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: $spacing-lg;
+}
+
+// Danger zone
+.danger-zone {
+    background: #fef2f2;
+    border: 2px solid #fecaca;
+    padding: $spacing-lg;
+    border-radius: $border-radius;
+    margin-top: $spacing-2xl;
+
+    h3 {
+        color: $color-danger;
+        margin-bottom: $spacing-md;
+    }
+}
+
+// Alert messages
+.alert {
+    padding: 16px 24px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.alert-success {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}

@@ -9,16 +9,41 @@
             <a class="button" href="{{ path('teacher_course_new') }}">Nouveau cours</a>
         </div>
 
+        {# Barre de recherche #}
+        <div class="search-bar">
+            <form method="get" action="{{ path('teacher_course_index') }}" class="search-form">
+                <div class="search-input-group">
+                    <input
+                        type="text"
+                        name="search"
+                        value="{{ search }}"
+                        placeholder="🔍 Rechercher un cours par titre ou contenu..."
+                        class="search-input"
+                    >
+                    <input type="hidden" name="level" value="{{ currentLevel }}">
+                    <button type="submit" class="button button-primary">Rechercher</button>
+                    {% if search %}
+                        <a href="{{ path('teacher_course_index', {level: currentLevel}) }}" class="button button-secondary">Effacer</a>
+                    {% endif %}
+                </div>
+            </form>
+            {% if search %}
+                <p class="search-results-info">
+                    {{ courses|length }} résultat(s) pour "<strong>{{ search }}</strong>"
+                </p>
+            {% endif %}
+        </div>
+
         {# Filtres par niveau #}
         <div class="filter-bar">
             <div class="filter-label">🔍 Filtrer par niveau :</div>
             <div class="filter-buttons">
-                <a href="{{ path('teacher_course_index', {level: 'all'}) }}"
+                <a href="{{ path('teacher_course_index', {level: 'all', search: search}) }}"
                    class="filter-button {{ currentLevel == 'all' ? 'active' : '' }}">
                     Tous
                 </a>
                 {% for level in levels %}
-                    <a href="{{ path('teacher_course_index', {level: level.value}) }}"
+                    <a href="{{ path('teacher_course_index', {level: level.value, search: search}) }}"
                        class="filter-button {{ currentLevel == level.value ? 'active' : '' }}">
                         {{ level.label }}
                     </a>
@@ -28,7 +53,9 @@
 
         {% if courses is empty %}
             <p class="empty-state">
-                {% if currentLevel != 'all' %}
+                {% if search %}
+                    Aucun cours trouvé pour votre recherche. <a href="{{ path('teacher_course_index', {level: currentLevel}) }}">Effacer la recherche</a>
+                {% elseif currentLevel != 'all' %}
                     Aucun cours pour ce niveau. <a href="{{ path('teacher_course_index') }}">Voir tous les cours</a>
                 {% else %}
                     Aucun cours pour le moment. Créez votre premier cours !

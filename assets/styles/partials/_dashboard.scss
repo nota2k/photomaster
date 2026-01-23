@@ -1,0 +1,226 @@
+// ============================================
+// STUDENT DASHBOARD STYLES
+// ============================================
+
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 40px;
+
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 8px;
+        color: $color-text-dark;
+    }
+}
+
+.dashboard-subtitle {
+    font-size: 1.2em;
+    color: $color-text-muted;
+}
+
+.dashboard-stats {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dashboard-section {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.section-header {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: $color-text-dark;
+    border-bottom: 2px solid $color-border;
+    padding-bottom: 12px;
+}
+
+.section-header-with-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.course-card-dashboard {
+    background: $color-bg-light;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid $color-primary;
+
+    .course-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 12px;
+
+        h3 {
+            margin: 0;
+            font-size: 1.3em;
+            color: $color-text-dark;
+        }
+    }
+}
+
+.course-excerpt {
+    color: $color-text-muted;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.exercises-list-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.exercise-item-dashboard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: $color-bg-light;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background: darken($color-bg-light, 3%);
+        transform: translateX(5px);
+    }
+
+    h4 {
+        margin: 0 0 8px 0;
+        font-size: 1.1em;
+        color: $color-text-dark;
+    }
+}
+
+.exercise-item-content {
+    flex: 1;
+}
+
+.exercise-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Galerie photo */
+.gallery-section {
+    grid-column: 1 / -1;
+}
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    aspect-ratio: 1;
+    background: $color-bg-light;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+        .gallery-item-overlay {
+            opacity: 1;
+        }
+    }
+}
+
+.gallery-item-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 20px;
+    text-align: center;
+
+    .photo-icon {
+        font-size: 3em;
+        margin-bottom: 12px;
+    }
+
+    p {
+        margin: 4px 0;
+        word-break: break-word;
+    }
+
+    .small {
+        font-size: 12px;
+        color: $color-text-muted;
+    }
+
+    .tiny {
+        font-size: 10px;
+        color: $color-text-muted;
+    }
+}
+
+.gallery-item-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    color: white;
+    text-align: center;
+}
+
+.gallery-item-info {
+    margin-bottom: 16px;
+
+    h4 {
+        margin: 0 0 8px 0;
+        font-size: 1.1em;
+    }
+
+    p {
+        margin: 4px 0;
+        opacity: 0.8;
+    }
+}
+
+.gallery-item-actions {
+    .button {
+        background: white;
+        color: $color-primary;
+
+        &:hover {
+            background: $color-bg-light;
+        }
+    }
+}

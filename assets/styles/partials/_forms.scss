@@ -1,0 +1,209 @@
+// ============================================
+// Forms
+// ============================================
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="date"],
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus,
+.form-group input[type="date"]:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.date-input {
+    max-width: 250px;
+}
+
+.form-help {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #6b7280;
+    font-style: italic;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #e5e7eb;
+}
+
+// Formulaire de cours
+.course-form {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-top: 24px;
+}
+
+// Formulaires inline
+.inline-form {
+    display: inline-block;
+    margin: 0;
+}
+
+.level-select {
+    padding: 6px 10px;
+    border: 1px solid $color-border-dark;
+    border-radius: $border-radius;
+    font-size: $font-size-sm;
+    cursor: pointer;
+    background: $color-bg-white;
+    min-width: 150px;
+
+    &:hover {
+        border-color: $color-primary;
+    }
+
+    &:focus {
+        outline: none;
+        border-color: $color-primary;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+}
+
+// Search bar
+.search-bar {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 24px;
+}
+
+.search-form {
+    width: 100%;
+}
+
+.search-input-group {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.search-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid $color-border-dark;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    min-width: 300px;
+
+    &:focus {
+        outline: none;
+        border-color: $color-primary;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    &::placeholder {
+        color: $color-text-muted;
+    }
+
+    @media (max-width: 768px) {
+        min-width: 100%;
+    }
+}
+
+.search-results-info {
+    margin-top: 12px;
+    color: $color-text-muted;
+    font-size: 0.95em;
+
+    strong {
+        color: $color-primary;
+    }
+}
+
+// Contact form (landing page)
+.contact-form {
+    background: $color-bg-light;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+
+    .form-group {
+        margin-bottom: 24px;
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: $color-text-dark;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid $color-border-dark;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+
+            &:focus {
+                outline: none;
+                border-color: $color-primary;
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            }
+        }
+
+        textarea {
+            resize: vertical;
+            font-family: inherit;
+        }
+    }
+
+    .button-primary {
+        width: 100%;
+        background: $color-primary;
+        color: white;
+        padding: 14px;
+        font-size: 1.1em;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover {
+            background: darken($color-primary, 10%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+    }
+}

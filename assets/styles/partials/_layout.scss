@@ -1,0 +1,70 @@
+// ============================================
+// Layout
+// ============================================
+
+.container {
+    width: min($container-max-width, 92%);
+    margin: 0 auto;
+}
+
+
+// Boutons de navigation dans le header
+.button-nav {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+}
+
+.button-teacher {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+
+    &:hover {
+        background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    }
+}
+
+.button-student {
+    background: linear-gradient(135deg, #10b981, #34d399);
+    color: white;
+
+    &:hover {
+        background: linear-gradient(135deg, #059669, #10b981);
+    }
+}
+
+.main {
+    padding: $spacing-xl 0 $spacing-3xl;
+}
+
+.actions {
+    display: flex;
+    gap: $spacing-sm;
+}
+
+.empty-state {
+    text-align: center;
+    padding: $spacing-3xl $spacing-md;
+    color: $color-text-muted;
+    font-size: $font-size-lg;
+}
+
+.text-muted {
+    color: $color-text-muted;
+}
+
+.small {
+    font-size: 0.9em;
+}
+
+.tiny {
+    font-size: 0.8em;
+}

@@ -6,6 +6,7 @@ use App\Entity\Course;
 use App\Repository\CourseRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Attribute\IsGranted;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -14,16 +15,33 @@ use Symfony\Component\Routing\Attribute\Route;
 class StudentCourseController extends AbstractController
 {
     #[Route('/', name: 'student_course_index')]
-    public function index(CourseRepository $courseRepository): Response
+    public function index(Request $request, CourseRepository $courseRepository): Response
     {
         $user = $this->getUser();
         $level = method_exists($user, 'getLevel') ? $user->getLevel() : null;
+        $search = $request->query->get('search', '');
 
-        $criteria = $level ? ['level' => $level] : [];
-        $courses = $courseRepository->findBy($criteria, ['createdAt' => 'DESC']);
+        // Si recherche, utiliser une requête personnalisée
+        if ($search) {
+            $qb = $courseRepository->createQueryBuilder('c')
+                ->where('c.title LIKE :search OR c.content LIKE :search')
+                ->setParameter('search', '%' . $search . '%')
+                ->orderBy('c.createdAt', 'DESC');
+
+            if ($level) {
+                $qb->andWhere('c.level = :level')
+                   ->setParameter('level', $level);
+            }
+
+            $courses = $qb->getQuery()->getResult();
+        } else {
+            $criteria = $level ? ['level' => $level] : [];
+            $courses = $courseRepository->findBy($criteria, ['createdAt' => 'DESC']);
+        }
 
         return $this->render('student/course/index.html.twig', [
             'courses' => $courses,
+            'search' => $search,
         ]);
     }
 

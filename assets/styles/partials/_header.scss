@@ -1,0 +1,29 @@
+// ============================================
+// Header
+// ============================================
+
+.site-header {
+    background: white;
+    color: $color-blue;
+    padding: $spacing-md 0;
+    border-bottom: 3px solid $color-blue;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: $font-size-xl;
+}
+
+.nav {
+    display: flex;
+    gap: $spacing-md;
+    align-items: center;
+    text-transform: uppercase;
+}
+
+.header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-md;
+}

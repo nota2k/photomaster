@@ -1,0 +1,209 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord - Professeur{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>👨‍🏫 Tableau de bord</h1>
+            <p class="welcome-text">Bienvenue, {{ app.user.name }}</p>
+        </div>
+
+        {# Statistiques générales #}
+        <div class="stats-grid">
+            <div class="stat-card stat-primary">
+                <div class="stat-icon">📚</div>
+                <div class="stat-content">
+                    <div class="stat-value">{{ stats.totalExercises }}</div>
+                    <div class="stat-label">Exercices créés</div>
+                </div>
+            </div>
+
+            <div class="stat-card stat-warning">
+                <div class="stat-icon">📝</div>
+                <div class="stat-content">
+                    <div class="stat-value">{{ stats.totalToReview }}</div>
+                    <div class="stat-label">À corriger</div>
+                </div>
+            </div>
+
+            <div class="stat-card stat-danger">
+                <div class="stat-icon">⏰</div>
+                <div class="stat-content">
+                    <div class="stat-value">{{ stats.overdueCount }}</div>
+                    <div class="stat-label">En retard</div>
+                </div>
+            </div>
+
+            <div class="stat-card stat-success">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <div class="stat-value">{{ stats.totalStudents }}</div>
+                    <div class="stat-label">Élèves</div>
+                </div>
+            </div>
+        </div>
+
+        {# Exercices à corriger #}
+        {% if exercisesToReview is not empty %}
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2>📝 Exercices à corriger</h2>
+                    <span class="badge badge-warning">{{ stats.totalToReview }} soumission(s)</span>
+                </div>
+
+                <div class="exercises-list">
+                    {% for item in exercisesToReview %}
+                        <div class="exercise-card exercise-to-review">
+                            <div class="exercise-card-header">
+                                <div>
+                                    <h3>{{ item.exercise.title }}</h3>
+                                    <p class="exercise-meta">
+                                        <span class="badge">{{ item.exercise.level.label }}</span>
+                                        {% if item.exercise.classe %}
+                                            <span class="badge badge-info">{{ item.exercise.classe.name }}</span>
+                                        {% endif %}
+                                        {% if item.exercise.dueDate %}
+                                            <span class="text-muted">📅 Échéance : {{ item.exercise.dueDate|date('d/m/Y') }}</span>
+                                        {% endif %}
+                                    </p>
+                                </div>
+                                <div class="exercise-card-actions">
+                                    <span class="ungraded-count">{{ item.ungradedCount }} à corriger</span>
+                                    <a href="{{ path('teacher_exercise_show', {id: item.exercise.id}) }}" class="button button-primary">
+                                        Corriger →
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        {# Exercices en retard #}
+        {% if overdueExercises is not empty %}
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2>⏰ Exercices avec date butoir dépassée</h2>
+                    <span class="badge badge-danger">{{ overdueExercises|length }} exercice(s)</span>
+                </div>
+
+                <div class="exercises-list">
+                    {% for item in overdueExercises %}
+                        <div class="exercise-card exercise-overdue">
+                            <div class="exercise-card-header">
+                                <div>
+                                    <h3>{{ item.exercise.title }}</h3>
+                                    <p class="exercise-meta">
+                                        <span class="badge">{{ item.exercise.level.label }}</span>
+                                        {% if item.exercise.classe %}
+                                            <span class="badge badge-info">{{ item.exercise.classe.name }}</span>
+                                        {% endif %}
+                                        <span class="badge badge-danger">🔴 Échue le {{ item.exercise.dueDate|date('d/m/Y') }}</span>
+                                    </p>
+                                </div>
+                                <div class="exercise-card-actions">
+                                    <div class="missing-info">
+                                        <span class="missing-count">{{ item.missingCount }} / {{ item.totalStudents }} élèves n'ont pas rendu</span>
+                                    </div>
+                                    <a href="{{ path('teacher_exercise_show', {id: item.exercise.id}) }}" class="button button-secondary">
+                                        Voir détails →
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        {# Exercices avec élèves manquants #}
+        {% if exercisesWithMissingSubmissions is not empty %}
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2>⚠️ Élèves n'ayant pas rendu leurs exercices</h2>
+                    <span class="badge badge-warning">{{ exercisesWithMissingSubmissions|length }} exercice(s)</span>
+                </div>
+
+                <div class="exercises-list">
+                    {% for item in exercisesWithMissingSubmissions %}
+                        <div class="exercise-card exercise-missing">
+                            <div class="exercise-card-header">
+                                <div>
+                                    <h3>{{ item.exercise.title }}</h3>
+                                    <p class="exercise-meta">
+                                        <span class="badge">{{ item.exercise.level.label }}</span>
+                                        {% if item.exercise.classe %}
+                                            <span class="badge badge-info">{{ item.exercise.classe.name }}</span>
+                                        {% endif %}
+                                        {% if item.exercise.dueDate %}
+                                            {% if item.exercise.isOverdue %}
+                                                <span class="badge badge-danger">🔴 Échue</span>
+                                            {% else %}
+                                                <span class="badge badge-success">📅 {{ item.exercise.dueDate|date('d/m/Y') }}</span>
+                                            {% endif %}
+                                        {% endif %}
+                                    </p>
+                                </div>
+                                <div class="exercise-card-actions">
+                                    <div class="missing-info">
+                                        <span class="missing-count">{{ item.missingCount }} / {{ item.totalStudents }} manquant(s)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {# Liste des élèves manquants #}
+                            <details class="missing-students-details">
+                                <summary>Voir les élèves manquants ({{ item.missingCount }})</summary>
+                                <div class="missing-students-list">
+                                    {% for student in item.missingStudents %}
+                                        <div class="missing-student-item">
+                                            <span class="student-name">{{ student.name }}</span>
+                                            <span class="student-email">{{ student.email }}</span>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </details>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        {# Message si tout est à jour #}
+        {% if exercisesToReview is empty and overdueExercises is empty and exercisesWithMissingSubmissions is empty %}
+            <div class="all-clear-message">
+                <div class="all-clear-icon">✅</div>
+                <h2>Tout est à jour !</h2>
+                <p>Aucun exercice à corriger, aucun retard. Excellent travail ! 🎉</p>
+                <a href="{{ path('teacher_exercise_new') }}" class="button button-primary">
+                    ➕ Créer un nouvel exercice
+                </a>
+            </div>
+        {% endif %}
+
+        {# Actions rapides #}
+        <section class="quick-actions">
+            <h2>Actions rapides</h2>
+            <div class="quick-actions-grid">
+                <a href="{{ path('teacher_exercise_new') }}" class="quick-action-card">
+                    <span class="quick-action-icon">➕</span>
+                    <span class="quick-action-label">Créer un exercice</span>
+                </a>
+                <a href="{{ path('teacher_course_new') }}" class="quick-action-card">
+                    <span class="quick-action-icon">📖</span>
+                    <span class="quick-action-label">Créer un cours</span>
+                </a>
+                <a href="{{ path('teacher_student_index') }}" class="quick-action-card">
+                    <span class="quick-action-icon">👥</span>
+                    <span class="quick-action-label">Gérer les élèves</span>
+                </a>
+                <a href="{{ path('teacher_classe_index') }}" class="quick-action-card">
+                    <span class="quick-action-icon">🏫</span>
+                    <span class="quick-action-label">Gérer les classes</span>
+                </a>
+            </div>
+        </section>
+    </div>
+{% endblock %}

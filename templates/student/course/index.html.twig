@@ -9,8 +9,38 @@
             <a class="button button-secondary" href="{{ path('student_dashboard') }}">← Tableau de bord</a>
         </div>
 
+        {# Barre de recherche #}
+        <div class="search-bar">
+            <form method="get" action="{{ path('student_course_index') }}" class="search-form">
+                <div class="search-input-group">
+                    <input
+                        type="text"
+                        name="search"
+                        value="{{ search }}"
+                        placeholder="🔍 Rechercher un cours par titre ou contenu..."
+                        class="search-input"
+                    >
+                    <button type="submit" class="button button-primary">Rechercher</button>
+                    {% if search %}
+                        <a href="{{ path('student_course_index') }}" class="button button-secondary">Effacer</a>
+                    {% endif %}
+                </div>
+            </form>
+            {% if search %}
+                <p class="search-results-info">
+                    {{ courses|length }} résultat(s) pour "<strong>{{ search }}</strong>"
+                </p>
+            {% endif %}
+        </div>
+
         {% if courses is empty %}
-            <p class="empty-state">Aucun cours disponible pour votre niveau pour le moment.</p>
+            <p class="empty-state">
+                {% if search %}
+                    Aucun cours trouvé pour votre recherche. <a href="{{ path('student_course_index') }}">Voir tous les cours</a>
+                {% else %}
+                    Aucun cours disponible pour votre niveau pour le moment.
+                {% endif %}
+            </p>
         {% else %}
             <div class="card-list">
                 {% for course in courses %}

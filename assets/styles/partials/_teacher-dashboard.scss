@@ -1,0 +1,362 @@
+// ============================================
+// Teacher Dashboard
+// ============================================
+
+.dashboard-header {
+    margin-bottom: $spacing-2xl;
+
+    h1 {
+        margin-bottom: $spacing-sm;
+        font-size: 2.5em;
+        color: $color-text-dark;
+    }
+
+    .welcome-text {
+        color: $color-text-muted;
+        font-size: $font-size-lg;
+    }
+}
+
+// Grille de statistiques
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: $spacing-lg;
+    margin-bottom: $spacing-2xl;
+}
+
+.stat-card {
+    background: white;
+    padding: $spacing-lg;
+    border-radius: $border-radius-lg;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+}
+
+.stat-icon {
+    font-size: 3em;
+    opacity: 0.9;
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-value {
+    font-size: 2.5em;
+    font-weight: bold;
+    line-height: 1;
+    margin-bottom: $spacing-xs;
+}
+
+.stat-label {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.stat-primary {
+    border-left: 4px solid $color-primary;
+
+    .stat-value {
+        color: $color-primary;
+    }
+}
+
+.stat-warning {
+    border-left: 4px solid $color-warning;
+
+    .stat-value {
+        color: $color-warning;
+    }
+}
+
+.stat-danger {
+    border-left: 4px solid $color-danger;
+
+    .stat-value {
+        color: $color-danger;
+    }
+}
+
+.stat-success {
+    border-left: 4px solid $color-success;
+
+    .stat-value {
+        color: $color-success;
+    }
+}
+
+// Sections du dashboard
+.dashboard-section {
+    margin-bottom: $spacing-3xl;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-lg;
+    padding-bottom: $spacing-md;
+    border-bottom: 2px solid $color-border;
+
+    h2 {
+        margin: 0;
+        font-size: 1.8em;
+        color: $color-text-dark;
+    }
+}
+
+// Liste d'exercices
+.exercises-list {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+}
+
+.exercise-card {
+    background: white;
+    border-radius: $border-radius-lg;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+
+    &:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+}
+
+.exercise-to-review {
+    border-left: 4px solid $color-warning;
+}
+
+.exercise-overdue {
+    border-left: 4px solid $color-danger;
+}
+
+.exercise-missing {
+    border-left: 4px solid $color-warning;
+}
+
+.exercise-card-header {
+    padding: $spacing-lg;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $spacing-lg;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    h3 {
+        margin: 0 0 $spacing-sm 0;
+        font-size: 1.3em;
+        color: $color-text-dark;
+    }
+}
+
+.exercise-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+    align-items: center;
+    margin: 0;
+}
+
+.exercise-card-actions {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    flex-shrink: 0;
+
+    @media (max-width: 768px) {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+.ungraded-count {
+    background: $color-warning;
+    color: white;
+    padding: $spacing-xs $spacing-md;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: $font-size-sm;
+}
+
+.missing-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    @media (max-width: 768px) {
+        align-items: flex-start;
+    }
+}
+
+.missing-count {
+    font-weight: 600;
+    color: $color-text-dark;
+    font-size: $font-size-base;
+}
+
+// Détails des élèves manquants
+.missing-students-details {
+    border-top: 1px solid $color-border;
+    padding: $spacing-md $spacing-lg;
+    background: $color-bg-light;
+
+    summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: $color-primary;
+        user-select: none;
+        list-style: none;
+        padding: $spacing-sm 0;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &:hover {
+            color: $color-primary-dark;
+        }
+    }
+}
+
+.missing-students-list {
+    margin-top: $spacing-md;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+}
+
+.missing-student-item {
+    background: white;
+    padding: $spacing-sm $spacing-md;
+    border-radius: $border-radius;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 3px solid $color-danger;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $spacing-xs;
+    }
+}
+
+.student-name {
+    font-weight: 600;
+    color: $color-text-dark;
+}
+
+.student-email {
+    color: $color-text-muted;
+    font-size: $font-size-sm;
+}
+
+// Message "tout est à jour"
+.all-clear-message {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    padding: $spacing-3xl;
+    border-radius: $border-radius-lg;
+    text-align: center;
+    margin: $spacing-3xl 0;
+
+    .all-clear-icon {
+        font-size: 5em;
+        margin-bottom: $spacing-md;
+    }
+
+    h2 {
+        color: white;
+        margin-bottom: $spacing-md;
+        font-size: 2em;
+    }
+
+    p {
+        font-size: $font-size-lg;
+        margin-bottom: $spacing-xl;
+        opacity: 0.95;
+    }
+
+    .button {
+        background: white;
+        color: #059669;
+        font-weight: 700;
+
+        &:hover {
+            background: $color-bg-light;
+        }
+    }
+}
+
+// Actions rapides
+.quick-actions {
+    margin-top: $spacing-3xl;
+    padding-top: $spacing-2xl;
+    border-top: 2px solid $color-border;
+
+    h2 {
+        margin-bottom: $spacing-lg;
+        font-size: 1.5em;
+        color: $color-text-dark;
+    }
+}
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: $spacing-md;
+}
+
+.quick-action-card {
+    background: white;
+    padding: $spacing-lg;
+    border-radius: $border-radius-lg;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-md;
+    text-decoration: none;
+    color: $color-text-dark;
+    transition: all 0.2s;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        background: $color-primary;
+        color: white;
+
+        .quick-action-icon {
+            transform: scale(1.1);
+        }
+    }
+}
+
+.quick-action-icon {
+    font-size: 2.5em;
+    transition: transform 0.2s;
+}
+
+.quick-action-label {
+    font-weight: 600;
+    text-align: center;
+    font-size: $font-size-base;
+}

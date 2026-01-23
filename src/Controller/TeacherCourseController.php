@@ -24,26 +24,49 @@ class TeacherCourseController extends AbstractController
     public function index(Request $request, CourseRepository $courseRepository): Response
     {
         $levelFilter = $request->query->get('level');
+        $search = $request->query->get('search', '');
 
-        $criteria = ['teacher' => $this->getUser()];
+        // Si recherche, utiliser une requête personnalisée
+        if ($search) {
+            $qb = $courseRepository->createQueryBuilder('c')
+                ->where('c.teacher = :teacher')
+                ->andWhere('c.title LIKE :search OR c.content LIKE :search')
+                ->setParameter('teacher', $this->getUser())
+                ->setParameter('search', '%' . $search . '%')
+                ->orderBy('c.createdAt', 'DESC');
 
-        // Ajouter le filtre de niveau si présent
-        if ($levelFilter && $levelFilter !== 'all') {
-            $level = Level::tryFrom($levelFilter);
-            if ($level) {
-                $criteria['level'] = $level;
+            // Ajouter le filtre de niveau si présent
+            if ($levelFilter && $levelFilter !== 'all') {
+                $level = Level::tryFrom($levelFilter);
+                if ($level) {
+                    $qb->andWhere('c.level = :level')
+                       ->setParameter('level', $level);
+                }
             }
-        }
 
-        $courses = $courseRepository->findBy(
-            $criteria,
-            ['createdAt' => 'DESC']
-        );
+            $courses = $qb->getQuery()->getResult();
+        } else {
+            $criteria = ['teacher' => $this->getUser()];
+
+            // Ajouter le filtre de niveau si présent
+            if ($levelFilter && $levelFilter !== 'all') {
+                $level = Level::tryFrom($levelFilter);
+                if ($level) {
+                    $criteria['level'] = $level;
+                }
+            }
+
+            $courses = $courseRepository->findBy(
+                $criteria,
+                ['createdAt' => 'DESC']
+            );
+        }
 
         return $this->render('teacher/course/index.html.twig', [
             'courses' => $courses,
             'levels' => Level::cases(),
             'currentLevel' => $levelFilter ?? 'all',
+            'search' => $search,
         ]);
     }
 

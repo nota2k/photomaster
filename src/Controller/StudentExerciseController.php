@@ -51,12 +51,12 @@ class StudentExerciseController extends AbstractController
 
         $form = $this->createFormBuilder()
             ->add('rawFile', FileType::class, [
-                'label' => 'Photo .raw',
+                'label' => 'Photo RAW (.nef, .cr2, .raw, .dng, .arw, .orf, .rw2)',
                 'mapped' => false,
                 'constraints' => [
-                    new File([
-                        'maxSize' => '200M',
-                    ]),
+                    new File(
+                        maxSize: '200M'
+                    ),
                 ],
             ])
             ->getForm()
@@ -66,8 +66,10 @@ class StudentExerciseController extends AbstractController
             $file = $form->get('rawFile')->getData();
             if ($file) {
                 $extension = strtolower((string) $file->getClientOriginalExtension());
-                if ($extension !== 'raw') {
-                    $form->addError(new FormError('Le fichier doit etre au format .raw.'));
+                $allowedExtensions = ['raw', 'nef', 'cr2', 'dng', 'arw', 'orf', 'rw2', 'raf', 'crw', 'cr3'];
+
+                if (!in_array($extension, $allowedExtensions, true)) {
+                    $form->addError(new FormError('Le fichier doit être au format RAW (.nef, .cr2, .raw, .dng, .arw, .orf, .rw2, etc.).'));
                 } else {
                     if (!is_dir($rawUploadsDir)) {
                         @mkdir($rawUploadsDir, 0775, true);
@@ -88,6 +90,8 @@ class StudentExerciseController extends AbstractController
 
                     $entityManager->persist($submission);
                     $entityManager->flush();
+
+                    $this->addFlash('success', '✅ Votre photo a été soumise avec succès ! Les métadonnées ont été extraites.');
 
                     return $this->redirectToRoute('student_exercise_show', ['id' => $exercise->getId()]);
                 }

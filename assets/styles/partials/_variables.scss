@@ -1,0 +1,51 @@
+// ============================================
+// Variables SCSS
+// ============================================
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
+
+// Couleurs
+$color-primary: #5017E9;
+$color-primary-dark: #3d0fb8;
+$color-danger: #dc2626;
+$color-secondary: #DCF0A1;
+$color-success: #10b981;
+$color-warning: #f59e0b;
+$color-blue: #5017E9;
+$color-blue-dark: #2A009C;
+$color-yellow: #FFFF00;
+
+$color-bg-light: #f6f6f6;
+$color-bg-white: #ffffff;
+$color-bg-dark: #26251F;
+
+$color-text-dark: #1f2937;
+$color-text-light: #f9fafb;
+$color-text-muted: #6b7280;
+
+$color-border: #e5e7eb;
+$color-border-dark: #d1d5db;
+
+// Espacements
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-2xl: 48px;
+$spacing-3xl: 64px;
+
+// Tailles
+$container-max-width: 960px;
+$border-radius-sm: 4px;
+$border-radius: 6px;
+$border-radius-lg: 10px;
+
+// Typographie
+$font-family: 'Inter', sans-serif;
+$font-size-sm: 13px;
+$font-size-base: 14px;
+$font-size-md: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+$font-size-2xl: 24px;

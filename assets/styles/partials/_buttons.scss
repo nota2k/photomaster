@@ -1,0 +1,111 @@
+// ============================================
+// Buttons
+// ============================================
+
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    background: $color-primary;
+    color: white;
+    border: none;
+    border-radius: $border-radius;
+    cursor: pointer;
+    font-size: $font-size-base;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+
+    &:hover {
+        background: darken($color-primary, 10%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+.button-small {
+    padding: 6px 12px;
+    font-size: $font-size-sm;
+}
+
+.button-secondary {
+    background: $color-text-muted;
+
+    &:hover {
+        background: darken($color-text-muted, 10%);
+    }
+}
+
+.button-danger {
+    background: $color-danger;
+
+    &:hover {
+        background: darken($color-danger, 10%);
+    }
+}
+
+.button-primary {
+    background: $color-primary;
+
+    &:hover {
+        background: darken($color-primary, 10%);
+    }
+}
+
+// Hero buttons
+.button-hero {
+    background: white;
+    color: $color-primary;
+    padding: 16px 40px;
+    font-size: 1.1em;
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+}
+
+.button-hero-secondary {
+    background: transparent;
+    color: white;
+    padding: 16px 40px;
+    font-size: 1.1em;
+    font-weight: 700;
+    border: 2px solid white;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background: white;
+        color: $color-primary;
+        transform: translateY(-3px);
+    }
+}
+
+.button-cta {
+    background: $color-primary;
+    color: white;
+    padding: 18px 50px;
+    font-size: 1.2em;
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+
+    &:hover {
+        background: darken($color-primary, 10%);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    }
+}
