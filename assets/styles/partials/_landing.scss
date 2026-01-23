@@ -26,10 +26,16 @@
     // max-width: 90%;
     margin: 0 auto;
     padding: 0 20px;
+
+    @media screen and (max-width: 768px) {
+        gap: 2rem;
+        padding: 0;
+    }
 }
 
 .hero-text {
     width: 30%;
+    min-width: 300px;
     flex-grow: 2;
 }
 

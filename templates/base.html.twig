@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <title>{% block title %}PhotoMaster{% endblock %}</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
         {% block stylesheets %}
             <link rel="stylesheet" href="{{ asset('styles/app.scss') }}">
@@ -14,28 +14,38 @@
         {% endblock %}
     </head>
     <body>
-        <header class="site-header">
+        <header class="site-header" data-controller="mobile-menu">
             <div class="header-row">
                 <a class="logo" href="{{ path('home') }}">PhotoMaster</a>
-                <nav class="nav">
+                <button class="burger-button"
+                        data-mobile-menu-target="button"
+                        data-action="click->mobile-menu#toggle"
+                        aria-label="Menu"
+                        aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="nav-overlay" data-mobile-menu-target="overlay" data-action="click->mobile-menu#close"></div>
+                <nav class="nav" data-mobile-menu-target="menu">
                     {% set currentRoute = app.request.attributes.get('_route') %}
                     {% if is_granted('ROLE_TEACHER') %}
-                        <a href="{{ path('teacher_dashboard_index') }}" class="{{ currentRoute starts with 'teacher_dashboard' ? 'active' : '' }}">Tableau de bord</a>
-                        <a href="{{ path('teacher_course_index') }}" class="{{ currentRoute starts with 'teacher_course' ? 'active' : '' }}">Cours</a>
-                        <a href="{{ path('teacher_exercise_index') }}" class="{{ currentRoute starts with 'teacher_exercise' ? 'active' : '' }}">Exercices</a>
-                        <a href="{{ path('teacher_classe_index') }}" class="{{ currentRoute starts with 'teacher_classe' ? 'active' : '' }}">Classes</a>
-                        <a href="{{ path('teacher_student_index') }}" class="{{ currentRoute starts with 'teacher_student' ? 'active' : '' }}">Élèves</a>
+                        <a href="{{ path('teacher_dashboard_index') }}" class="{{ currentRoute starts with 'teacher_dashboard' ? 'active' : '' }}" data-action="click->mobile-menu#close">Tableau de bord</a>
+                        <a href="{{ path('teacher_course_index') }}" class="{{ currentRoute starts with 'teacher_course' ? 'active' : '' }}" data-action="click->mobile-menu#close">Cours</a>
+                        <a href="{{ path('teacher_exercise_index') }}" class="{{ currentRoute starts with 'teacher_exercise' ? 'active' : '' }}" data-action="click->mobile-menu#close">Exercices</a>
+                        <a href="{{ path('teacher_classe_index') }}" class="{{ currentRoute starts with 'teacher_classe' ? 'active' : '' }}" data-action="click->mobile-menu#close">Classes</a>
+                        <a href="{{ path('teacher_student_index') }}" class="{{ currentRoute starts with 'teacher_student' ? 'active' : '' }}" data-action="click->mobile-menu#close">Élèves</a>
                     {% endif %}
                     {% if is_granted('ROLE_STUDENT') %}
-                        <a href="{{ path('student_dashboard') }}" class="{{ currentRoute == 'student_dashboard' ? 'active' : '' }}">Tableau de bord</a>
-                        <a href="{{ path('student_course_index') }}" class="{{ currentRoute starts with 'student_course' ? 'active' : '' }}">Cours</a>
-                        <a href="{{ path('student_exercise_index') }}" class="{{ currentRoute starts with 'student_exercise' ? 'active' : '' }}">Exercices</a>
+                        <a href="{{ path('student_dashboard') }}" class="{{ currentRoute == 'student_dashboard' ? 'active' : '' }}" data-action="click->mobile-menu#close">Tableau de bord</a>
+                        <a href="{{ path('student_course_index') }}" class="{{ currentRoute starts with 'student_course' ? 'active' : '' }}" data-action="click->mobile-menu#close">Cours</a>
+                        <a href="{{ path('student_exercise_index') }}" class="{{ currentRoute starts with 'student_exercise' ? 'active' : '' }}" data-action="click->mobile-menu#close">Exercices</a>
                     {% endif %}
                     {% if app.user %}
-                        <a href="{{ path('profile_show') }}" class="{{ currentRoute starts with 'profile' ? 'active' : '' }}">Mon profil</a>
-                        <a class="button-nav button-logout" href="{{ path('app_logout') }}">Déconnexion</a>
+                        <a href="{{ path('profile_show') }}" class="{{ currentRoute starts with 'profile' ? 'active' : '' }}" data-action="click->mobile-menu#close">Mon profil</a>
+                        <a class="button-nav button-logout" href="{{ path('app_logout') }}" data-action="click->mobile-menu#close">Déconnexion</a>
                     {% else %}
-                        <a href="{{ path('app_login') }}" class="button-nav button-primary">Connexion / Inscription</a>
+                        <a href="{{ path('app_login') }}" class="button-nav button-primary" data-action="click->mobile-menu#close">Connexion / Inscription</a>
                     {% endif %}
                 </nav>
             </div>
