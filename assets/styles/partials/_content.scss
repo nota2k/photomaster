@@ -83,8 +83,8 @@ trix-toolbar {
 }
 
 .submission-card {
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
+    // background: #f9fafb;
+    border: 1px solid $color-blue;
     border-radius: 8px;
     padding: 20px;
 }
@@ -94,8 +94,13 @@ trix-toolbar {
     justify-content: space-between;
     align-items: flex-start;
     margin-bottom: 16px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid $color-border;
+
+    div:first-child {
+        display: inline-flex;
+        align-items: baseline;
+        gap:20px;
+    }
 }
 
 .submission-header h3 {
