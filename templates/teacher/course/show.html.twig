@@ -16,13 +16,13 @@
                 </p>
             </div>
             <div class="actions">
-                <a class="button" href="{{ path('teacher_course_edit', {id: course.id}) }}">✏️ Modifier</a>
+                <a class="button" href="{{ path('teacher_course_edit', {id: course.id}) }}">Modifier</a>
                 <a class="button button-secondary" href="{{ path('teacher_course_index') }}">← Retour</a>
             </div>
         </div>
 
         <div class="preview-banner">
-            📋 Mode prévisualisation - Voici comment les étudiants verront ce cours
+            Mode prévisualisation - Voici comment les étudiants verront ce cours
         </div>
 
         <div class="course-content">
@@ -37,7 +37,7 @@
             <h3>Zone dangereuse</h3>
             <form method="post" action="{{ path('teacher_course_delete', {id: course.id}) }}" onsubmit="return confirm('⚠️ Êtes-vous sûr de vouloir supprimer ce cours ? Cette action est irréversible.');">
                 <input type="hidden" name="_token" value="{{ csrf_token('delete-course-' ~ course.id) }}">
-                <button class="button button-danger" type="submit">🗑️ Supprimer ce cours</button>
+                <button class="button button-danger" type="submit">Supprimer ce cours</button>
             </form>
         </div>
     </div>

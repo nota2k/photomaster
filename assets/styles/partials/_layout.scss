@@ -5,6 +5,7 @@
 .container {
     width: min($container-max-width, 92%);
     margin: 0 auto;
+    padding: 3em 0;
 }
 
 
@@ -18,26 +19,25 @@
     border: 2px solid transparent;
 
     &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 }
 
 .button-teacher {
-    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    background: rgb(100 93 144);
     color: white;
 
     &:hover {
-        background: linear-gradient(135deg, #1d4ed8, #2563eb);
+        background: darken(rgb(100 93 144), 10%);
+        color: white;
     }
 }
 
 .button-student {
-    background: linear-gradient(135deg, #10b981, #34d399);
+    background: $color-blue-dark;
     color: white;
 
     &:hover {
-        background: linear-gradient(135deg, #059669, #10b981);
+        background: darken($color-blue-dark, 10%);
     }
 }
 

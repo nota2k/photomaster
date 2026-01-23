@@ -10,15 +10,15 @@
                 <p class="course-meta">
                     <span class="badge">{{ exercise.level.label }}</span>
                     {% if exercise.classe %}
-                        <span class="badge badge-info">🏫 {{ exercise.classe.name }}</span>
+                        <span class="badge badge-info">{{ exercise.classe.name }}</span>
                     {% else %}
                         <span class="badge">👥 Tous les élèves du niveau</span>
                     {% endif %}
                     {% if exercise.dueDate %}
                         {% if exercise.isOverdue %}
-                            <span class="badge badge-danger">🔴 Échue le {{ exercise.dueDate|date('d/m/Y') }}</span>
+                            <span class="badge badge-danger">Échue le {{ exercise.dueDate|date('d/m/Y') }}</span>
                         {% else %}
-                            <span class="badge badge-success">📅 Échéance : {{ exercise.dueDate|date('d/m/Y') }}</span>
+                            <span class="badge badge-success">Échéance : {{ exercise.dueDate|date('d/m/Y') }}</span>
                         {% endif %}
                     {% endif %}
                 </p>
@@ -30,13 +30,13 @@
                 </p>
             </div>
             <div class="actions">
-                <a class="button" href="{{ path('teacher_exercise_edit', {id: exercise.id}) }}">✏️ Modifier</a>
+                <a class="button" href="{{ path('teacher_exercise_edit', {id: exercise.id}) }}">Modifier</a>
                 <a class="button button-secondary" href="{{ path('teacher_exercise_index') }}">← Retour</a>
             </div>
         </div>
 
         <div class="preview-banner">
-            📋 Mode prévisualisation - Voici comment les étudiants verront cet exercice
+            Mode prévisualisation - Voici comment les étudiants verront cet exercice
         </div>
 
         <div class="course-content">
@@ -49,7 +49,7 @@
         </div>
 
         <div class="course-content">
-            <h2>📤 Soumissions des étudiants</h2>
+            <h2>Soumissions des étudiants</h2>
 
             {% if exercise.classe %}
                 {% set totalStudents = exercise.classe.students|length %}
@@ -93,14 +93,14 @@
                                 </div>
                                 <div>
                                     {% if submission.grade %}
-                                        <span class="badge badge-success">✓ Noté: {{ submission.grade }}/20</span>
+                                        <span class="badge badge-success">Noté: {{ submission.grade }}/20</span>
                                     {% else %}
-                                        <span class="badge badge-warning">⏳ À noter</span>
+                                        <span class="badge badge-warning">À noter</span>
                                     {% endif %}
                                 </div>
                             </div>
                             <div class="submission-body">
-                                <p><strong>📁 Fichier:</strong> {{ submission.originalFilename }}</p>
+                                <p><strong>Fichier:</strong> {{ submission.originalFilename }}</p>
                                 {% if submission.metadata %}
                                     <p class="text-muted small">
                                         Taille: {{ (submission.metadata.filesize / 1024)|round(2) }} Ko •
@@ -108,12 +108,12 @@
                                     </p>
                                 {% endif %}
                                 {% if submission.comment %}
-                                    <p><strong>💬 Commentaire:</strong> {{ submission.comment }}</p>
+                                    <p><strong>Commentaire:</strong> {{ submission.comment }}</p>
                                 {% endif %}
                             </div>
                             <div class="submission-actions">
                                 <a class="button button-small" href="{{ path('teacher_exercise_review', {id: submission.id}) }}">
-                                    {{ submission.grade ? '✏️ Modifier la note' : '📝 Noter' }}
+                                    {{ submission.grade ? 'Modifier la note' : '📝 Noter' }}
                                 </a>
                             </div>
                         </div>

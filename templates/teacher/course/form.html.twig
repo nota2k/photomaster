@@ -26,9 +26,9 @@
 {% block body %}
     <div class="container">
         <div class="header-row">
-            <h1>{{ course.id ? '✏️ Modifier le cours' : '➕ Nouveau cours' }}</h1>
+            <h1>{{ course.id ? 'Modifier le cours' : 'Nouveau cours' }}</h1>
             {% if course.id %}
-                <a class="button button-secondary" href="{{ path('teacher_course_show', {id: course.id}) }}">👁️ Prévisualiser</a>
+                <a class="button button-secondary" href="{{ path('teacher_course_show', {id: course.id}) }}">Prévisualiser</a>
             {% endif %}
         </div>
 

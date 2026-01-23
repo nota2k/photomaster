@@ -4,7 +4,7 @@
 
 {% block body %}
     <div class="container">
-        <div class="header-row">
+        <div class="header-banner">
             <h1>Cours</h1>
             <a class="button" href="{{ path('teacher_course_new') }}">Nouveau cours</a>
         </div>
@@ -17,7 +17,7 @@
                         type="text"
                         name="search"
                         value="{{ search }}"
-                        placeholder="🔍 Rechercher un cours par titre ou contenu..."
+                        placeholder="Rechercher un cours par titre ou contenu..."
                         class="search-input"
                     >
                     <input type="hidden" name="level" value="{{ currentLevel }}">
@@ -36,7 +36,7 @@
 
         {# Filtres par niveau #}
         <div class="filter-bar">
-            <div class="filter-label">🔍 Filtrer par niveau :</div>
+            <div class="filter-label">Filtrer par niveau :</div>
             <div class="filter-buttons">
                 <a href="{{ path('teacher_course_index', {level: 'all', search: search}) }}"
                    class="filter-button {{ currentLevel == 'all' ? 'active' : '' }}">
@@ -71,8 +71,8 @@
                         </p>
                         <p class="text-muted small">Créé le {{ course.createdAt|date('d/m/Y') }}</p>
                         <div class="actions">
-                            <a class="button button-small" href="{{ path('teacher_course_show', {id: course.id}) }}">👁️ Prévisualiser</a>
-                            <a class="button button-small" href="{{ path('teacher_course_edit', {id: course.id}) }}">✏️ Modifier</a>
+                            <a class="button button-small" href="{{ path('teacher_course_show', {id: course.id}) }}">Prévisualiser</a>
+                            <a class="button button-small" href="{{ path('teacher_course_edit', {id: course.id}) }}">Modifier</a>
                         </div>
                     </div>
                 {% endfor %}

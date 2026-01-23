@@ -20,6 +20,31 @@
     gap: $spacing-md;
     align-items: center;
     text-transform: uppercase;
+
+    a {
+        transition: all 0.2s;
+
+        &.active {
+            font-weight: 700;
+            color: $color-primary;
+            position: relative;
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: -8px;
+                left: 0;
+                right: 0;
+                height: 3px;
+                background: $color-primary;
+                border-radius: 2px;
+            }
+        }
+
+        &:hover:not(.active) {
+            color: $color-primary;
+        }
+    }
 }
 
 .header-row {
@@ -27,4 +52,6 @@
     align-items: center;
     justify-content: space-between;
     gap: $spacing-md;
+    margin: 0 auto;
+    max-width: 90%;
 }

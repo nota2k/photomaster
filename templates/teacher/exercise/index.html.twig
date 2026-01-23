@@ -4,7 +4,7 @@
 
 {% block body %}
     <div class="container">
-        <div class="header-row">
+        <div class="header-banner">
             <h1>Exercices</h1>
             <a class="button" href="{{ path('teacher_exercise_new') }}">Nouvel exercice</a>
         </div>
@@ -26,7 +26,7 @@
 
         {# Filtres par niveau #}
         <div class="filter-bar">
-            <div class="filter-label">🔍 Filtrer par niveau :</div>
+            <div class="filter-label">Filtrer par niveau :</div>
             <div class="filter-buttons">
                 <a href="{{ path('teacher_exercise_index', {level: 'all', tab: currentTab}) }}"
                    class="filter-button {{ currentLevel == 'all' ? 'active' : '' }}">
@@ -112,7 +112,7 @@
 
                         <div class="actions">
                             <a class="button button-small" href="{{ path('teacher_exercise_show', {id: exercise.id}) }}">👁️ Voir</a>
-                            <a class="button button-small" href="{{ path('teacher_exercise_edit', {id: exercise.id}) }}">✏️ Modifier</a>
+                            <a class="button button-small" href="{{ path('teacher_exercise_edit', {id: exercise.id}) }}">Modifier</a>
                         </div>
                     </div>
                 {% endfor %}
